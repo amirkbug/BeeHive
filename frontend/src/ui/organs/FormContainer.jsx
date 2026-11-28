@@ -43,7 +43,9 @@ const baseClasses = {
   articleBaseClasses: `
   inset-ring-accent-100 inset-ring-1
   flex flex-col
-  items-start justify-center
+  justify-start
+  max-h-126
+  overflow-y-auto
   gap-5
   p-5
   rounded-lg
@@ -73,9 +75,19 @@ const baseClasses = {
   w-full
   px-2
   `,
+
+  bottomScrollHint: `
+  absolute
+  bottom-0 left-0
+  z-10
+  flex items-end justify-center
+  w-full h-20
+  pb-3
+  pointer-events-none
+`,
 };
 
-const shadows = {
+const formShadows = {
   regular: "shadow-400-BoxShadowM",
   destructive: "shadow-200-destructure-BoxShadowM",
   success: "shadow-200-success-BoxShadowM",
@@ -93,7 +105,7 @@ function FormContainer({
   //Error boundry
   const selectedType = Object.hasOwn(types, type) ? type : "primary";
   const selectedSize = sizes[size] ?? sizes.lg;
-  const selectedShadow = shadows[shadow] ?? shadows.regular;
+  const selectedShadowForm = formShadows[shadow] ?? formShadows.regular;
 
   //States and handle functions
   const [openName, setOpenName] = useState(null);
@@ -117,7 +129,7 @@ function FormContainer({
       value={{
         selectedType,
         selectedSize,
-        selectedShadow,
+        selectedShadowForm,
         close,
         open,
         openName,
@@ -133,24 +145,21 @@ function FormContainer({
 function Window({ children, name }) {
   //Use context values
   const { selectedType, openName, close, handleSubmit } = useFormContext();
-
   //States and variables
   const isOpen = name === openName;
-
   const ref = useOutsideClick(close);
-
   //Component itself
   return (
     <form
       onSubmit={handleSubmit}
       ref={ref}
       className={`
+        ${baseClasses.articleBaseClasses}
         ${
         isOpen
         ? "opacity-100 pointer-events-auto"
         : "opacity-0 pointer-events-none"
         }
-        ${baseClasses.articleBaseClasses}
         ${types[selectedType].articleClasses}
       `}
     >
@@ -159,27 +168,33 @@ function Window({ children, name }) {
   );
 }
 
+const formBaseClasses = {
+  form: `
+  flex flex-col
+  justify-between
+  w-full h-full
+  `,
+};
+
 //Form component responsible for showing the form
-function Form({ centered = false, children, onSubmit }) {
-  const { selectedSize, selectedShadow, selectedType } = useFormContext();
+function Form({ children }) {
+  const { selectedSize, selectedShadowForm, selectedType, handleSubmit } =
+    useFormContext();
 
   return (
     <main
       className={`
-        ${selectedSize}
         ${baseClasses.mainBaseClasses}
-        ${selectedShadow}
+        ${selectedSize}
+        ${selectedShadowForm}
         ${types[selectedType].bgColor}
       `}
     >
       <form
         className={`
-          flex flex-col
-          justify-between
-          w-full h-full
-          ${centered ? "items-center" : ""}
+          ${formBaseClasses.form}
         `}
-        onSubmit={onSubmit}
+        onSubmit={handleSubmit}
       >
         {children}
       </form>
@@ -187,25 +202,73 @@ function Form({ centered = false, children, onSubmit }) {
   );
 }
 
+const baseMessageWindowClasses = {
+  article: `
+  flex flex-col
+  items-center justify-between text-center
+  rounded-lg
+  transition-all 
+  z-30
+  fixed left-1/2 top-1/2
+  -translate-x-1/2 -translate-y-1/2
+  p-12
+  min-h-100.75
+  max-w-133.25
+  `,
+};
+
+const messageModalShadows = {
+  regular: "shadow-300-BoxShadowM",
+  destructive: "shadow-destructive-WindowShadow",
+  success: "shadow-success-WindowShadow",
+};
+
+function MessageWindow({ children, shadow = "regular", name }) {
+  //Use context values
+  const { openName, close, selectedType } = useFormContext();
+  const selectedShadowMessageModal =
+    messageModalShadows[shadow] ?? formShadows.regular;
+  //States and variables
+  const isOpen = name === openName;
+  const ref = useOutsideClick(close);
+  return (
+    <form
+      ref={ref}
+      className={`
+        ${baseMessageWindowClasses.article}
+        ${types[selectedType].articleClasses}
+        ${selectedShadowMessageModal}
+        ${
+        isOpen
+        ? "opacity-100 pointer-events-auto"
+        : "opacity-0 pointer-events-none"
+        }
+      `}
+    >
+      {children}
+    </form>
+  );
+}
+
+const logoBaseClasses = {
+  span: `
+  flex flex-col
+  items-center justify-center
+  `,
+
+  secondSpan: `
+  text-8xl
+  `,
+};
+
 //Logo component responsible for the logo
-function Logo({ emoji = null }) {
+function Logo({ emoji = "☀️" }) {
   const { selectedType } = useFormContext();
 
   return (
-    <span
-      className="
-        flex flex-col
-        items-center justify-center
-      "
-    >
+    <span className={logoBaseClasses.span}>
       {emoji ? (
-        <span
-          className="
-            text-8xl
-          "
-        >
-          {emoji}
-        </span>
+        <span className={logoBaseClasses.secondSpan}>{emoji}</span>
       ) : (
         <LogoComponent
           token="xll"
@@ -217,6 +280,12 @@ function Logo({ emoji = null }) {
   );
 }
 
+const titleBaseClasses = {
+  h1: `
+  text-28px font-bold
+  `,
+};
+
 //Title component shows the title of the form
 function Title({ children }) {
   const { selectedType } = useFormContext();
@@ -224,7 +293,7 @@ function Title({ children }) {
   return (
     <h1
       className={`
-        text-28px font-bold
+        ${titleBaseClasses.h1}
         ${types[selectedType].txtColor}
       `}
     >
@@ -233,13 +302,19 @@ function Title({ children }) {
   );
 }
 
+const descriptionBaseClasses = {
+  p: `
+  text-14px
+  `,
+};
+
 //Description for more information about the form
 function Description({ children }) {
   const { selectedType } = useFormContext();
   return (
     <p
       className={`
-        text-14px
+        ${descriptionBaseClasses.p}
         ${types[selectedType].txtColor}
       `}
     >
@@ -249,12 +324,11 @@ function Description({ children }) {
 }
 
 //Button container for submit buttons
-function Footer({ children, centered = false }) {
+function Footer({ children }) {
   return (
     <footer
       className={`
         ${baseClasses.footer}
-        ${centered ? "justify-center" : "justify-between"}
       `}
     >
       {children}
@@ -263,11 +337,14 @@ function Footer({ children, centered = false }) {
 }
 
 //Button component talk for himself
-function Button({ children, ...props }) {
+function Button({ children, type, ...props }) {
   const { selectedType } = useFormContext();
 
   return (
-    <ButtonComponent {...props} type={selectedType}>
+    <ButtonComponent
+      {...props}
+      type={type ? `${selectedType}_${type}` : selectedType}
+    >
       {children}
     </ButtonComponent>
   );
@@ -294,7 +371,7 @@ function Overlay() {
 }
 
 //We needed to clone the button so we could add open fn to it
-function OpenButton({ children, opens: openWindowName, onOpen }) {
+function OpenButton({ children, opens: openWindowName, onOpen = () => {} }) {
   const { open } = useFormContext();
 
   function handleOpen() {
@@ -312,44 +389,52 @@ function CloseButton({ children }) {
   return cloneElement(children, { onClick: close });
 }
 
+const headerBaseClasses = {
+  header: `
+  flex flex-col
+  items-start justify-center
+  w-full
+  gap-1
+`,
+
+  headerH2: `
+  w-full
+  text-20px font-semibold
+`,
+
+  line: `
+  opacity-50
+  `,
+
+  p: `
+  text-14px font-light
+  `,
+};
+
 //Header of modal
 function Header({
   title = "Add New Data Source",
   description = "Connect a data source to BeeHive to import and sync your data automatically.",
+  isInMessageModal = false,
 }) {
   const { selectedType } = useFormContext();
 
   return (
     <header
-      className="
-        flex flex-col
-        items-start justify-center
-        w-full
-        gap-1
-      "
+      className={`
+        ${headerBaseClasses.header}
+        ${isInMessageModal ? "gap-7" : "gap-1"}
+      `}
     >
-      <h2
-        className="
-          w-full
-          text-20px font-semibold
-        "
-      >
-        {title}
-      </h2>
-      <Line
-        className="
-          opacity-50
-        "
-        orientation="vertical"
-        color={types[selectedType].lineColor}
-      />
-      <p
-        className="
-          text-14px font-light
-        "
-      >
-        {description}
-      </p>
+      <h2 className={headerBaseClasses.headerH2}>{title}</h2>
+      {!isInMessageModal && (
+        <Line
+          className={headerBaseClasses.line}
+          orientation="vertical"
+          color={types[selectedType].lineColor}
+        />
+      )}
+      <p className={headerBaseClasses.p}>{description}</p>
     </header>
   );
 }
@@ -358,6 +443,7 @@ function Header({
 //Diffrent types
 FormContainer.Form = Form;
 FormContainer.Window = Window;
+FormContainer.MessageWindow = MessageWindow;
 //Header Component
 FormContainer.Header = Header;
 //Contents

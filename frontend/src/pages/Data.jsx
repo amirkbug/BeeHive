@@ -1,10 +1,10 @@
 import DataTable from "../features/data/DataTable";
-import AddNewRowModal from "../features/data/AddNewRowModal";
+import AddRow from "../features/data/AddRow";
 
 function Data() {
   return (
     <>
-      <AddNewRowModal />
+      <AddRow />
       <DataTable />
     </>
   );

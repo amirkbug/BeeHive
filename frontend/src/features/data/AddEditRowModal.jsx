@@ -1,6 +1,5 @@
 import FormContainer from "../../ui/organs/FormContainer";
 import Button from "../../ui/molecules/Button";
-import IconDoutone from "../../ui/atoms/IconDoutone";
 import InputContainer from "../../ui/molecules/InputContainer";
 import DropDown from "../../ui/molecules/DropDown";
 import AnimatedIcon from "../../ui/atoms/AnimatedIcon";
@@ -19,13 +18,13 @@ import {
   TargetIcon,
   CloudIcon,
   CpuIcon,
-  AddCircleIcon,
 } from "@solar-icons/react/line-duotone";
 import { useThemeContext } from "../../contexts/ThemeContext";
 import { Controller, useForm } from "react-hook-form";
-import { addData } from "./dataSlice";
-import { useDispatch } from "react-redux";
-import { useState } from "react";
+import { addData, editData } from "./dataSlice";
+import { useDispatch, useSelector } from "react-redux";
+import React, { useState } from "react";
+import { convertDataSourceToNumber } from "../../utils/dataHelpers";
 
 const baseClasses = {
   div: `
@@ -115,10 +114,15 @@ const dataSources = [
   { label: "🔗 Custom API", value: "custom_api" },
 ];
 
-function AddNewData() {
+function AddEditRowModal({ id, children }) {
   const { type, selectedTypeInverse } = useThemeContext();
+  const selectedData = useSelector((state) =>
+    state.data.data.find((item) => item.id === id),
+  );
+
   const { register, control, handleSubmit, formState, reset } = useForm({
     shouldUnregister: true,
+    defaultValues: selectedData,
   });
   const [provider, setProvider] = useState("google_analytics");
   const { errors } = formState;
@@ -126,16 +130,18 @@ function AddNewData() {
   const dispatch = useDispatch();
 
   function onSubmit(data) {
-    dispatch(
-      addData({
-        ...data,
-        id: crypto.randomUUID(),
-        balance: 0,
-        daily_profit: 0,
-        monthly_profit: 0,
-        yearly_profit: 0,
-      }),
-    );
+    if (id) {
+      dispatch(editData({ id: id, newData: data }));
+    } else {
+      dispatch(
+        addData({
+          ...data,
+          id: crypto.randomUUID(),
+          data_provider: provider,
+          ...convertDataSourceToNumber(provider),
+        }),
+      );
+    }
   }
 
   return (
@@ -146,16 +152,14 @@ function AddNewData() {
     >
       <FormContainer.Overlay />
 
-      <FormContainer.OpenButton onOpen={reset} opens="addNewRow">
-        <div className={baseClasses.div}>
-          <Button type={type}>
-            Add row
-            <IconDoutone size={20} type={type} Icon={AddCircleIcon} />
-          </Button>
-        </div>
-      </FormContainer.OpenButton>
+      {React.cloneElement(children, {
+        onOpen: () => {
+          reset(selectedData);
+          setProvider(selectedData?.data_provider ?? "google_analytics");
+        },
+      })}
 
-      <FormContainer.Window name="addNewRow">
+      <FormContainer.Window name="addEditRow">
         <FormContainer.Header />
         <InputContainer
           hasError={Boolean(errors.name)}
@@ -251,6 +255,7 @@ function AddNewData() {
             );
           }}
         />
+
         <DataProviderForm
           key={provider}
           selectedTypeInverse={selectedTypeInverse}
@@ -258,10 +263,11 @@ function AddNewData() {
           register={register}
           errors={errors}
         />
+
         <FormContainer.Footer>
-          <Button htmlType="submit" token="md" type={selectedTypeInverse}>
-            Add Data Source
-          </Button>
+          <FormContainer.Button htmlType="submit">
+            {id ? "Edit data source" : "Add Data Source"}
+          </FormContainer.Button>
 
           <FormContainer.CloseButton>
             <Button token="md" type={selectedTypeInverse}>
@@ -274,4 +280,4 @@ function AddNewData() {
   );
 }
 
-export default AddNewData;
+export default AddEditRowModal;

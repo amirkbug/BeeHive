@@ -183,7 +183,7 @@ function ClickAbleLogo() {
   const { handleHideForm } = useAuthenticationContext();
   return (
     <button type="button" onClick={(e) => handleHideForm(e)}>
-      <FormContainer.Logo />
+      <FormContainer.Logo emoji=""/>
     </button>
   );
 }

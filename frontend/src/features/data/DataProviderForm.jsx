@@ -10,7 +10,7 @@ function DataProviderForm({
     return (
       <>
         <InputContainer
-          hasError={Boolean(errors.api_endpoint)}
+          hasError={Boolean(errors.provider_config?.api_endpoint)}
           inputId="api_endpoint"
           type={selectedTypeInverse}
         >
@@ -19,7 +19,7 @@ function DataProviderForm({
           <InputContainer.Input
             LeftIcon={null}
             placeholderText="https://api.example.com/data"
-            {...register("api_endpoint", {
+            {...register("provider_config.api_endpoint", {
               required: "API endpoint is required.",
               validate: (value) => {
                 try {
@@ -37,12 +37,12 @@ function DataProviderForm({
           />
 
           <InputContainer.InputTxt classNameOnError="text-destructive-500">
-            {errors.api_endpoint?.message ||
+            {errors.provider_config?.api_endpoint?.message ||
               "Enter the URL of the API endpoint that provides your data."}
           </InputContainer.InputTxt>
         </InputContainer>
         <InputContainer
-          hasError={Boolean(errors.api_key)}
+          hasError={Boolean(errors.provider_config?.api_key)}
           inputId="api_key"
           type={selectedTypeInverse}
         >
@@ -52,7 +52,7 @@ function DataProviderForm({
             LeftIcon={null}
             type="password"
             placeholderText="Enter your API key"
-            {...register("api_key", {
+            {...register("provider_config.api_key", {
               required: "API key is required.",
               minLength: {
                 value: 8,
@@ -66,7 +66,7 @@ function DataProviderForm({
           />
 
           <InputContainer.InputTxt classNameOnError="text-destructive-500">
-            {errors.api_key?.message ||
+            {errors.provider_config?.api_key?.message ||
               "Enter the authentication key required to access your API."}
           </InputContainer.InputTxt>
         </InputContainer>{" "}
@@ -77,7 +77,7 @@ function DataProviderForm({
   if (dataProvider === "google_analytics") {
     return (
       <InputContainer
-        hasError={Boolean(errors.property_id)}
+        hasError={Boolean(errors.provider_config?.property_id)}
         inputId="property_id"
         type={selectedTypeInverse}
       >
@@ -86,7 +86,7 @@ function DataProviderForm({
         <InputContainer.Input
           LeftIcon={null}
           placeholderText="e.g. 123456789"
-          {...register("property_id", {
+          {...register("provider_config.property_id", {
             required: "Google Analytics Property ID is required.",
             pattern: {
               value: /^\d+$/,
@@ -96,7 +96,7 @@ function DataProviderForm({
         />
 
         <InputContainer.InputTxt classNameOnError="text-destructive-500">
-          {errors.property_id?.message ||
+          {errors.provider_config?.property_id?.message ||
             "Enter the Google Analytics 4 Property ID you want to connect."}
         </InputContainer.InputTxt>
       </InputContainer>
@@ -106,7 +106,7 @@ function DataProviderForm({
   if (dataProvider === "shopify") {
     return (
       <InputContainer
-        hasError={Boolean(errors.store_url)}
+        hasError={Boolean(errors.provider_config?.store_url)}
         inputId="store_url"
         type={selectedTypeInverse}
       >
@@ -115,7 +115,7 @@ function DataProviderForm({
         <InputContainer.Input
           LeftIcon={null}
           placeholderText="your-store.myshopify.com"
-          {...register("store_url", {
+          {...register("provider_config.store_url", {
             required: "Shopify store URL is required.",
             pattern: {
               value: /^(?:https?:\/\/)?[a-zA-Z0-9-]+\.myshopify\.com\/?$/i,
@@ -125,7 +125,7 @@ function DataProviderForm({
         />
 
         <InputContainer.InputTxt classNameOnError="text-destructive-500">
-          {errors.store_url?.message ||
+          {errors.provider_config?.store_url?.message ||
             "Enter your Shopify store URL to identify your online store."}
         </InputContainer.InputTxt>
       </InputContainer>
@@ -135,7 +135,7 @@ function DataProviderForm({
   if (dataProvider === "salesforce") {
     return (
       <InputContainer
-        hasError={Boolean(errors.salesforce_url)}
+        hasError={Boolean(errors.provider_config?.salesforce_url)}
         inputId="salesforce_url"
         type={selectedTypeInverse}
       >
@@ -146,7 +146,7 @@ function DataProviderForm({
         <InputContainer.Input
           LeftIcon={null}
           placeholderText="https://your-domain.my.salesforce.com"
-          {...register("salesforce_url", {
+          {...register("provider_config.salesforce_url", {
             required: "Salesforce instance URL is required.",
             validate: (value) => {
               try {
@@ -165,7 +165,7 @@ function DataProviderForm({
         />
 
         <InputContainer.InputTxt classNameOnError="text-destructive-500">
-          {errors.salesforce_url?.message ||
+          {errors.provider_config?.salesforce_url?.message ||
             "Enter your Salesforce instance URL."}
         </InputContainer.InputTxt>
       </InputContainer>
@@ -175,7 +175,7 @@ function DataProviderForm({
   if (dataProvider === "hubspot") {
     return (
       <InputContainer
-        hasError={Boolean(errors.portal_id)}
+        hasError={Boolean(errors.provider_config?.portal_id)}
         inputId="portal_id"
         type={selectedTypeInverse}
       >
@@ -184,7 +184,7 @@ function DataProviderForm({
         <InputContainer.Input
           LeftIcon={null}
           placeholderText="e.g. 12345678"
-          {...register("portal_id", {
+          {...register("provider_config.portal_id", {
             required: "HubSpot Portal ID is required.",
             pattern: {
               value: /^\d+$/,
@@ -194,7 +194,7 @@ function DataProviderForm({
         />
 
         <InputContainer.InputTxt classNameOnError="text-destructive-500">
-          {errors.portal_id?.message ||
+          {errors.provider_config?.portal_id?.message ||
             "Enter your HubSpot Portal ID to identify your account."}
         </InputContainer.InputTxt>
       </InputContainer>
@@ -205,7 +205,7 @@ function DataProviderForm({
     return (
       <>
         <InputContainer
-          hasError={Boolean(errors.host)}
+          hasError={Boolean(errors.provider_config?.host)}
           inputId="host"
           type={selectedTypeInverse}
         >
@@ -214,7 +214,7 @@ function DataProviderForm({
           <InputContainer.Input
             LeftIcon={null}
             placeholderText="e.g. localhost"
-            {...register("host", {
+            {...register("provider_config.host", {
               required: "Database host is required.",
               maxLength: {
                 value: 255,
@@ -224,13 +224,13 @@ function DataProviderForm({
           />
 
           <InputContainer.InputTxt classNameOnError="text-destructive-500">
-            {errors.host?.message ||
+            {errors.provider_config?.host?.message ||
               "Enter the hostname or IP address of your database."}
           </InputContainer.InputTxt>
         </InputContainer>
 
         <InputContainer
-          hasError={Boolean(errors.port)}
+          hasError={Boolean(errors.provider_config?.port)}
           inputId="port"
           type={selectedTypeInverse}
         >
@@ -240,7 +240,7 @@ function DataProviderForm({
             LeftIcon={null}
             type="number"
             placeholderText="3306"
-            {...register("port", {
+            {...register("provider_config.port", {
               required: "Database port is required.",
               valueAsNumber: true,
               min: {
@@ -255,13 +255,13 @@ function DataProviderForm({
           />
 
           <InputContainer.InputTxt classNameOnError="text-destructive-500">
-            {errors.port?.message ||
-              "Enter your MySQL database port. Default: 3306."}
+            {errors.provider_config?.port?.message ||
+              "Enter your PostgreSQL database port. Default: 5432."}
           </InputContainer.InputTxt>
         </InputContainer>
 
         <InputContainer
-          hasError={Boolean(errors.database_name)}
+          hasError={Boolean(errors.provider_config?.database_name)}
           inputId="database_name"
           type={selectedTypeInverse}
         >
@@ -270,19 +270,19 @@ function DataProviderForm({
           <InputContainer.Input
             LeftIcon={null}
             placeholderText="e.g. sales_db"
-            {...register("database_name", {
+            {...register("provider_config.database_name", {
               required: "Database name is required.",
             })}
           />
 
           <InputContainer.InputTxt classNameOnError="text-destructive-500">
-            {errors.database_name?.message ||
+            {errors.provider_config?.database_name?.message ||
               "Enter the name of your MySQL database."}
           </InputContainer.InputTxt>
         </InputContainer>
 
         <InputContainer
-          hasError={Boolean(errors.username)}
+          hasError={Boolean(errors.provider_config?.username)}
           inputId="username"
           type={selectedTypeInverse}
         >
@@ -291,18 +291,19 @@ function DataProviderForm({
           <InputContainer.Input
             LeftIcon={null}
             placeholderText="Enter database username"
-            {...register("username", {
+            {...register("provider_config.username", {
               required: "Database username is required.",
             })}
           />
 
           <InputContainer.InputTxt classNameOnError="text-destructive-500">
-            {errors.username?.message || "Enter your database username."}
+            {errors.provider_config?.username?.message ||
+              "Enter your database username."}
           </InputContainer.InputTxt>
         </InputContainer>
 
         <InputContainer
-          hasError={Boolean(errors.password)}
+          hasError={Boolean(errors.provider_config?.password)}
           inputId="password"
           type={selectedTypeInverse}
         >
@@ -312,13 +313,14 @@ function DataProviderForm({
             LeftIcon={null}
             type="password"
             placeholderText="Enter database password"
-            {...register("password", {
+            {...register("provider_config.password", {
               required: "Database password is required.",
             })}
           />
 
           <InputContainer.InputTxt classNameOnError="text-destructive-500">
-            {errors.password?.message || "Enter your MySQL database password."}
+            {errors.provider_config?.password?.message ||
+              "Enter your MySQL database password."}
           </InputContainer.InputTxt>
         </InputContainer>
       </>
@@ -329,7 +331,7 @@ function DataProviderForm({
     return (
       <>
         <InputContainer
-          hasError={Boolean(errors.host)}
+          hasError={Boolean(errors.provider_config?.host)}
           inputId="host"
           type={selectedTypeInverse}
         >
@@ -338,7 +340,7 @@ function DataProviderForm({
           <InputContainer.Input
             LeftIcon={null}
             placeholderText="e.g. localhost"
-            {...register("host", {
+            {...register("provider_config.host", {
               required: "Database host is required.",
               maxLength: {
                 value: 255,
@@ -348,13 +350,13 @@ function DataProviderForm({
           />
 
           <InputContainer.InputTxt classNameOnError="text-destructive-500">
-            {errors.host?.message ||
+            {errors.provider_config?.host?.message ||
               "Enter the hostname or IP address of your database."}
           </InputContainer.InputTxt>
         </InputContainer>
 
         <InputContainer
-          hasError={Boolean(errors.port)}
+          hasError={Boolean(errors.provider_config?.port)}
           inputId="port"
           type={selectedTypeInverse}
         >
@@ -364,7 +366,7 @@ function DataProviderForm({
             LeftIcon={null}
             type="number"
             placeholderText="5432"
-            {...register("port", {
+            {...register("provider_config.port", {
               required: "Database port is required.",
               valueAsNumber: true,
               min: {
@@ -379,13 +381,13 @@ function DataProviderForm({
           />
 
           <InputContainer.InputTxt classNameOnError="text-destructive-500">
-            {errors.port?.message ||
-              "Enter your MySQL database port. Default: 3306."}
+            {errors.provider_config?.port?.message ||
+              "Enter your PostgreSQL database port. Default: 5432."}
           </InputContainer.InputTxt>
         </InputContainer>
 
         <InputContainer
-          hasError={Boolean(errors.database_name)}
+          hasError={Boolean(errors.provider_config?.database_name)}
           inputId="database_name"
           type={selectedTypeInverse}
         >
@@ -394,19 +396,19 @@ function DataProviderForm({
           <InputContainer.Input
             LeftIcon={null}
             placeholderText="e.g. sales_db"
-            {...register("database_name", {
+            {...register("provider_config.database_name", {
               required: "Database name is required.",
             })}
           />
 
           <InputContainer.InputTxt classNameOnError="text-destructive-500">
-            {errors.database_name?.message ||
+            {errors.provider_config?.database_name?.message ||
               "Enter the name of your MySQL database."}
           </InputContainer.InputTxt>
         </InputContainer>
 
         <InputContainer
-          hasError={Boolean(errors.username)}
+          hasError={Boolean(errors.provider_config?.username)}
           inputId="username"
           type={selectedTypeInverse}
         >
@@ -415,18 +417,19 @@ function DataProviderForm({
           <InputContainer.Input
             LeftIcon={null}
             placeholderText="Enter database username"
-            {...register("username", {
+            {...register("provider_config.username", {
               required: "Database username is required.",
             })}
           />
 
           <InputContainer.InputTxt classNameOnError="text-destructive-500">
-            {errors.username?.message || "Enter your database username."}
+            {errors.provider_config?.username?.message ||
+              "Enter your database username."}
           </InputContainer.InputTxt>
         </InputContainer>
 
         <InputContainer
-          hasError={Boolean(errors.password)}
+          hasError={Boolean(errors.provider_config?.password)}
           inputId="password"
           type={selectedTypeInverse}
         >
@@ -436,13 +439,14 @@ function DataProviderForm({
             LeftIcon={null}
             type="password"
             placeholderText="Enter database password"
-            {...register("password", {
+            {...register("provider_config.password", {
               required: "Database password is required.",
             })}
           />
 
           <InputContainer.InputTxt classNameOnError="text-destructive-500">
-            {errors.password?.message || "Enter your MySQL database password."}
+            {errors.provider_config?.password?.message ||
+              "Enter your MySQL database password."}
           </InputContainer.InputTxt>
         </InputContainer>
       </>

@@ -6,8 +6,13 @@ const baseClasses = {
   `,
 };
 
-function ToggleButton({ children, onClick, className = "" }) {
-  const { selectedTypeInverse } = useThemeContext();
+function ToggleButton({
+  children,
+  onClick,
+  isReverse = false,
+  className = "",
+}) {
+  const { selectedTypeInverse, type } = useThemeContext();
   return (
     <Button
       className={`
@@ -15,7 +20,7 @@ function ToggleButton({ children, onClick, className = "" }) {
         ${className}
       `}
       token="sm"
-      type={selectedTypeInverse}
+      type={isReverse ? type : selectedTypeInverse}
       onClick={onClick}
     >
       {children}

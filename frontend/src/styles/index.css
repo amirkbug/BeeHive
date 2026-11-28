@@ -186,6 +186,11 @@
 
 --drop-shadow-400-BoxShadowM: 0px 0px 20px rgb(242 180 28 / 80%);
 
+
+/* windows shadows */
+--shadow-success-WindowShadow: 0px 0px 14px rgb(85 194 113 / 80%);
+--shadow-destructive-WindowShadow: 0px 0px 14px rgb(231 95 95 / 80%);
+
   /*Animation*/
   --default-transition-timing-function: ease-out;
 }

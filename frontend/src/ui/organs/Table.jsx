@@ -1,10 +1,7 @@
 import Button from "../molecules/Button";
-import IconDoutone from "../atoms/IconDoutone";
 
 import { createContext, useContext } from "react";
 import {
-  Pen2Icon,
-  TrashBinTrashIcon,
   WidgetIcon,
   ChartSquareIcon,
   WalletMoneyIcon,
@@ -23,6 +20,7 @@ import {
   CpuIcon,
 } from "@solar-icons/react/line-duotone";
 import { AltArrowUpIcon, AltArrowDownIcon } from "@solar-icons/react/bold";
+import NavigationButton from "./NavigationButton";
 
 //Maybe in the feature i made a reusable Compound component out of that for now its perfect
 //1)Create context
@@ -161,8 +159,8 @@ const testData = [
 //Header default data
 const tempHeaderContent = [
   {
-    content: "Icon",
-    icon: (
+    title: "Icon",
+    Icon: (
       <WidgetIcon
         size={16}
         secondaryColor="var(--color-accent-100)"
@@ -170,65 +168,41 @@ const tempHeaderContent = [
       />
     ),
     type: "primary",
+    to: "",
   },
   {
-    content: "Title",
-    icon: (
-      <ChartSquareIcon
-        size={16}
-        secondaryColor="var(--color-accent-100)"
-        secondaryOpacity={1}
-      />
-    ),
+    title: "Title",
+    Icon: ChartSquareIcon,
     type: "secondary",
+    to: "title",
   },
   {
-    content: "Value",
-    icon: (
-      <WalletMoneyIcon
-        size={16}
-        secondaryColor="var(--color-accent-100)"
-        secondaryOpacity={1}
-      />
-    ),
+    title: "balance",
+    Icon: WalletMoneyIcon,
     type: "secondary",
+    to: "balance",
   },
   {
-    content: "Daily",
-    icon: (
-      <CalendarDateIcon
-        size={16}
-        secondaryColor="var(--color-accent-100)"
-        secondaryOpacity={1}
-      />
-    ),
+    title: "Daily",
+    Icon: CalendarDateIcon,
     type: "secondary",
+    to: "daily",
   },
   {
-    content: "Weekly",
-    icon: (
-      <CalendarMarkIcon
-        size={16}
-        secondaryColor="var(--color-accent-100)"
-        secondaryOpacity={1}
-      />
-    ),
+    title: "Weekly",
+    Icon: CalendarMarkIcon,
     type: "secondary",
+    to: "weekly",
   },
   {
-    content: "Monthly",
-    icon: (
-      <CalendarIcon
-        size={16}
-        secondaryColor="var(--color-accent-100)"
-        secondaryOpacity={1}
-      />
-    ),
+    title: "Monthly",
+    Icon: CalendarIcon,
     type: "secondary",
+    to: "monthly",
   },
   {
-    content: "Actions",
-    icon: (
+    title: "Actions",
+    Icon: (
       <MenuDotsVerticalIcon
         size={16}
         secondaryColor="var(--color-accent-100)"
@@ -236,6 +210,7 @@ const tempHeaderContent = [
       />
     ),
     type: "primary",
+    to: "",
   },
 ];
 
@@ -257,14 +232,12 @@ const iconMap = {
 //Objecs for diffrent variations
 const types = {
   primary: {
-    trClasses: "bg-secondary-500",
     tdLineColorHeader: "border-primary-100",
     tdLineColor: "border-secondary-100",
     txtColor: "text-primary-100",
     iconHoverColor: "hover:text-primary-300",
   },
   secondary: {
-    trClasses: "bg-primary-100",
     tdLineColorHeader: "border-secondary-100",
     tdLineColor: "border-secondary-500",
     txtColor: "text-secondary-500",
@@ -274,16 +247,6 @@ const types = {
 
 //Base classes
 const baseClasses = {
-  tr: `
-  grid grid-cols-7
-  items-center justify-center
-  rounded-lg
-  text-secondary-500 text-12px
-  bg-secondary-100
-  transition-shadow
-  mx-1
-  `,
-
   td: `
   flex flex-row
   items-center 
@@ -332,6 +295,13 @@ const baseClasses = {
   justify-center
   border-r
   `,
+
+  iconsDiv: `
+  flex
+  items-center justify-end
+  gap-1
+  pr-6
+  `,
 };
 
 //Make the context throw and error when used outside of the bound
@@ -365,47 +335,9 @@ function Table({
   );
 }
 
-function TableBody() {
-  //3)Use the value
-  const { data, type } = useTableContext();
-
-  //Error boundry
-  const selectedTypeInverse = type === "primary" ? "secondary" : "primary";
-  const selectedType = types[selectedTypeInverse] ?? types.primary;
-
-  //Calculating whether the user is in profit or loss
-  const rowShadowClasses = data.map((item) => {
-    const values = [item.daily_profit, item.monthly_profit, item.yearly_profit];
-
-    const profitCount = values.filter((value) => value > 0).length;
-    const lossCount = values.filter((value) => value < 0).length;
-
-    if (profitCount === lossCount) {
-      return "hover:shadow-200-BoxShadowM";
-    }
-
-    return profitCount > lossCount
-      ? "hover:shadow-200-success-BoxShadowM"
-      : "hover:shadow-200-destructure-BoxShadowM";
-  });
-
+function TableBody({ children }) {
   //Component itself
-  return (
-    <tbody className={baseClasses.tbody}>
-      {data.map((item, i) => (
-        <tr
-          key={item.id}
-          className={`
-            ${baseClasses.tr}
-            ${rowShadowClasses[i]}
-            ${selectedType.trClasses}
-          `}
-        >
-          <TableCell item={item} />
-        </tr>
-      ))}
-    </tbody>
-  );
+  return <tbody className={baseClasses.tbody}>{children}</tbody>;
 }
 
 function TableHeader() {
@@ -437,8 +369,8 @@ function TableHeader() {
                 type={selectedType === "primary" ? "secondary" : "priamry"}
                 token="sm"
               >
-                {content.content}
-                {content.icon}
+                {content.title}
+                {content.Icon}
               </Button>
             </td>
           ) : (
@@ -450,10 +382,12 @@ function TableHeader() {
                 ${baseClasses.td}
               `}
             >
-              <Button type={selectedType} token="sm">
-                {content.content}
-                {content.icon}
-              </Button>
+              <NavigationButton
+                paramName="sortBy"
+                selectedTypeInverse={selectedType}
+                content={content}
+                isReverse={true}
+              />
             </td>
           ),
         )}
@@ -462,8 +396,8 @@ function TableHeader() {
   );
 }
 
-function TableCell({ item }) {
-  const { type, selectedType } = useTableContext();
+function TableCell({ item, children }) {
+  const { selectedType } = useTableContext();
 
   //Destructure the item object
   const {
@@ -471,8 +405,8 @@ function TableCell({ item }) {
     name,
     balance,
     daily_profit,
+    weekly_profit,
     monthly_profit,
-    yearly_profit,
   } = item;
 
   //Choose the icon base on the item icon_name
@@ -559,6 +493,38 @@ function TableCell({ item }) {
           ${selectedType.txtColor}
         `}
       >
+        {weekly_profit === 0 ? (
+          "-"
+        ) : weekly_profit > 0 ? (
+          <span
+            className={`
+              text-success-400
+              ${baseClasses.span}
+            `}
+          >
+            <AltArrowUpIcon size={9} color="var(--color-success-400)" />
+            {weekly_profit}
+          </span>
+        ) : (
+          <span
+            className={`
+              text-destructive-400
+              ${baseClasses.span}
+            `}
+          >
+            <AltArrowDownIcon size={9} color="var(--color-destructive-400)" />
+            {Math.abs(weekly_profit)}
+          </span>
+        )}
+      </td>
+
+      <td
+        className={`
+          justify-center
+          ${baseClasses.secondTd}
+          ${selectedType.txtColor}
+        `}
+      >
         {monthly_profit === 0 ? (
           "-"
         ) : monthly_profit > 0 ? (
@@ -583,55 +549,8 @@ function TableCell({ item }) {
           </span>
         )}
       </td>
-
-      <td
-        className={`
-          justify-center
-          ${baseClasses.secondTd}
-          ${selectedType.txtColor}
-        `}
-      >
-        {yearly_profit === 0 ? (
-          "-"
-        ) : yearly_profit > 0 ? (
-          <span
-            className={`
-              text-success-400
-              ${baseClasses.span}
-            `}
-          >
-            <AltArrowUpIcon size={9} color="var(--color-success-400)" />
-            {yearly_profit}
-          </span>
-        ) : (
-          <span
-            className={`
-              text-destructive-400
-              ${baseClasses.span}
-            `}
-          >
-            <AltArrowDownIcon size={9} color="var(--color-destructive-400)" />
-            {Math.abs(yearly_profit)}
-          </span>
-        )}
-      </td>
       <td>
-        <div
-          className="
-            flex
-            items-center justify-end
-            gap-1
-            pr-6
-          "
-        >
-          <button type="button" aria-label="Delete">
-            <IconDoutone Icon={TrashBinTrashIcon} size={16} type={type} />
-          </button>
-
-          <button type="button" aria-label="Edit">
-            <IconDoutone Icon={Pen2Icon} size={16} type={type} />
-          </button>
-        </div>
+        <div className={baseClasses.iconsDiv}>{children}</div>
       </td>
     </>
   );
@@ -645,5 +564,6 @@ function TableFooter({ children }) {
 Table.TableHeader = TableHeader;
 Table.TableBody = TableBody;
 Table.TableFooter = TableFooter;
+Table.TableCell = TableCell;
 
 export default Table;

@@ -7,7 +7,7 @@ import {
   CalendarMinimalisticIcon,
 } from "@solar-icons/react/line-duotone";
 import { useThemeContext } from "../../contexts/ThemeContext";
-import NavigationButton from "./NavigationButton";
+import NavigationButton from "../../ui/organs/NavigationButton";
 
 const baseClasses = {
   nav: `
@@ -59,6 +59,7 @@ function NavigationButtons() {
           key={content.to}
           selectedTypeInverse={selectedTypeInverse}
           content={content}
+          paramName="period"
         />
       ))}
     </nav>
