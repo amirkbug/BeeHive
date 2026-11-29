@@ -26,18 +26,18 @@ function NoData({
   const { type } = useThemeContext();
 
   return (
-    <div
+    <section
       className={`
         ${baseClasses.div}
         ${type === "primary" ? "text-secondary-500" : "text-primary-100"}
       `}
     >
-      <Icon size={32} />
+      {Icon ? <Icon size={32} /> : ""}
 
       <p className={baseClasses.p}>{title}</p>
 
       <p className={baseClasses.secondP}>{description}</p>
-    </div>
+    </section>
   );
 }
 

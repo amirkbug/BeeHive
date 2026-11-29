@@ -1,5 +1,6 @@
 import Table from "../../ui/organs/Table";
 import TableRow from "./TableRow";
+import NoDataSourcesYet from "./NoDataSourcesYet";
 
 import { useSelector } from "react-redux";
 import { useThemeContext } from "../../contexts/ThemeContext";
@@ -17,9 +18,11 @@ function DataTable() {
     <Table type={type}>
       <Table.TableHeader />
       <Table.TableBody>
-        {sortedData.map((row) => (
-          <TableRow key={row.id} row={row} />
-        ))}
+        {sortedData.length === 0 ? (
+          <NoDataSourcesYet />
+        ) : (
+          sortedData.map((row) => <TableRow key={row.id} row={row} />)
+        )}
       </Table.TableBody>
     </Table>
   );
