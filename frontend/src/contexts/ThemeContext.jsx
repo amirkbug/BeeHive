@@ -3,6 +3,33 @@ import { createContext, useContext, useEffect, useReducer } from "react";
 //1-conetxt)Create a new context provider
 export const ThemeProvider = createContext();
 
+const tempNotifications = [
+  {
+    id: 1,
+    type: "success",
+    icon: "check-circle",
+    title: "Data Source Connected Successfully",
+    description:
+      "Your data source has been connected successfully. BeeHive is now syncing your data and updating your dashboard metrics.",
+  },
+  {
+    id: 2,
+    type: "warning",
+    icon: "danger-triangle",
+    title: "KPI Threshold Almost Reached",
+    description:
+      "Your monthly revenue is approaching its target limit. Review your performance metrics to stay on track.",
+  },
+  {
+    id: 3,
+    type: "destructive",
+    icon: "close-circle",
+    title: "Data Source Connection Lost",
+    description:
+      "BeeHive can no longer retrieve data from this source. Check your connection settings and reconnect to resume data synchronization.",
+  },
+];
+
 //I decided to make a const because we have it in several places
 const WINDOW_MATCH_MEDIA = window.matchMedia(
   "(prefers-color-scheme: light)",
@@ -25,6 +52,7 @@ function intialState() {
     isLightMode,
     token: "md",
     type: isLightMode ? "primary" : "secondary",
+    notificationsData: tempNotifications,
   };
 }
 
@@ -38,6 +66,14 @@ function reducer(state, action) {
         type: action.payload ? "primary" : "secondary",
       };
 
+    case "notification/deleteNotification":
+      return {
+        ...state,
+        notificationsData: state.notificationsData.filter(
+          (notification) => notification.id !== action.payload,
+        ),
+      };
+
     default:
       throw new Error("Unknown action.");
   }
@@ -46,11 +82,8 @@ function reducer(state, action) {
 //2-context)Provide the value to the subscriptions
 function ThemeContextProvider({ children }) {
   //Variables
-  const [{ isLightMode, token, type }, dispatch] = useReducer(
-    reducer,
-    undefined,
-    intialState,
-  );
+  const [{ isLightMode, token, type, notificationsData }, dispatch] =
+    useReducer(reducer, undefined, intialState);
   const selectedTypeInverse = type === "primary" ? "secondary" : "primary";
 
   //Functions
@@ -60,6 +93,10 @@ function ThemeContextProvider({ children }) {
       type: "theme/toggleDarkMode",
       payload: value,
     });
+  }
+
+  function handleDeleteNotification(id) {
+    dispatch({ type: "notification/deleteNotification", payload: id });
   }
 
   //Responsible for changing the mode after user changed state
@@ -83,7 +120,15 @@ function ThemeContextProvider({ children }) {
 
   return (
     <ThemeProvider.Provider
-      value={{ isLightMode, token, type, selectedTypeInverse, handleDarkMode }}
+      value={{
+        isLightMode,
+        token,
+        notificationsData,
+        type,
+        selectedTypeInverse,
+        handleDarkMode,
+        handleDeleteNotification,
+      }}
     >
       {children}
     </ThemeProvider.Provider>

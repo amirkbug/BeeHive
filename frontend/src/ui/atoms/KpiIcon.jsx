@@ -24,6 +24,7 @@ const baseClasses = {
   flex
   items-center justify-center
   rounded-md
+  shrink-0
   `,
 };
 

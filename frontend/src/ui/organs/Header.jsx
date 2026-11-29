@@ -1,8 +1,7 @@
 import RadioButton from "../atoms/RadioButton";
-import FloatingButton from "../atoms/FloatingButton";
 import SearchIconV2Component from "../molecules/SearchIconV2Component";
+import Notifications from "./Notifications";
 
-import { BellRingIcon } from "@solar-icons/react/line-duotone/bell-ring";
 import { useThemeContext } from "../../contexts/ThemeContext";
 
 //Objects for diffrent variations
@@ -34,8 +33,7 @@ const baseClasses = {
 };
 
 function Header() {
-  const { isLightMode, handleDarkMode, selectedTypeInverse, type } =
-    useThemeContext();
+  const { isLightMode, handleDarkMode, type } = useThemeContext();
 
   //Error boundry
   const selectedType = Object.hasOwn(types, type) ? type : "primary";
@@ -51,11 +49,7 @@ function Header() {
       {/* <SearchIcon type={selectedTypeInverse} /> */}
       <SearchIconV2Component />
       <div className={baseClasses.div}>
-        <FloatingButton
-          type={selectedTypeInverse}
-          token="sm"
-          Icon={BellRingIcon}
-        />
+        <Notifications />
         <RadioButton
           type="darkMode"
           checked={isLightMode}
