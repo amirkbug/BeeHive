@@ -118,7 +118,6 @@ const baseClasses = {
   rounded-lg
   shrink-0
   transition-all
-  
 `,
 };
 

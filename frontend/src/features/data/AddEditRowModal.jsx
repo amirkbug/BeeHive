@@ -160,7 +160,17 @@ function AddEditRowModal({ id, children }) {
       })}
 
       <FormContainer.Window name="addEditRow">
-        <FormContainer.Header />
+        {id ? (
+          <FormContainer.Header
+            title="Edit Data Source"
+            description="Update your data source details and configuration."
+          />
+        ) : (
+          <FormContainer.Header
+            title="Add Data Source"
+            description="Connect a new data source to your dashboard and start tracking its performance."
+          />
+        )}
         <InputContainer
           hasError={Boolean(errors.name)}
           inputId="name"

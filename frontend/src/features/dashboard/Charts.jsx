@@ -12,6 +12,7 @@ const baseClasses = {
   py-5.75
   pl-5
   pr-10
+  shrink-0
 `,
 };
 

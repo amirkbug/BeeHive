@@ -66,12 +66,6 @@ function SideBarNavigationButtons() {
           Home
         </SideBarButton>
       </NavLink>
-      <NavLink className={baseClasses.navLink} to="/app/analytics">
-        <SideBarButton type={selectedTypeInverse} Icon={ChartIcon}>
-          <IconDoutone Icon={ChartIcon} size={20} type={selectedTypeInverse} />
-          Analytics
-        </SideBarButton>
-      </NavLink>
       <NavLink className={baseClasses.navLink} to="/app/data">
         <SideBarButton type={selectedTypeInverse} Icon={DatabaseIcon}>
           <IconDoutone
@@ -80,6 +74,12 @@ function SideBarNavigationButtons() {
             type={selectedTypeInverse}
           />
           Data
+        </SideBarButton>
+      </NavLink>
+      <NavLink className={baseClasses.navLink} to="/app/analytics">
+        <SideBarButton type={selectedTypeInverse} Icon={ChartIcon}>
+          <IconDoutone Icon={ChartIcon} size={20} type={selectedTypeInverse} />
+          Analytics
         </SideBarButton>
       </NavLink>
     </section>

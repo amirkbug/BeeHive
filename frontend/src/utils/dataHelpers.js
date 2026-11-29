@@ -4,6 +4,7 @@ export const convertDataSourceToNumber = (dataProvider) => {
     google_analytics: {
       balance: 125_000,
       daily_profit: 2_450,
+      weekly_profit: 17_150,
       monthly_profit: 68_500,
       yearly_profit: 824_000,
     },
@@ -11,6 +12,7 @@ export const convertDataSourceToNumber = (dataProvider) => {
     shopify: {
       balance: 48_750,
       daily_profit: 1_280,
+      weekly_profit: 8_960,
       monthly_profit: 32_400,
       yearly_profit: 389_000,
     },
@@ -18,6 +20,7 @@ export const convertDataSourceToNumber = (dataProvider) => {
     salesforce: {
       balance: 86_200,
       daily_profit: 950,
+      weekly_profit: 6_650,
       monthly_profit: 24_800,
       yearly_profit: 297_600,
     },
@@ -25,6 +28,7 @@ export const convertDataSourceToNumber = (dataProvider) => {
     hubspot: {
       balance: 35_600,
       daily_profit: 720,
+      weekly_profit: 5_040,
       monthly_profit: 18_900,
       yearly_profit: 226_800,
     },
@@ -32,6 +36,7 @@ export const convertDataSourceToNumber = (dataProvider) => {
     mysql: {
       balance: 12_450,
       daily_profit: 340,
+      weekly_profit: 2_380,
       monthly_profit: 9_200,
       yearly_profit: 110_400,
     },
@@ -39,6 +44,7 @@ export const convertDataSourceToNumber = (dataProvider) => {
     postgresql: {
       balance: 18_900,
       daily_profit: 510,
+      weekly_profit: 3_570,
       monthly_profit: 14_600,
       yearly_profit: 175_200,
     },
@@ -46,6 +52,7 @@ export const convertDataSourceToNumber = (dataProvider) => {
     custom_api: {
       balance: 64_300,
       daily_profit: 1_120,
+      weekly_profit: 7_840,
       monthly_profit: 28_700,
       yearly_profit: 344_400,
     },
@@ -55,12 +62,12 @@ export const convertDataSourceToNumber = (dataProvider) => {
     data[dataProvider] ?? {
       balance: 0,
       daily_profit: 0,
+      weekly_profit: 0,
       monthly_profit: 0,
       yearly_profit: 0,
     }
   );
 };
-
 //Calculating whether the user is in profit or loss
 export const calculateRowShadowClasses = (row) => {
   const values = [row.daily_profit, row.monthly_profit, row.yearly_profit];

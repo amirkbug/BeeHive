@@ -44,7 +44,7 @@ const baseClasses = {
   inset-ring-accent-100 inset-ring-1
   flex flex-col
   justify-start
-  max-h-126
+  max-h-126 min-w-lg
   overflow-y-auto
   gap-5
   p-5
