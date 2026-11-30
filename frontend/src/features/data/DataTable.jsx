@@ -5,7 +5,7 @@ import NoDataSourcesYet from "./NoDataSourcesYet";
 import { useSelector } from "react-redux";
 import { useThemeContext } from "../../contexts/ThemeContext";
 import { useSearchParams } from "react-router-dom";
-import { sortDataBy } from "../../utils/dataHelpers";
+import { sortDataBy } from "./utils/dataHelpers";
 
 function DataTable() {
   const { type } = useThemeContext();

@@ -222,6 +222,8 @@ body {
   background-color: var(--color-background-light);
 }
 
+
+
 .dark body {
   background-color: var(--color-background-dark);
 }
@@ -285,4 +287,13 @@ input[type="color"]::-webkit-color-swatch {
 
 html {
   overflow: hidden;
+}
+
+.search-results {
+  left: 140px;
+  transition: all 200ms ease;
+}
+
+body:has(.group\/sidebar:hover) .search-results {
+  left: 380px;
 }

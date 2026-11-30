@@ -88,7 +88,7 @@ function RadioButtonsForm({
           `}
         >
           <h3>{option.name}</h3>
-          <RadioButton type={type} token="md" />
+          <RadioButton onChange={() => {}} type={type} token="md" />
         </div>
       ))}
     </form>

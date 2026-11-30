@@ -7,7 +7,7 @@ import {
   getKpiType,
   kpiIconName,
   kpiNumberBaseOnDataSource,
-} from "../../../utils/kpiHelpers";
+} from "../../dashboard/utils/kpiHelpers";
 import { useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
 

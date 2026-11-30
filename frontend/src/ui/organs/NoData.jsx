@@ -22,14 +22,16 @@ function NoData({
   Icon = BellIcon,
   title = "Youre all caught up!",
   description = "No notifications to show right now.",
+  isInverse = false,
 }) {
-  const { type } = useThemeContext();
+  const { type, selectedTypeInverse } = useThemeContext();
+  const selectedType = isInverse ? selectedTypeInverse : type;
 
   return (
     <section
       className={`
         ${baseClasses.div}
-        ${type === "primary" ? "text-secondary-500" : "text-primary-100"}
+        ${selectedType === "primary" ? "text-secondary-500" : "text-primary-100"}
       `}
     >
       {Icon ? <Icon size={32} /> : ""}

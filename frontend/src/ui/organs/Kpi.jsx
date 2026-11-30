@@ -1,8 +1,8 @@
 import KpiIcon from "../atoms/KpiIcon";
 import CircularProgressbar from "../atoms/CircularProgressbar";
+import useCustomColor from "../../hooks/useCustomColor";
 
 import { Chart2Icon, ChartSquare2Icon } from "@solar-icons/react/line-duotone";
-import useCustomColor from "../../hooks/useCustomColor";
 
 // Object for different variations
 const types = {

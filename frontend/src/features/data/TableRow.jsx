@@ -5,7 +5,7 @@ import ConfirmDeleteModal from "./ConfirmDeleteModal";
 
 import { TrashBinTrashIcon } from "@solar-icons/react/line-duotone";
 import { useThemeContext } from "../../contexts/ThemeContext";
-import { calculateRowShadowClasses } from "../../utils/dataHelpers";
+import { calculateRowShadowClasses } from "./utils/dataHelpers";
 
 import EditRow from "./EditRow";
 

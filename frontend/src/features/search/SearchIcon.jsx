@@ -1,5 +1,5 @@
-import FloatingButton from "../atoms/FloatingButton";
-import InputContainer from "./InputContainer";
+import FloatingButton from "../../ui/atoms/FloatingButton";
+import InputContainer from "../../ui/molecules/InputContainer";
 
 import { useState } from "react";
 import { MagnifierIcon } from "@solar-icons/react/line-duotone/magnifier";

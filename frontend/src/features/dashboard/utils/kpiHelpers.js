@@ -3,7 +3,7 @@ import {
   currencyFormatter,
   decimalFormatter,
   numberFormatter,
-} from "./numberHelpers";
+} from "../../../utils/numberHelpers";
 
 import {
   CartLargeIcon,

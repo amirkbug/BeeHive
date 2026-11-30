@@ -24,7 +24,7 @@ import { Controller, useForm } from "react-hook-form";
 import { addData, editData } from "./dataSlice";
 import { useDispatch, useSelector } from "react-redux";
 import React, { useState } from "react";
-import { convertDataSourceToNumber } from "../../utils/dataHelpers";
+import { convertDataSourceToNumber } from "./utils/dataHelpers";
 
 const baseClasses = {
   div: `

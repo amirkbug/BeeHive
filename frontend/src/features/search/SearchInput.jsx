@@ -1,8 +1,6 @@
-import IconDoutone from "../atoms/IconDoutone";
+import IconDoutone from "../../ui/atoms/IconDoutone";
 
-import { useState } from "react";
-import { MagnifierIcon } from "@solar-icons/react/line-duotone/magnifier";
-import { useThemeContext } from "../../contexts/ThemeContext";
+import { MagnifierIcon } from "@solar-icons/react/line-duotone";
 
 const baseClasses = {
   div: `
@@ -11,6 +9,7 @@ const baseClasses = {
   transition-all
   hover:shadow-300-BoxShadowM
   rounded-full
+  max-w-50sdf
   `,
 
   button: `
@@ -29,17 +28,19 @@ const baseClasses = {
   transition-opacity duration-100
   focus:outline-none
   appearance-none
+  min-w-10
+  text-14px
 `,
 };
 
-function SearchIconV2Component() {
-  const [isOpen, setIsOpen] = useState(false);
-  const { type, selectedTypeInverse } = useThemeContext();
-
-  function handleOpen() {
-    setIsOpen((prev) => !prev);
-  }
-
+function SearchInput({
+  onOpen,
+  isOpen,
+  type,
+  selectedTypeInverse,
+  search,
+  setSearch,
+}) {
   return (
     <div
       className={`
@@ -49,7 +50,7 @@ function SearchIconV2Component() {
       `}
     >
       <button
-        onClick={handleOpen}
+        onClick={onOpen}
         className={`
           ${baseClasses.button}
         `}
@@ -61,6 +62,9 @@ function SearchIconV2Component() {
         />
       </button>
       <input
+        autoComplete="off"
+        value={search}
+        onChange={(e) => setSearch(e.target.value)}
         className={`
           ${baseClasses.input}
           ${type === "primary" ? "text-primary-100 placeholder:text-primary-500" : "text-secondary-500 placeholder:text-secondary-200"}
@@ -74,4 +78,4 @@ function SearchIconV2Component() {
   );
 }
 
-export default SearchIconV2Component;
+export default SearchInput;

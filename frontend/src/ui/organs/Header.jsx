@@ -1,5 +1,5 @@
 import RadioButton from "../atoms/RadioButton";
-import SearchIconV2Component from "../molecules/SearchIconV2Component";
+import SearchComponent from "../../features/search/SearchComponent";
 import Notifications from "./Notifications";
 
 import { useThemeContext } from "../../contexts/ThemeContext";
@@ -47,7 +47,7 @@ function Header() {
       `}
     >
       {/* <SearchIcon type={selectedTypeInverse} /> */}
-      <SearchIconV2Component />
+      <SearchComponent />
       <div className={baseClasses.div}>
         <Notifications />
         <RadioButton

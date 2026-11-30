@@ -8,7 +8,7 @@ import {
   getKpiType,
   kpiIconName,
   kpiNumberBaseOnDataSource,
-} from "../../utils/kpiHelpers";
+} from "./utils/kpiHelpers";
 import { useSearchParams } from "react-router-dom";
 
 const baseClasses = {
@@ -24,7 +24,7 @@ const baseClasses = {
   `,
 };
 
-function KpisDashboard() {
+function Kpis() {
   const { selectedTypeInverse } = useThemeContext();
   const [searchParams] = useSearchParams();
   const targetPeriod = searchParams.get("period") || "monthly";
@@ -56,4 +56,4 @@ function KpisDashboard() {
   );
 }
 
-export default KpisDashboard;
+export default Kpis;

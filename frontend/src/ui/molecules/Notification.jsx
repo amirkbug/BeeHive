@@ -42,6 +42,7 @@ function Notification({
 }) {
   const selectedIcon = notificationIconName(Icon);
   const { handleDeleteNotification } = useThemeContext();
+
   function handleDelete(e) {
     e.stopPropagation();
     handleDeleteNotification(notificationId);
@@ -51,7 +52,7 @@ function Notification({
     <section
       className={`
         ${baseClasses.section}
-        ${type === "primary" ? "text-secondary-500 border-b-secondary-500/10" : "text-primary-100 border-b-primary-100/20"}
+        ${type === "primary" ? "text-primary-100 border-b-primary-100/20" : "text-secondary-500 border-b-secondary-500/10"}
       `}
     >
       <KpiIcon token="lg" type={kpiIconType} Icon={selectedIcon} />

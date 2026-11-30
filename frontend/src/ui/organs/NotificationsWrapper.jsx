@@ -1,5 +1,5 @@
 import Notification from "../molecules/Notification";
-import NoNotificationsHere from "./NoData";
+import NoData from "./NoData";
 
 import { createPortal } from "react-dom";
 import { useOutsideClick } from "../../hooks/useOutsideClick";
@@ -39,7 +39,7 @@ function NotificationsWrapper({ notificationsData, isOpen, onClose }) {
       ref={ref}
       className={`
         ${baseClasses.article}
-        ${type === "primary" ? "bg-primary-100" : "bg-secondary-500"}
+        ${type === "primary" ? " bg-secondary-500" : "bg-primary-100"}
         ${isOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"}
       `}
     >
@@ -57,7 +57,7 @@ function NotificationsWrapper({ notificationsData, isOpen, onClose }) {
             />
           ))
         ) : (
-          <NoNotificationsHere />
+          <NoData isInverse />
         )}
       </div>
     </article>,
