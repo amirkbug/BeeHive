@@ -1,5 +1,5 @@
-import { LetterIcon } from "@solar-icons/react/linear";
-import { createContext, useContext } from "react";
+import { LetterIcon, EyeIcon, EyeClosedIcon } from "@solar-icons/react/linear";
+import { createContext, useContext, useState } from "react";
 
 //1)Create context
 const InputContext = createContext();
@@ -131,12 +131,17 @@ function Input({
   LeftIcon = LetterIcon,
   classNameMainContainer = "",
   children,
+  type = "text",
   ...inputProps
 }) {
   //Use context
   const { tokens, selectedToken, selectedType, inputId, hasError } =
     useFormContext();
 
+  const [showPassword, setShowPassword] = useState(false);
+
+  const isPassword = type === "password";
+  const inputType = isPassword && showPassword ? "text" : type;
   return (
     <div
       className={`
@@ -162,7 +167,7 @@ function Input({
         )}
         <input
           id={inputId}
-          type="text"
+          type={inputType}
           placeholder={placeholderText}
           className={`
             ${base.inputClassesBase}
@@ -174,6 +179,20 @@ function Input({
         />
       </div>
       {children}
+      {isPassword && (
+        <button
+          type="button"
+          onClick={() => setShowPassword((prev) => !prev)}
+          onMouseDown={(e) => e.preventDefault()}
+          className="
+            flex
+            items-center justify-center
+            cursor-pointer
+          "
+        >
+          {showPassword ? <EyeIcon size={18} /> : <EyeClosedIcon size={18} />}
+        </button>
+      )}
     </div>
   );
 }

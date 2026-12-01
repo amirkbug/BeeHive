@@ -1,4 +1,4 @@
-import RadioButton from "../atoms/RadioButton";
+import RadioButton from "../atoms/CheckBox";
 import SearchComponent from "../../features/search/SearchComponent";
 import Notifications from "./Notifications";
 

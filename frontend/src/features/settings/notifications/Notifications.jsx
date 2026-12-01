@@ -4,7 +4,7 @@ import {
   LetterIcon,
   ShieldWarningIcon,
 } from "@solar-icons/react/line-duotone";
-import RadioButtonsForm from "./RadioButtonsForm";
+import CheckBoxesForm from "./CheckBoxesForm";
 
 const emailNotifications = [
   {
@@ -117,22 +117,22 @@ const baseClasses = {
 function Notifications() {
   return (
     <section className={baseClasses.section}>
-      <RadioButtonsForm
+      <CheckBoxesForm
         options={emailNotifications}
         title="Email Notifications"
         Icon={LetterIcon}
       />
-      <RadioButtonsForm
+      <CheckBoxesForm
         options={inAppNotifications}
         title="In-App Notifications"
         Icon={BellIcon}
       />
-      <RadioButtonsForm
+      <CheckBoxesForm
         options={reportsNotifications}
         title="Reports"
         Icon={ChartSquareIcon}
       />
-      <RadioButtonsForm
+      <CheckBoxesForm
         options={alertsNotifications}
         title="Alerts"
         Icon={ShieldWarningIcon}

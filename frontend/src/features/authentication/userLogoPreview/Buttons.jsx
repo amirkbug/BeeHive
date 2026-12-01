@@ -1,9 +1,11 @@
 import UserProfile from "../../../ui/atoms/UserProfile";
 import Button from "../../../ui/molecules/Button";
+import FormContainer from "../../../ui/organs/FormContainer";
 
 import { useThemeContext } from "../../../contexts/ThemeContext";
 import { LinkIcon, PenIcon } from "@solar-icons/react/linear";
 import { useSelector } from "react-redux";
+import { useNavigate } from "react-router-dom";
 
 const baseClasses = {
   div: `
@@ -25,6 +27,7 @@ const baseClasses = {
 function Buttons() {
   const { type } = useThemeContext();
   const { userBackgroundColor } = useSelector((state) => state.settings);
+  const navigate = useNavigate();
 
   return (
     <div
@@ -46,10 +49,16 @@ function Buttons() {
           Copy Link
           <LinkIcon size={18} />
         </Button>
-        <Button type={`outline_${type}`}>
-          Edit Profile
-          <PenIcon size={18} />
-        </Button>
+        <FormContainer.CloseButton>
+          <Button
+            htmlType="submit"
+            onClick={() => navigate("settings")}
+            type={`outline_${type}`}
+          >
+            Edit Profile
+            <PenIcon size={18} />
+          </Button>
+        </FormContainer.CloseButton>
       </div>
     </div>
   );

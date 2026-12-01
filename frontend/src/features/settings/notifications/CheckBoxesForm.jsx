@@ -1,5 +1,5 @@
 import IconDoutone from "../../../ui/atoms/IconDoutone";
-import RadioButton from "../../../ui/atoms/RadioButton";
+import CheckBox from "../../../ui/atoms/CheckBox";
 
 import { useThemeContext } from "../../../contexts/ThemeContext";
 import { LetterIcon } from "@solar-icons/react/line-duotone";
@@ -57,7 +57,7 @@ const baseClasses = {
     `,
 };
 
-function RadioButtonsForm({
+function SwitchButtonsForm({
   title = "Email Notifications",
   Icon = LetterIcon,
   options = notificationSettingsTemp,
@@ -88,11 +88,11 @@ function RadioButtonsForm({
           `}
         >
           <h3>{option.name}</h3>
-          <RadioButton onChange={() => {}} type={type} token="md" />
+          <CheckBox type={type} token="md" />
         </div>
       ))}
     </form>
   );
 }
 
-export default RadioButtonsForm;
+export default SwitchButtonsForm;

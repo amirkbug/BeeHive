@@ -67,11 +67,11 @@ const baseClasses = {
   `,
 };
 
-function CheckBoxes({
+function CheckBox({
   type = "darkMode",
   token = "sm",
   checked = false,
-  onChange,
+  onChange = () => {},
 }) {
   //Error boundry
   const isDarkMode = type === "darkMode";
@@ -103,7 +103,7 @@ function CheckBoxes({
       <input
         type="checkbox"
         onChange={onChange}
-        checked={checked}
+        defaultChecked={checked}
         className={`
           ${baseClasses.inputBase}
           ${selectedType.inputClasses}
@@ -124,4 +124,4 @@ function CheckBoxes({
   );
 }
 
-export default CheckBoxes;
+export default CheckBox;

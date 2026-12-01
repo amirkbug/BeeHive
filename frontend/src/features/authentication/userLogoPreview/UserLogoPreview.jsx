@@ -15,10 +15,10 @@ function UserLogoPreview() {
   const { selectedTypeInverse } = useThemeContext();
 
   return (
-    <FormContainer type={selectedTypeInverse}>
+    <FormContainer onSubmit={() => {}} type={selectedTypeInverse}>
       <FormContainer.OpenButton opens="userLogoPreview">
         <button className={baseClasses.button}>
-          <UserProfile token="lg" />
+          <UserProfile token="lg" disabled />
         </button>
       </FormContainer.OpenButton>
       <FormContainer.Overlay />

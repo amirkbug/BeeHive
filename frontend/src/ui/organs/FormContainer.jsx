@@ -386,7 +386,14 @@ function OpenButton({ children, opens: openWindowName, onOpen = () => {} }) {
 function CloseButton({ children }) {
   const { close } = useFormContext();
 
-  return cloneElement(children, { onClick: close });
+  const onClick = children.props.onClick;
+
+  return cloneElement(children, {
+    onClick: (event) => {
+      onClick?.(event);
+      close();
+    },
+  });
 }
 
 const headerBaseClasses = {

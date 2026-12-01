@@ -14,6 +14,9 @@ import {
   UserPlusIcon,
 } from "@solar-icons/react/linear";
 import { FaGithub } from "react-icons/fa";
+import { useForm } from "react-hook-form";
+import { useDispatch, useSelector } from "react-redux";
+import { login, signup } from "./authenticationSlice";
 
 const AuthenticationContext = createContext();
 
@@ -74,6 +77,7 @@ const baseClasses = {
   text-14px font-bold
   hover:underline
   cursor-pointer
+  ml-2.5
   `,
 };
 //We decided to handle state with useReducer
@@ -104,6 +108,7 @@ function AuthenticationLayout({ children }) {
     initialState,
   );
   const { type } = useThemeContext();
+  const { user } = useSelector((state) => state.authentication);
 
   const backgroundImageBaseOnCondition =
     type === "primary"
@@ -128,6 +133,7 @@ function AuthenticationLayout({ children }) {
         handleHideForm,
         handleShowForm,
         type,
+        user,
       }}
     >
       <main
@@ -183,7 +189,7 @@ function ClickAbleLogo() {
   const { handleHideForm } = useAuthenticationContext();
   return (
     <button type="button" onClick={(e) => handleHideForm(e)}>
-      <FormContainer.Logo emoji=""/>
+      <FormContainer.Logo emoji="" />
     </button>
   );
 }
@@ -212,7 +218,20 @@ function TextButton({ children, formType }) {
 
 //Login form
 function Login() {
-  const { activeForm, type } = useAuthenticationContext();
+  const { activeForm, type, user } = useAuthenticationContext();
+  const { register, handleSubmit, formState } = useForm({
+    defaultValues: user,
+  });
+
+  const { errors } = formState;
+
+  const { error } = useSelector((state) => state.authentication);
+
+  const dispatch = useDispatch();
+
+  function onSubmit(data) {
+    dispatch(login(data));
+  }
 
   return (
     <div
@@ -221,30 +240,66 @@ function Login() {
         ${getFormVisibility(activeForm, "login")}
       `}
     >
-      <FormContainer type={type}>
+      <FormContainer
+        isValid={formState.isValid}
+        onSubmit={handleSubmit(onSubmit)}
+        type={type}
+      >
         <FormContainer.Form>
           <ClickAbleLogo />
           <FormContainer.Title>Login</FormContainer.Title>
           <FormContainer.Description>
-            You dont have an account?{" "}
+            You dont have an account?
             <TextButton formType="signup">Signup</TextButton>
             {"  "}
             here
           </FormContainer.Description>
-          <InputContainer token="md" type={type}>
+          <InputContainer
+            hasError={Boolean(errors.gmail)}
+            token="md"
+            type={type}
+          >
             <InputContainer.InputTxt>Gmail :</InputContainer.InputTxt>
-            <InputContainer.Input placeholderText="Enter your email address"></InputContainer.Input>
+            <InputContainer.Input
+              {...register("gmail", {
+                required: "Email is required",
+                pattern: {
+                  value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                  message: "Please enter a valid email address",
+                },
+              })}
+              placeholderText="Enter your email address"
+            />
+            <InputContainer.InputTxt>
+              {errors.gmail?.message || ""}
+            </InputContainer.InputTxt>
           </InputContainer>
-          <InputContainer token="md" type={type}>
+          <InputContainer
+            hasError={Boolean(errors.password)}
+            token="md"
+            type={type}
+          >
             <InputContainer.InputTxt>Password :</InputContainer.InputTxt>
             <InputContainer.Input
+              {...register("password", {
+                required: "Password is required",
+                minLength: {
+                  value: 8,
+                  message: "Password must be at least 8 characters",
+                },
+                pattern: {
+                  value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/,
+                  message:
+                    "Password must contain uppercase, lowercase, and a number",
+                },
+              })}
+              type="password"
               LeftIcon={LockPasswordIcon}
               placeholderText="*******"
-            >
-              <InputContainer.InputRightContent>
-                <EyeClosedIcon size={18} />
-              </InputContainer.InputRightContent>
-            </InputContainer.Input>
+            />
+            <InputContainer.InputTxt>
+              {errors.password?.message || error || ""}
+            </InputContainer.InputTxt>
           </InputContainer>
 
           <TextButton formType="forgotPassword">Forgot password?</TextButton>
@@ -267,7 +322,21 @@ function Login() {
 
 //Signup form
 function SignUp() {
-  const { activeForm, type } = useAuthenticationContext();
+  const { activeForm, type, user } = useAuthenticationContext();
+
+  const { register, handleSubmit, formState, getValues } = useForm({
+    defaultValues: { ...user, password2: user.password },
+  });
+
+  const { errors } = formState;
+
+  const { error } = useSelector((state) => state.authentication);
+
+  const dispatch = useDispatch();
+
+  function onSubmit(data) {
+    dispatch(signup(data));
+  }
   return (
     <div
       className={`
@@ -275,7 +344,11 @@ function SignUp() {
         ${getFormVisibility(activeForm, "signup")}
       `}
     >
-      <FormContainer type={type}>
+      <FormContainer
+        isValid={formState.isValid}
+        onSubmit={handleSubmit(onSubmit)}
+        type={type}
+      >
         <FormContainer.Form>
           <ClickAbleLogo />
           <FormContainer.Title>Sign up</FormContainer.Title>
@@ -283,34 +356,76 @@ function SignUp() {
             You have an account? <TextButton formType="login">Login</TextButton>{" "}
             here
           </FormContainer.Description>
-          <InputContainer token="md" type={type}>
+          <InputContainer
+            hasError={Boolean(errors.gmail)}
+            token="md"
+            type={type}
+          >
             <InputContainer.InputTxt>Gmail :</InputContainer.InputTxt>
-            <InputContainer.Input placeholderText="Enter your email address"></InputContainer.Input>
+            <InputContainer.Input
+              {...register("gmail", {
+                required: "Email is required",
+                pattern: {
+                  value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
+                  message: "Please enter a valid email address",
+                },
+              })}
+              placeholderText="Enter your email address"
+            />
+            <InputContainer.InputTxt>
+              {errors.gmail?.message || ""}
+            </InputContainer.InputTxt>
           </InputContainer>
 
-          <InputContainer token="md" type={type}>
+          <InputContainer
+            hasError={Boolean(errors.password)}
+            token="md"
+            type={type}
+          >
             <InputContainer.InputTxt>Password :</InputContainer.InputTxt>
             <InputContainer.Input
+              {...register("password", {
+                required: "Password is required",
+                minLength: {
+                  value: 8,
+                  message: "Password must be at least 8 characters",
+                },
+                pattern: {
+                  value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/,
+                  message:
+                    "Password must contain uppercase, lowercase, and a number",
+                },
+              })}
+              type="password"
               LeftIcon={LockPasswordIcon}
               placeholderText="*******"
-            >
-              <InputContainer.InputRightContent>
-                <EyeClosedIcon size={18} />
-              </InputContainer.InputRightContent>
-            </InputContainer.Input>
+            />
+            <InputContainer.InputTxt>
+              {errors.password?.message || ""}
+            </InputContainer.InputTxt>
           </InputContainer>
-          <InputContainer token="md" type={type}>
+          <InputContainer
+            hasError={Boolean(errors.password2)}
+            token="md"
+            type={type}
+          >
             <InputContainer.InputTxt>
               Confirm password :
             </InputContainer.InputTxt>
+
             <InputContainer.Input
+              {...register("password2", {
+                required: "Please confirm your password",
+                validate: (value) =>
+                  value === getValues("password") || "Passwords do not match",
+              })}
+              type="password"
               LeftIcon={LockPasswordIcon}
               placeholderText="*******"
-            >
-              <InputContainer.InputRightContent>
-                <EyeClosedIcon size={18} />
-              </InputContainer.InputRightContent>
-            </InputContainer.Input>
+            />
+            <InputContainer.InputTxt>
+              {errors.password2?.message || error || ""}
+            </InputContainer.InputTxt>
           </InputContainer>
 
           <FormContainer.Footer>
@@ -376,6 +491,19 @@ function ForgotPassword() {
   );
 }
 
+//This is for authorization
+function NotAuthorizedUser() {
+  return (
+    <div
+      className="
+        z-10
+      "
+    >
+      Hi
+    </div>
+  );
+}
+
 AuthenticationLayout.FrameRing = FrameRing;
 AuthenticationLayout.HoverLogo = HoverLogo;
 AuthenticationLayout.Overlay = Overlay;
@@ -383,5 +511,6 @@ AuthenticationLayout.Overlay = Overlay;
 AuthenticationLayout.Login = Login;
 AuthenticationLayout.SignUp = SignUp;
 AuthenticationLayout.ForgotPassword = ForgotPassword;
+AuthenticationLayout.NotAuthorizedUser = NotAuthorizedUser;
 
 export default AuthenticationLayout;

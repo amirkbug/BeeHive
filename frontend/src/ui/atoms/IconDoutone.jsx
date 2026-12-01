@@ -19,11 +19,13 @@ function IconDoutone({
   size = 20,
   type = "primary",
   className = "",
+  onCLick = () => {},
 }) {
   const selectedType = types[type] ?? types.primary;
 
   return (
     <Icon
+      onClick={onCLick}
       secondaryColor="var(--color-accent-100)"
       className={`
         ${baseClasses.icon}

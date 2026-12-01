@@ -9,7 +9,7 @@ const baseClasses = {
   transition-all
   hover:shadow-300-BoxShadowM
   rounded-full
-  max-w-50sdf
+  max-w-50
   `,
 
   button: `

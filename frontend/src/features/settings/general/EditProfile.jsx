@@ -1,8 +1,6 @@
 import UserProfile from "../../../ui/atoms/UserProfile";
-import IconDoutone from "../../../ui/atoms/IconDoutone";
 
 import { useThemeContext } from "../../../contexts/ThemeContext";
-import { Pen2Icon } from "@solar-icons/react/line-duotone";
 import { useSelector } from "react-redux";
 
 const baseClasses = {
@@ -38,20 +36,13 @@ function EditProfile() {
       className={`
         ${
         type === "primary"
-        ? "from-(--profile-bg) to-primary-100"
+        ? "from-(--profile-bg) to-primary-100 "
         : "from-(--profile-bg) to-secondary-500"
         }
         ${baseClasses.div}
       `}
     >
       <UserProfile token="xl" />
-
-      <IconDoutone
-        type={type}
-        className={baseClasses.iconDoutone}
-        Icon={Pen2Icon}
-        size={35}
-      />
     </div>
   );
 }
