@@ -1,0 +1,113 @@
+
+Table users {
+  id int [pk, increment]
+  username varchar(150) [unique, not null]
+  email varchar(254) [unique, not null]
+  password varchar(128) [not null]
+
+  created_at datetime [not null]
+  updated_at datetime [not null]
+}
+
+Table settings_general {
+  id int [pk, increment]
+  user_id int [unique, not null]
+
+  profile_pic varchar
+  background_color varchar
+  is_light_mode boolean
+  sync_frequency varchar
+  customization_preset varchar
+  language varchar
+
+  created_at datetime
+  updated_at datetime
+}
+
+Table settings_customization {
+  id int [pk, increment]
+  user_id int [unique, not null]
+
+  kpi_colors json
+  charts_colors json
+
+  created_at datetime
+  updated_at datetime
+}
+
+Table settings_notifications {
+  id int [pk, increment]
+  user_id int [unique, not null]
+
+  // Email
+  receive_email_notifications boolean
+  weekly_summary_report boolean
+  monthly_analytics_report boolean
+  product_updates boolean
+  security_alerts boolean
+
+  // In-App
+  kpi_updates boolean
+  data_import_completed boolean
+  data_export_completed boolean
+  system_announcements boolean
+  error_notifications boolean
+
+  // Reports
+  daily_report boolean
+  weekly_report boolean
+  monthly_report boolean
+
+  // Alerts
+  failed_data_sync boolean
+  missing_data boolean
+  account_security_alerts boolean
+  unusual_kpi_changes boolean
+
+  created_at datetime
+  updated_at datetime
+}
+
+Table data_sources {
+  id int [pk, increment]
+  user_id int [not null]
+
+  name varchar(150) [not null]
+  provider_type varchar(50) [not null]
+  icon_name varchar(100)
+  provider_config json
+  is_active boolean [default: true]
+
+  created_at datetime
+  updated_at datetime
+}
+
+Table kpis {
+  id int [pk, increment]
+  user_id int [not null]
+  data_source_id int [not null]
+
+  title varchar(150) [not null]
+  icon varchar(100)
+  metric_key varchar(100) [not null]
+  trend_direction varchar(50)
+  number_format varchar(50)
+  kpi_caption varchar(255)
+
+  // Targets
+  targets json
+
+  created_at datetime
+  updated_at datetime
+}
+
+// Relationships
+
+Ref: settings_general.user_id - users.id
+Ref: settings_customization.user_id - users.id
+Ref: settings_notifications.user_id - users.id
+
+Ref: data_sources.user_id > users.id
+
+Ref: kpis.user_id > users.id
+Ref: kpis.data_source_id > data_sources.id
