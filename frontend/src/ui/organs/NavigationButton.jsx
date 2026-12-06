@@ -3,12 +3,7 @@ import ToggleButton from "../molecules/ToggleButton";
 
 import { useSearchParams } from "react-router-dom";
 
-function NavigationButton({
-  selectedTypeInverse,
-  content,
-  isReverse = false,
-  paramName,
-}) {
+function NavigationButton({ content, isReverse = false, paramName }) {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const isActive = searchParams.get(paramName) === content.to;
@@ -26,7 +21,7 @@ function NavigationButton({
     >
       <ToggleButton isReverse={isReverse} onClick={handleClick}>
         <p>{content.title}</p>
-        <IconDoutone Icon={content.Icon} size={16} type={selectedTypeInverse} />
+        <IconDoutone isTypeInverse={isReverse} Icon={content.Icon} size={16} />
       </ToggleButton>
     </a>
   );

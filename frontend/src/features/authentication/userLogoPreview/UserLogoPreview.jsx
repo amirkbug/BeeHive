@@ -3,8 +3,6 @@ import Buttons from "./Buttons";
 import Inputs from "./Inputs";
 import UserProfile from "../../../ui/atoms/UserProfile";
 
-import { useThemeContext } from "../../../contexts/ThemeContext";
-
 const baseClasses = {
   button: `
   self-center
@@ -12,10 +10,8 @@ const baseClasses = {
 };
 
 function UserLogoPreview() {
-  const { selectedTypeInverse } = useThemeContext();
-
   return (
-    <FormContainer onSubmit={() => {}} type={selectedTypeInverse}>
+    <FormContainer onSubmit={() => {}}>
       <FormContainer.OpenButton opens="userLogoPreview">
         <button className={baseClasses.button}>
           <UserProfile token="lg" disabled />

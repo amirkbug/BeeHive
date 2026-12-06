@@ -1,8 +1,7 @@
 import { BellIcon } from "@solar-icons/react/linear";
-import { useThemeContext } from "../../contexts/ThemeContext";
 
 const baseClasses = {
-  div: `
+  section: `
     flex flex-col
     items-center
     gap-2
@@ -24,14 +23,11 @@ function NoData({
   description = "No notifications to show right now.",
   isInverse = false,
 }) {
-  const { type, selectedTypeInverse } = useThemeContext();
-  const selectedType = isInverse ? selectedTypeInverse : type;
-
   return (
     <section
       className={`
-        ${baseClasses.div}
-        ${selectedType === "primary" ? "text-secondary-500" : "text-primary-100"}
+        ${baseClasses.section}
+        ${isInverse ? "text-secondary-300 dark:text-primary-300" : "dark:text-secondary-300 text-primary-300"}
       `}
     >
       {Icon ? <Icon size={32} /> : ""}

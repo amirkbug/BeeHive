@@ -1,9 +1,8 @@
-import { useThemeContext } from "../../contexts/ThemeContext";
-
 const baseClasses = {
   header: `
     flex flex-col
-    
+    text-secondary-500
+    dark:text-primary-100
   `,
   h1: `
     text-20px font-semibold
@@ -11,15 +10,8 @@ const baseClasses = {
 };
 
 function Explanations({ title = "Customize Chart Colors", children }) {
-  const { type } = useThemeContext();
-
   return (
-    <header
-      className={`
-        ${baseClasses.header}
-        ${type === "primary" ? "text-secondary-500" : "text-primary-100"}
-      `}
-    >
+    <header className={baseClasses.header}>
       <h1 className={baseClasses.h1}>{title}</h1>
       {children}
     </header>

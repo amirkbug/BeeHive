@@ -1,4 +1,4 @@
-import KpiFormButtons from "./FormButtons";
+import FormButtons from "./FormButtons";
 import Pagination from "./Pagination";
 
 const baseClasses = {
@@ -12,10 +12,10 @@ const baseClasses = {
   `,
 };
 
-function Footer({ reset, selectedTypeInverse }) {
+function Footer({ reset }) {
   return (
     <footer className={baseClasses.footer}>
-      <KpiFormButtons reset={reset} selectedTypeInverse={selectedTypeInverse} />
+      <FormButtons reset={reset} />
       <Pagination />
     </footer>
   );

@@ -5,18 +5,11 @@ import SideBarButton from "./SideBarButton";
 import IconDoutone from "../atoms/IconDoutone";
 
 import { NavLink, Link } from "react-router-dom";
-import { useThemeContext } from "../../contexts/ThemeContext";
 import {
   HomeIcon,
   ChartIcon,
   DatabaseIcon,
 } from "@solar-icons/react/line-duotone";
-
-//Objects for diffrent variations
-const types = {
-  primary: "bg-primary-100",
-  secondary: "bg-secondary-500",
-};
 
 //Base classes
 const baseClasses = {
@@ -32,10 +25,17 @@ const baseClasses = {
   transition-all
   group-hover/sidebar:min-w-80.5 group-hover/sidebar:shadow-300-BoxShadowM
   sidebar-main
+  bg-primary-100
+  dark:bg-secondary-500
   `,
 
   logo: `
   self-center
+  `,
+
+  line: `
+  bg-secondary-500/10!
+  dark:bg-primary-100/10!
   `,
 
   navLink: `
@@ -44,41 +44,34 @@ const baseClasses = {
 };
 
 function SideBarNavigationButtons() {
-  const { selectedTypeInverse, type } = useThemeContext();
-
   return (
     <section
       className={`
         ${baseClasses.section}
-        ${types[type]}
       `}
     >
       <Link to="/app/aboutus" className={baseClasses.logo}>
-        <Logo logoType="secondary" type={type} token="xl" />
+        <Logo logoType="secondary" type="primary" token="xl" />
       </Link>
-      <Line orientation="vertical" />
+      <Line className={baseClasses.line} orientation="vertical" />
 
       <UserLogoPreview />
 
       <NavLink className={baseClasses.navLink} to="/app/dashboard?period=daily">
-        <SideBarButton type={selectedTypeInverse} Icon={HomeIcon}>
-          <IconDoutone Icon={HomeIcon} size={20} type={selectedTypeInverse} />
+        <SideBarButton isTypeInverse Icon={HomeIcon}>
+          <IconDoutone isTypeInverse Icon={HomeIcon} size={20} />
           Home
         </SideBarButton>
       </NavLink>
       <NavLink className={baseClasses.navLink} to="/app/data">
-        <SideBarButton type={selectedTypeInverse} Icon={DatabaseIcon}>
-          <IconDoutone
-            Icon={DatabaseIcon}
-            size={20}
-            type={selectedTypeInverse}
-          />
+        <SideBarButton isTypeInverse Icon={DatabaseIcon}>
+          <IconDoutone Icon={DatabaseIcon} isTypeInverse size={20} />
           Data
         </SideBarButton>
       </NavLink>
       <NavLink className={baseClasses.navLink} to="/app/analytics">
-        <SideBarButton type={selectedTypeInverse} Icon={ChartIcon}>
-          <IconDoutone Icon={ChartIcon} size={20} type={selectedTypeInverse} />
+        <SideBarButton isTypeInverse Icon={ChartIcon}>
+          <IconDoutone isTypeInverse Icon={ChartIcon} size={20} />
           Analytics
         </SideBarButton>
       </NavLink>

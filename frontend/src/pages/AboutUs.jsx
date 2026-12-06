@@ -1,7 +1,5 @@
 import AboutUsBlock from "../features/aboutUs/AboutUsBlock";
 
-import { useThemeContext } from "../contexts/ThemeContext";
-
 const baseClasses = {
   div: `
   w-full h-full
@@ -18,20 +16,17 @@ const baseClasses = {
   gap-10
   px-5 py-8
   rounded-lg
+
+  bg-primary-100
+  dark:bg-secondary-500
   `,
 };
 
 function AboutUs() {
-  const { type } = useThemeContext();
   return (
     <div className={baseClasses.div}>
-      <main
-        className={`
-          ${baseClasses.main}
-          ${type === "secondary" ? "bg-secondary-500" : "bg-primary-100"}
-        `}
-      >
-        <AboutUsBlock type={type} picType="logo" title="About BeeHive 🐝">
+      <main className={baseClasses.main}>
+        <AboutUsBlock picType="logo" title="About BeeHive 🐝">
           <strong>Analytics Made Simple</strong>
           <br />
           BeeHive transforms complex business data into clear, actionable
@@ -59,11 +54,7 @@ function AboutUs() {
           making professional data analysis accessible without sacrificing
           performance or user experience.
         </AboutUsBlock>
-        <AboutUsBlock
-          type={type}
-          picType="pic"
-          title="About NONETOAST Studio 🍞"
-        >
+        <AboutUsBlock picType="pic" title="About NONETOAST Studio 🍞">
           <strong>Creativity Without Limits</strong>
           <br />
           NONETOAST Studio is a creative digital studio focused on building

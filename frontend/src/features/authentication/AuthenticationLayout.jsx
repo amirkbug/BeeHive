@@ -10,13 +10,13 @@ import {
   LetterIcon,
   LoginIcon,
   LockPasswordIcon,
-  EyeClosedIcon,
   UserPlusIcon,
 } from "@solar-icons/react/linear";
 import { FaGithub } from "react-icons/fa";
 import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 import { login, signup } from "./authenticationSlice";
+import { useNavigate } from "react-router-dom";
 
 const AuthenticationContext = createContext();
 
@@ -77,7 +77,6 @@ const baseClasses = {
   text-14px font-bold
   hover:underline
   cursor-pointer
-  ml-2.5
   `,
 };
 //We decided to handle state with useReducer
@@ -179,7 +178,7 @@ function HoverLogo() {
       onMouseEnter={() => dispatch({ type: "logo/hoverStart" })}
       onMouseLeave={() => dispatch({ type: "logo/hoverEnd" })}
     >
-      <Logo type={type} logoType={type} token="xll" />
+      <Logo logoType={type} token="xll" />
     </button>
   );
 }
@@ -201,14 +200,15 @@ function Overlay() {
 
 //This is a local compnent for the texts that should change the form
 function TextButton({ children, formType }) {
-  const { handleShowForm, type } = useAuthenticationContext();
+  const { handleShowForm } = useAuthenticationContext();
   return (
     <button
       type="button"
       onClick={() => handleShowForm(formType)}
       className={`
+        text-primary-100
+        dark:text-secondary-500
         ${baseClasses.textButtonButton}
-        ${type === "primary" ? "text-primary-100" : "text-secondary-500"}
       `}
     >
       {children}
@@ -218,7 +218,7 @@ function TextButton({ children, formType }) {
 
 //Login form
 function Login() {
-  const { activeForm, type, user } = useAuthenticationContext();
+  const { activeForm, user } = useAuthenticationContext();
   const { register, handleSubmit, formState } = useForm({
     defaultValues: user,
   });
@@ -243,22 +243,18 @@ function Login() {
       <FormContainer
         isValid={formState.isValid}
         onSubmit={handleSubmit(onSubmit)}
-        type={type}
+        isTypeInverse
       >
         <FormContainer.Form>
           <ClickAbleLogo />
           <FormContainer.Title>Login</FormContainer.Title>
           <FormContainer.Description>
-            You dont have an account?
+            You dont have an account?{"  "}
             <TextButton formType="signup">Signup</TextButton>
             {"  "}
             here
           </FormContainer.Description>
-          <InputContainer
-            hasError={Boolean(errors.gmail)}
-            token="md"
-            type={type}
-          >
+          <InputContainer hasError={Boolean(errors.gmail)} token="md">
             <InputContainer.InputTxt>Gmail :</InputContainer.InputTxt>
             <InputContainer.Input
               {...register("gmail", {
@@ -274,11 +270,7 @@ function Login() {
               {errors.gmail?.message || ""}
             </InputContainer.InputTxt>
           </InputContainer>
-          <InputContainer
-            hasError={Boolean(errors.password)}
-            token="md"
-            type={type}
-          >
+          <InputContainer hasError={Boolean(errors.password)} token="md">
             <InputContainer.InputTxt>Password :</InputContainer.InputTxt>
             <InputContainer.Input
               {...register("password", {
@@ -302,7 +294,15 @@ function Login() {
             </InputContainer.InputTxt>
           </InputContainer>
 
-          <TextButton formType="forgotPassword">Forgot password?</TextButton>
+          <TextButton formType="forgotPassword">
+            <p
+              className="
+                ml-2.5
+              "
+            >
+              Forgot password?
+            </p>
+          </TextButton>
 
           <FormContainer.Footer>
             <FormContainer.Button htmlType="submit">
@@ -322,7 +322,7 @@ function Login() {
 
 //Signup form
 function SignUp() {
-  const { activeForm, type, user } = useAuthenticationContext();
+  const { activeForm, user } = useAuthenticationContext();
 
   const { register, handleSubmit, formState, getValues } = useForm({
     defaultValues: { ...user, password2: user.password },
@@ -347,7 +347,7 @@ function SignUp() {
       <FormContainer
         isValid={formState.isValid}
         onSubmit={handleSubmit(onSubmit)}
-        type={type}
+        isTypeInverse
       >
         <FormContainer.Form>
           <ClickAbleLogo />
@@ -356,11 +356,7 @@ function SignUp() {
             You have an account? <TextButton formType="login">Login</TextButton>{" "}
             here
           </FormContainer.Description>
-          <InputContainer
-            hasError={Boolean(errors.gmail)}
-            token="md"
-            type={type}
-          >
+          <InputContainer hasError={Boolean(errors.gmail)} token="md">
             <InputContainer.InputTxt>Gmail :</InputContainer.InputTxt>
             <InputContainer.Input
               {...register("gmail", {
@@ -377,11 +373,7 @@ function SignUp() {
             </InputContainer.InputTxt>
           </InputContainer>
 
-          <InputContainer
-            hasError={Boolean(errors.password)}
-            token="md"
-            type={type}
-          >
+          <InputContainer hasError={Boolean(errors.password)} token="md">
             <InputContainer.InputTxt>Password :</InputContainer.InputTxt>
             <InputContainer.Input
               {...register("password", {
@@ -404,11 +396,7 @@ function SignUp() {
               {errors.password?.message || ""}
             </InputContainer.InputTxt>
           </InputContainer>
-          <InputContainer
-            hasError={Boolean(errors.password2)}
-            token="md"
-            type={type}
-          >
+          <InputContainer hasError={Boolean(errors.password2)} token="md">
             <InputContainer.InputTxt>
               Confirm password :
             </InputContainer.InputTxt>
@@ -446,7 +434,13 @@ function SignUp() {
 
 //Forgot pass form
 function ForgotPassword() {
-  const { activeForm, handleShowForm, type } = useAuthenticationContext();
+  const { activeForm, handleShowForm } = useAuthenticationContext();
+  const navigate = useNavigate();
+
+  function handleSendMail() {
+    navigate("comming-soong");
+  }
+
   return (
     <div
       className={`
@@ -454,14 +448,14 @@ function ForgotPassword() {
         ${getFormVisibility(activeForm, "forgotPassword")}
       `}
     >
-      <FormContainer type={type}>
+      <FormContainer isTypeInverse>
         <FormContainer.Form>
           <ClickAbleLogo />
           <FormContainer.Title>Forgot your password?</FormContainer.Title>
           <FormContainer.Description>
             Enter your email address and send you a link to reset your password.
           </FormContainer.Description>
-          <InputContainer token="md" type={type}>
+          <InputContainer token="md">
             <InputContainer.InputTxt>Gmail :</InputContainer.InputTxt>
             <InputContainer.Input
               LeftIcon={LetterIcon}
@@ -470,7 +464,7 @@ function ForgotPassword() {
           </InputContainer>
 
           <FormContainer.Footer>
-            <FormContainer.Button htmlType="submit">
+            <FormContainer.Button onClick={handleSendMail} htmlType="submit">
               Send Reset Link
               <LetterIcon size={18} />
             </FormContainer.Button>
@@ -491,19 +485,6 @@ function ForgotPassword() {
   );
 }
 
-//This is for authorization
-function NotAuthorizedUser() {
-  return (
-    <div
-      className="
-        z-10
-      "
-    >
-      Hi
-    </div>
-  );
-}
-
 AuthenticationLayout.FrameRing = FrameRing;
 AuthenticationLayout.HoverLogo = HoverLogo;
 AuthenticationLayout.Overlay = Overlay;
@@ -511,6 +492,5 @@ AuthenticationLayout.Overlay = Overlay;
 AuthenticationLayout.Login = Login;
 AuthenticationLayout.SignUp = SignUp;
 AuthenticationLayout.ForgotPassword = ForgotPassword;
-AuthenticationLayout.NotAuthorizedUser = NotAuthorizedUser;
 
 export default AuthenticationLayout;

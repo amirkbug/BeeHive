@@ -2,12 +2,10 @@ import Table from "../../ui/organs/Table";
 import FormContainer from "../../ui/organs/FormContainer";
 import IconDoutone from "../../ui/atoms/IconDoutone";
 import ConfirmDeleteModal from "./ConfirmDeleteModal";
+import EditRow from "./EditRow";
 
 import { TrashBinTrashIcon } from "@solar-icons/react/line-duotone";
-import { useThemeContext } from "../../contexts/ThemeContext";
 import { calculateRowShadowClasses } from "./utils/dataHelpers";
-
-import EditRow from "./EditRow";
 
 const baseClasses = {
   tr: `
@@ -18,11 +16,13 @@ const baseClasses = {
   bg-secondary-100
   transition-shadow
   mx-1
+
+  bg-primary-100
+  dark:bg-secondary-500
   `,
 };
 
 function TableRow({ row }) {
-  const { type } = useThemeContext();
   const rowShadowClasses = calculateRowShadowClasses(row);
 
   return (
@@ -31,15 +31,14 @@ function TableRow({ row }) {
       className={`
         ${baseClasses.tr}
         ${rowShadowClasses}
-        ${type === "primary" ? "bg-priamry" : "bg-secondary-500"}
       `}
     >
       <Table.TableCell item={row}>
-        <FormContainer shadow="destructive">
+        <FormContainer isTypeInverse shadow="destructive">
           <FormContainer.Overlay />
           <FormContainer.OpenButton opens="deleteData">
             <button type="button" aria-label="Delete">
-              <IconDoutone Icon={TrashBinTrashIcon} size={16} type={type} />
+              <IconDoutone Icon={TrashBinTrashIcon} size={16} />
             </button>
           </FormContainer.OpenButton>
 

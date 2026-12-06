@@ -5,7 +5,6 @@ import {
   GraphUpIcon,
   WalletMoneyIcon,
 } from "@solar-icons/react/line-duotone";
-import { useThemeContext } from "../../../contexts/ThemeContext";
 
 const baseClasses = {
   secondSection: `
@@ -15,23 +14,22 @@ const baseClasses = {
     w-full
     gap-2.5
     px-4 py-4
+
+    dark:bg-secondary-400
+    bg-background-light
     `,
 };
 
 function KpiPreview() {
-  const { selectedTypeInverse } = useThemeContext();
-
   return (
     <article
       className={`
-        ${selectedTypeInverse === "primary" ? "bg-secondary-400" : "bg-background-light"}
         ${baseClasses.secondSection}
       `}
     >
       <Kpi
         chartValue={85}
         token="md"
-        type={selectedTypeInverse}
         kpiType="success"
         KpiIconName={GraphUpIcon}
         SubTxtIcon={null}
@@ -43,7 +41,6 @@ function KpiPreview() {
       <Kpi
         chartValue={30}
         token="md"
-        type={selectedTypeInverse}
         kpiType="warning"
         KpiIconName={WalletMoneyIcon}
         SubTxtIcon={null}
@@ -55,7 +52,6 @@ function KpiPreview() {
       <Kpi
         chartValue={15}
         token="md"
-        type={selectedTypeInverse}
         kpiType="destructive"
         KpiIconName={DangerTriangleIcon}
         SubTxtIcon={null}

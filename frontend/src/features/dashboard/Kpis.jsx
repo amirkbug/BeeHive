@@ -1,6 +1,5 @@
 import Kpi from "../../ui/organs/Kpi";
 
-import { useThemeContext } from "../../contexts/ThemeContext";
 import { useSelector } from "react-redux";
 import {
   chartValue,
@@ -25,7 +24,6 @@ const baseClasses = {
 };
 
 function Kpis() {
-  const { selectedTypeInverse } = useThemeContext();
   const [searchParams] = useSearchParams();
   const targetPeriod = searchParams.get("period") || "monthly";
   const kpiContents = useSelector((state) => state.settings.kpiContents);
@@ -42,7 +40,6 @@ function Kpis() {
             key={kpi.id}
             chartValue={progress}
             token="md"
-            type={selectedTypeInverse}
             kpiType={getKpiType(progress)}
             KpiIconName={kpiIcon}
             SubTxtIcon={null}

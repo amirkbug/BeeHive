@@ -1,6 +1,5 @@
-import { Outlet } from "react-router-dom";
-import { useThemeContext } from "../contexts/ThemeContext";
 import Navigation from "../features/settings/Navigation";
+import { Outlet } from "react-router-dom";
 
 const baseClasses = {
   div: `
@@ -15,7 +14,8 @@ const baseClasses = {
   w-full h-full
   px-6 py-5
   rounded-lg
-  
+  bg-primary-100
+  dark:bg-secondary-500
   `,
 
   main: `
@@ -28,16 +28,9 @@ const baseClasses = {
 };
 
 function Settings() {
-  const { type } = useThemeContext();
-
   return (
     <div className={baseClasses.div}>
-      <section
-        className={`
-          ${type === "primary" ? "bg-primary-100" : "bg-secondary-500"}
-          ${baseClasses.section}
-        `}
-      >
+      <section className={baseClasses.section}>
         <main className={baseClasses.main}>
           <Navigation />
           <Outlet />

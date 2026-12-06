@@ -3,7 +3,6 @@ import IconDoutone from "../atoms/IconDoutone";
 
 import { NavLink } from "react-router-dom";
 import { SettingsIcon } from "@solar-icons/react/line-duotone";
-import { useThemeContext } from "../../contexts/ThemeContext";
 
 const baseClasses = {
   secondSection: `
@@ -24,20 +23,15 @@ const baseClasses = {
 };
 
 function SideBarSettingsButton() {
-  const { selectedTypeInverse } = useThemeContext();
   return (
     <section className={baseClasses.secondSection}>
       <NavLink className={baseClasses.navLink} to="/app/settings">
         <SideBarButton
           className={baseClasses.sideBarButton}
-          type={selectedTypeInverse}
+          isTypeInverse
           Icon={SettingsIcon}
         >
-          <IconDoutone
-            Icon={SettingsIcon}
-            size={20}
-            type={selectedTypeInverse}
-          />
+          <IconDoutone Icon={SettingsIcon} size={20} isTypeInverse />
           Settings
         </SideBarButton>
       </NavLink>

@@ -3,7 +3,8 @@ import NoData from "./NoData";
 
 import { createPortal } from "react-dom";
 import { useOutsideClick } from "../../hooks/useOutsideClick";
-import { useThemeContext } from "../../contexts/ThemeContext";
+import { AnimatePresence, motion } from "motion/react";
+import { fadeMotion } from "../../utils/motionPresets";
 
 const baseClasses = {
   article: `
@@ -18,6 +19,8 @@ const baseClasses = {
     rounded-lg
     shadow-200-BoxShadowM
     transition-all
+    dark:bg-primary-100
+    bg-secondary-500
     `,
 
   secondDiv: `
@@ -32,35 +35,35 @@ const baseClasses = {
 };
 function NotificationsWrapper({ notificationsData, isOpen, onClose }) {
   const ref = useOutsideClick(onClose, false);
-  const { type } = useThemeContext();
-
   return createPortal(
-    <article
-      ref={ref}
-      className={`
-        ${baseClasses.article}
-        ${type === "primary" ? " bg-secondary-500" : "bg-primary-100"}
-        ${isOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0"}
-      `}
-    >
-      <div className={baseClasses.secondDiv}>
-        {notificationsData.length !== 0 ? (
-          notificationsData.map((notification) => (
-            <Notification
-              type={type}
-              notificationId={notification.id}
-              key={notification.id}
-              title={notification.title}
-              description={notification.description}
-              kpiIconType={notification.type}
-              Icon={notification.icon}
-            />
-          ))
-        ) : (
-          <NoData isInverse />
-        )}
-      </div>
-    </article>,
+    <AnimatePresence>
+      {isOpen && (
+        <motion.article
+          ref={ref}
+          className={`
+            ${baseClasses.article}
+          `}
+          {...fadeMotion}
+        >
+          <div className={baseClasses.secondDiv}>
+            {notificationsData.length !== 0 ? (
+              notificationsData.map((notification) => (
+                <Notification
+                  notificationId={notification.id}
+                  key={notification.id}
+                  title={notification.title}
+                  description={notification.description}
+                  kpiIconType={notification.type}
+                  Icon={notification.icon}
+                />
+              ))
+            ) : (
+              <NoData isInverse />
+            )}
+          </div>
+        </motion.article>
+      )}
+    </AnimatePresence>,
     document.body,
   );
 }

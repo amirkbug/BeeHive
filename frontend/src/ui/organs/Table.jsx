@@ -1,6 +1,7 @@
 import Button from "../molecules/Button";
+import NavigationButton from "./NavigationButton";
 
-import { createContext, useContext } from "react";
+import { createContext, memo, useContext } from "react";
 import {
   WidgetIcon,
   ChartSquareIcon,
@@ -20,7 +21,6 @@ import {
   CpuIcon,
 } from "@solar-icons/react/line-duotone";
 import { AltArrowUpIcon, AltArrowDownIcon } from "@solar-icons/react/bold";
-import NavigationButton from "./NavigationButton";
 
 //Maybe in the feature i made a reusable Compound component out of that for now its perfect
 //1)Create context
@@ -229,22 +229,6 @@ const iconMap = {
   "cpu": CpuIcon,
 };
 
-//Objecs for diffrent variations
-const types = {
-  primary: {
-    tdLineColorHeader: "border-primary-100",
-    tdLineColor: "border-secondary-100",
-    txtColor: "text-primary-100",
-    iconHoverColor: "hover:text-primary-300",
-  },
-  secondary: {
-    tdLineColorHeader: "border-secondary-100",
-    tdLineColor: "border-secondary-500",
-    txtColor: "text-secondary-500",
-    iconHoverColor: "hover:text-secondary-300",
-  },
-};
-
 //Base classes
 const baseClasses = {
   td: `
@@ -258,6 +242,10 @@ const baseClasses = {
   items-center 
   h-8
   border-r 
+  justify-center
+  text-secondary-500
+  border-secondary-500/10
+  dark:border-primary-100/10 dark:text-primary-100
   `,
 
   span: ` 
@@ -289,11 +277,15 @@ const baseClasses = {
 
   theadTrFirstTd: `
   first:border-r last:justify-end
+  border-secondary-500
+  dark:border-secondary-100/50
   `,
 
   theadTrSecondTd: `
   justify-center
   border-r
+  border-secondary-500
+  dark:border-secondary-100
   `,
 
   iconsDiv: `
@@ -301,6 +293,11 @@ const baseClasses = {
   items-center justify-end
   gap-1
   pr-6
+  `,
+
+  tdIcon: `
+  text-shadow-secondary-500
+  dark:text-primary-100
   `,
 };
 
@@ -318,18 +315,11 @@ function useTableContext() {
 function Table({
   data = testData,
   headerContent = tempHeaderContent,
-  type = "secondary",
   children,
 }) {
-  //Error boundry
-  const selectedTypeInverse = type === "primary" ? "secondary" : "primary";
-  const selectedType = types[selectedTypeInverse] ?? types.primary;
-
   return (
     //2)Provide the value
-    <TableContext.Provider
-      value={{ data, headerContent, type, selectedType, selectedTypeInverse }}
-    >
+    <TableContext.Provider value={{ data, headerContent }}>
       <table className={baseClasses.table}>{children}</table>
     </TableContext.Provider>
   );
@@ -341,10 +331,9 @@ function TableBody({ children }) {
 }
 
 function TableHeader() {
-  const { headerContent, type } = useTableContext();
+  const { headerContent } = useTableContext();
 
   //Error boundry
-  const selectedType = Object.hasOwn(types, type) ? type : "primary";
 
   return (
     <thead>
@@ -360,15 +349,10 @@ function TableHeader() {
               key={i}
               className={`
                 ${baseClasses.theadTrFirstTd}
-                ${types[selectedType].tdLineColorHeader}
                 ${baseClasses.td}
               `}
             >
-              <Button
-                disabled={true}
-                type={selectedType === "primary" ? "secondary" : "priamry"}
-                token="sm"
-              >
+              <Button disabled={true} isTypeInverse token="sm">
                 {content.title}
                 {content.Icon}
               </Button>
@@ -378,16 +362,10 @@ function TableHeader() {
               key={i}
               className={`
                 ${baseClasses.theadTrSecondTd}
-                ${types[selectedType].tdLineColorHeader}
                 ${baseClasses.td}
               `}
             >
-              <NavigationButton
-                paramName="sortBy"
-                selectedTypeInverse={selectedType}
-                content={content}
-                isReverse={true}
-              />
+              <NavigationButton paramName="sortBy" content={content} />
             </td>
           ),
         )}
@@ -396,9 +374,7 @@ function TableHeader() {
   );
 }
 
-function TableCell({ item, children }) {
-  const { selectedType } = useTableContext();
-
+const TableCell = memo(function TableCell({ item, children }) {
   //Destructure the item object
   const {
     icon_name,
@@ -418,14 +394,13 @@ function TableCell({ item, children }) {
       <td
         className={`
           justify-start
-          pl-6
+          ml-4
           ${baseClasses.secondTd}
-          ${selectedType.tdLineColor}
-          ${selectedType.txtColor}
         `}
       >
         <Icon
           size={16}
+          className={baseClasses.tdIcon}
           secondaryColor="var(--color-accent-100)"
           secondaryOpacity={1}
         />
@@ -433,10 +408,7 @@ function TableCell({ item, children }) {
 
       <td
         className={`
-          justify-center
           ${baseClasses.secondTd}
-          ${selectedType.tdLineColor}
-          ${selectedType.txtColor}
         `}
       >
         {name}
@@ -444,10 +416,7 @@ function TableCell({ item, children }) {
 
       <td
         className={`
-          justify-center
           ${baseClasses.secondTd}
-          ${selectedType.tdLineColor}
-          ${selectedType.txtColor}
         `}
       >
         {balance}
@@ -455,10 +424,7 @@ function TableCell({ item, children }) {
 
       <td
         className={`
-          justify-center
           ${baseClasses.secondTd}
-          ${selectedType.tdLineColor}
-          ${selectedType.txtColor}
         `}
       >
         {daily_profit === 0 ? (
@@ -489,8 +455,9 @@ function TableCell({ item, children }) {
       <td
         className={`
           justify-center
+          text-secondary-500
+          dark:text-primary-100
           ${baseClasses.secondTd}
-          ${selectedType.txtColor}
         `}
       >
         {weekly_profit === 0 ? (
@@ -521,8 +488,9 @@ function TableCell({ item, children }) {
       <td
         className={`
           justify-center
+          text-secondary-500
+          dark:text-primary-100
           ${baseClasses.secondTd}
-          ${selectedType.txtColor}
         `}
       >
         {monthly_profit === 0 ? (
@@ -554,7 +522,7 @@ function TableCell({ item, children }) {
       </td>
     </>
   );
-}
+});
 
 function TableFooter({ children }) {
   //Maybe in the feature we added some pagination but not now

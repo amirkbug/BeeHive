@@ -1,6 +1,5 @@
 import UserProfile from "../../../ui/atoms/UserProfile";
 
-import { useThemeContext } from "../../../contexts/ThemeContext";
 import { useSelector } from "react-redux";
 
 const baseClasses = {
@@ -14,6 +13,9 @@ const baseClasses = {
   rounded-lg
   bg-linear-to-b
   
+
+  from-(--profile-bg) to-primary-100
+  dark:to-secondary-500
   `,
 
   iconDoutone: `
@@ -25,7 +27,6 @@ const baseClasses = {
 };
 
 function EditProfile() {
-  const { type } = useThemeContext();
   const { userBackgroundColor } = useSelector((state) => state.settings);
 
   return (
@@ -33,14 +34,7 @@ function EditProfile() {
       style={{
         "--profile-bg": userBackgroundColor,
       }}
-      className={`
-        ${
-        type === "primary"
-        ? "from-(--profile-bg) to-primary-100 "
-        : "from-(--profile-bg) to-secondary-500"
-        }
-        ${baseClasses.div}
-      `}
+      className={baseClasses.div}
     >
       <UserProfile token="xl" />
     </div>

@@ -1,7 +1,5 @@
 import Chart from "../../../ui/molecules/Chart";
 
-import { useThemeContext } from "../../../contexts/ThemeContext";
-
 const tempTypes = ["bar", "dougnut", "area"];
 
 const baseClasses = {
@@ -12,25 +10,17 @@ const baseClasses = {
     w-full h-fit
     gap-4
     px-4 py-4
+
+    dark:bg-secondary-400
+    bg-background-light
     `,
 };
 
 function ChartsPreview({ types = tempTypes }) {
-  const { selectedTypeInverse } = useThemeContext();
   return (
-    <article
-      className={`
-        ${baseClasses.section}
-        ${selectedTypeInverse === "primary" ? "bg-secondary-400" : "bg-background-light"}
-      `}
-    >
+    <article className={baseClasses.section}>
       {types.map((type) => (
-        <Chart
-          key={type}
-          token="md"
-          type={selectedTypeInverse}
-          chartType={type}
-        />
+        <Chart key={type} token="md" chartType={type} />
       ))}
     </article>
   );

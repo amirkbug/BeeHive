@@ -8,7 +8,7 @@ const baseClasses = {
   `,
 };
 
-function KpiTargetInputs({ selectedTypeInverse, contents, errors, register }) {
+function TargetInputs({ contents, errors, register }) {
   return (
     <div className={baseClasses.div}>
       {contents.map((content) => (
@@ -17,7 +17,7 @@ function KpiTargetInputs({ selectedTypeInverse, contents, errors, register }) {
           hasError={Boolean(errors?.targets?.[content.name])}
           inputId={`targets.${content.name}`}
           token="md"
-          type={selectedTypeInverse}
+          isTypeInverse
         >
           <InputContainer.InputTxt>
             {content.title} Target
@@ -51,4 +51,4 @@ function KpiTargetInputs({ selectedTypeInverse, contents, errors, register }) {
   );
 }
 
-export default KpiTargetInputs;
+export default TargetInputs;

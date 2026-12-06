@@ -1,7 +1,6 @@
 import OnlyColorInput from "../molecules/OnlyColorInput";
 import InputContainer from "../molecules/InputContainer";
 
-import { useThemeContext } from "../../contexts/ThemeContext";
 import { hexToHsva, hsvaToRgbaString, rgbaToHexa } from "@uiw/react-color";
 const baseClasses = {
   div: `
@@ -20,8 +19,6 @@ function ColorInput({
   onColorChange,
   selectedColor = "#DEC9AE",
 }) {
-  const { selectedTypeInverse } = useThemeContext();
-
   //Change the color that comes from user to hexa
   const hex = selectedColor.startsWith("#")
     ? selectedColor
@@ -55,7 +52,7 @@ function ColorInput({
         onColorChange={onColorChange}
       />
 
-      <InputContainer token={token} type={selectedTypeInverse}>
+      <InputContainer token={token} isTypeInverse>
         <InputContainer.InputTxt>{title}</InputContainer.InputTxt>
 
         <InputContainer.Input

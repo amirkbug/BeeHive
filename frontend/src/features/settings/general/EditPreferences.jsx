@@ -2,7 +2,6 @@ import DropDown from "../../../ui/molecules/DropDown";
 import AnimatedIcon from "../../../ui/atoms/AnimatedIcon";
 import Button from "../../../ui/molecules/Button";
 
-import { useThemeContext } from "../../../contexts/ThemeContext";
 import { useDispatch, useSelector } from "react-redux";
 import { setPresetColor } from "../settingsSlice";
 
@@ -13,7 +12,6 @@ const baseClasses = {
 };
 
 function EditPreferences() {
-  const { type, selectedTypeInverse } = useThemeContext();
   const dispatch = useDispatch();
 
   const presetValue = useSelector((state) => state.settings.selectedPreset);
@@ -28,15 +26,11 @@ function EditPreferences() {
         setOptionValue={handleChangePreset}
         defaultValue="default"
         optionValue={presetValue}
-        type={type}
       >
         <DropDown.DropDownButton opens="customization_preset">
-          <Button
-            className={baseClasses.dropDownButton}
-            type={selectedTypeInverse}
-          >
+          <Button isTypeInverse className={baseClasses.dropDownButton}>
             Customization Preset
-            <AnimatedIcon position="right" type={type} token="md" />
+            <AnimatedIcon position="right" token="md" />
           </Button>
         </DropDown.DropDownButton>
 
@@ -47,14 +41,11 @@ function EditPreferences() {
           <DropDown.DropDownLi value="sunset">☀️ Sunset</DropDown.DropDownLi>
         </DropDown.DropDownUl>
       </DropDown>
-      <DropDown defaultValue="every_hour" type={type}>
+      <DropDown defaultValue="every_hour">
         <DropDown.DropDownButton opens="sync_frequency">
-          <Button
-            className={baseClasses.dropDownButton}
-            type={selectedTypeInverse}
-          >
+          <Button className={baseClasses.dropDownButton} isTypeInverse>
             Sync Frequency
-            <AnimatedIcon position="right" type={type} token="md" />
+            <AnimatedIcon position="right" token="md" />
           </Button>
         </DropDown.DropDownButton>
         <DropDown.DropDownUl name="sync_frequency">
@@ -72,14 +63,11 @@ function EditPreferences() {
           </DropDown.DropDownLi>
         </DropDown.DropDownUl>
       </DropDown>
-      <DropDown defaultValue="english" type={type}>
+      <DropDown defaultValue="english">
         <DropDown.DropDownButton opens="language">
-          <Button
-            className={baseClasses.dropDownButton}
-            type={selectedTypeInverse}
-          >
+          <Button className={baseClasses.dropDownButton} isTypeInverse>
             Language
-            <AnimatedIcon position="right" type={type} token="md" />
+            <AnimatedIcon position="right" token="md" />
           </Button>
         </DropDown.DropDownButton>
 

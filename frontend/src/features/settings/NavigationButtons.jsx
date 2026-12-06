@@ -2,7 +2,6 @@ import Button from "../../ui/molecules/Button";
 import IconDoutone from "../../ui/atoms/IconDoutone";
 
 import { NavLink } from "react-router-dom";
-import { useThemeContext } from "../../contexts/ThemeContext";
 import {
   SettingsMinimalisticIcon,
   BellIcon,
@@ -68,8 +67,6 @@ const baseClasses = {
 };
 
 function NavigationButtons() {
-  const { selectedTypeInverse } = useThemeContext();
-
   return tempNavigationButtonsContent.map((content) => (
     <NavLink
       key={content.content}
@@ -77,12 +74,8 @@ function NavigationButtons() {
       to={content.to}
       end={content.end}
     >
-      <Button
-        className={baseClasses.button}
-        type={selectedTypeInverse}
-        token="lg"
-      >
-        <IconDoutone Icon={content.icon} size={20} type={selectedTypeInverse} />
+      <Button isTypeInverse className={baseClasses.button} token="lg">
+        <IconDoutone isTypeInverse Icon={content.icon} size={20} />
         {content.content}
       </Button>
     </NavLink>

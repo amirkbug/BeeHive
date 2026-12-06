@@ -18,16 +18,8 @@ function ChartsContainer() {
   return (
     <div className={baseClasses.div}>
       <section className={baseClasses.section}>
-        <Charts
-          token="lg"
-          type="secondary"
-          chartTypes={["scatter", "dougnut", "bar"]}
-        />
-        <Charts
-          token="lg"
-          type="secondary"
-          chartTypes={["pie", "line", "area"]}
-        />
+        <Charts token="lg" chartTypes={["scatter", "dougnut", "bar"]} />
+        <Charts token="lg" chartTypes={["pie", "line", "area"]} />
       </section>
     </div>
   );

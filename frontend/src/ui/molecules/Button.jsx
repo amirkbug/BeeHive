@@ -6,98 +6,65 @@ const tokens = {
 };
 
 const types = {
-  secondary: `
-  text-primary-100
-  bg-secondary-500
-  inset-ring-0
-  hover:shadow-200-BoxShadowM
-  active:inset-ring-accent-100  active:shadow-none active:inset-ring-1 active:scale-95
-  focus-visible:inset-ring-accent-200
-  `,
-  secondary_destructive: `
-  text-destructive-500
-  bg-secondary-500
-  inset-ring-0
-  hover:shadow-200-destructure-BoxShadowM
-  active:inset-ring-destructive-400  active:inset-ring-1 active:shadow-none active:scale-95
-  focus-visible:inset-ring-destructive-400
-  `,
-  secondary_warning: `
-  text-warning-300
-  bg-secondary-500
-  inset-ring-0
-  hover:shadow-200-BoxShadowM
-  active:inset-ring-accent-100  active:inset-ring-1 active:shadow-none active:scale-95
-  focus-visible:inset-ring-accent-100 
-  `,
-  secondary_success: `
-  text-success-400
-  bg-secondary-500
-  inset-ring-0
-  hover:shadow-200-success-BoxShadowM
-  active:inset-ring-success-400 active:inset-ring-1 active:shadow-none active:scale-95
-  focus-visible:inset-ring-success-400
-  `,
-
-  primary: `
-  text-secondary-500
-  bg-primary-100
-  inset-ring-0
-  hover:shadow-200-BoxShadowM
-  active:inset-ring-accent-100 active:shadow-none active:inset-ring-1 active:scale-95
-  focus-visible:inset-ring-accent-100
-  `,
-  primary_destructive: `
+  destructive: `
   text-destructive-500
   bg-primary-100
   inset-ring-0
   hover:shadow-200-destructure-BoxShadowM
   active:inset-ring-destructive-400 active:inset-ring-1 active:shadow-none active:scale-95
   focus-visible:inset-ring-destructive-400
+  
+  dark:bg-secondary-500
   `,
-  primary_warning: `
-  text-warning-500
-  bg-primary-100
-  inset-ring-0
-  hover:shadow-200-BoxShadowM
-  active:inset-ring-accent-100 active:inset-ring-1 active:shadow-none active:scale-95
-  focus-visible:inset-ring-accent-100
-  `,
-  primary_success: `
+
+  success: `
   text-success-500
   bg-primary-100
   inset-ring-0
   hover:shadow-200-success-BoxShadowM
   active:inset-ring-success-400 active:inset-ring-1 active:shadow-none active:scale-95
   focus-visible:inset-ring-success-400
+
+  dark:text-success-400
+  dark:bg-secondary-500
   `,
 
-  outline_primary: `
+  warning: `
+  text-warning-500
+  bg-primary-100
+  inset-ring-0
+  hover:shadow-200-BoxShadowM
+  active:inset-ring-accent-100 active:inset-ring-1 active:shadow-none active:scale-95
+  focus-visible:inset-ring-accent-100
+
+  dark:text-warning-300
+  dark:bg-secondary-500
+  `,
+
+  outline: `
   text-secondary-500
   inset-ring-1 inset-ring-secondary-300
   hover:inset-ring-0 hover:shadow-200-BoxShadowM hover:bg-primary-100
   active:inset-ring-accent-100 active:inset-ring-1 active:shadow-none active:bg-transparent active:scale-95
   focus-visible:inset-ring-accent-100
-  `,
-  outline_secondary: `
-  text-primary-100
-  inset-ring-1 inset-ring-primary-300
-  hover:inset-ring-0 hover:shadow-200-BoxShadowM hover:bg-secondary-500
-  active:inset-ring-accent-100 active:inset-ring-1 active:bg-transparent  active:shadow-none active:inset-ring-1 active:scale-95
-  focus-visible:inset-ring-accent-100
+
+ 
+  dark:text-primary-100
+  dark:inset-ring-primary-300
+  dark:hover:bg-secondary-500
+  
   `,
 
-  ghost_secondary: `
-  text-primary-300
-  hover:text-primary-100
-  active:text-primary-100 active:scale-95
-  focus-visible:text-primary-300
-  `,
-  ghost_primary: `
+  ghost: `
   text-secondary-300
   hover:text-secondary-500
   active:text-secondary-500 active:scale-95
   focus-visible:text-secondary-500
+
+  dark:text-primary-300
+  dark:hover:text-primary-100
+  dark:active:text-primary-100
+  dark:focus-visible:text-primary-300
   `,
 };
 
@@ -114,23 +81,45 @@ const baseClasses = {
   focus-visible:outline-none
   focus-visible:inset-ring-1
   group-[.active]:ring-1 group-[.active]:ring-accent-100
+ 
+  outline-0
+  inset-ring-0
+  hover:shadow-200-BoxShadowM
+  active:inset-ring-accent-100 active:shadow-none active:inset-ring-1 active:scale-95
+  focus-visible:inset-ring-accent-100
   `,
 };
 
 function Button({
   token = "md",
-  type = "primary",
   children,
+  isTypeInverse = false,
+  type = "",
   disabled = false,
   className = "",
   htmlType = "button",
   ...props
 }) {
-  //Error boundry
-  const selectedToekn = tokens[token] ?? tokens.md;
-  const selectedType = types[type] ?? types.primary;
+  const selectedToken = tokens[token] ?? tokens.md;
+  const selectedType = types[type] ?? "";
+  const hasType = type === "" ? false : true;
 
-  //Component itself
+  const themeClasses = isTypeInverse
+    ? `
+      text-primary-100
+      bg-secondary-500
+
+      dark:text-secondary-500
+      dark:bg-primary-100
+    `
+    : `
+      text-secondary-500
+      bg-primary-100
+
+      dark:text-primary-100
+      dark:bg-secondary-500
+    `;
+
   return (
     <button
       {...props}
@@ -138,9 +127,10 @@ function Button({
       disabled={disabled}
       className={`
         ${baseClasses.button}
+        ${selectedToken}
         ${selectedType}
+        ${hasType ? type : themeClasses}
         ${disabled ? "pointer-events-none" : ""}
-        ${selectedToekn}
         ${className}
       `}
     >

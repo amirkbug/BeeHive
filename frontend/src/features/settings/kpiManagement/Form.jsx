@@ -37,27 +37,29 @@ const numberFormatOptions = [
 const Icon = [
   {
     value: "wallet-money",
-    label: <IconWithText Icon={WalletMoneyIcon} title="Wallet" />,
+    label: <IconWithText isTypeInverse Icon={WalletMoneyIcon} title="Wallet" />,
   },
   {
     value: "graph-up",
-    label: <IconWithText Icon={GraphUpIcon} title="Graph" />,
+    label: <IconWithText isTypeInverse Icon={GraphUpIcon} title="Graph" />,
   },
   {
     value: "users-group-rounded",
-    label: <IconWithText Icon={UsersGroupRoundedIcon} title="Users" />,
+    label: (
+      <IconWithText isTypeInverse Icon={UsersGroupRoundedIcon} title="Users" />
+    ),
   },
   {
     value: "cart-large",
-    label: <IconWithText Icon={CartLargeIcon} title="Cart" />,
+    label: <IconWithText isTypeInverse Icon={CartLargeIcon} title="Cart" />,
   },
   {
     value: "target",
-    label: <IconWithText Icon={TargetIcon} title="Target" />,
+    label: <IconWithText isTypeInverse Icon={TargetIcon} title="Target" />,
   },
   {
     value: "database",
-    label: <IconWithText Icon={DatabaseIcon} title="Database" />,
+    label: <IconWithText isTypeInverse Icon={DatabaseIcon} title="Database" />,
   },
 ];
 
@@ -113,7 +115,7 @@ const baseClasses = {
 };
 
 //Component itself
-function KpiForm({ register, control, selectedTypeInverse, formState }) {
+function Form({ register, control, formState }) {
   const { errors } = formState;
   return (
     <section className={baseClasses.form}>
@@ -121,7 +123,7 @@ function KpiForm({ register, control, selectedTypeInverse, formState }) {
         hasError={Boolean(errors.title)}
         inputId="title"
         token="md"
-        type={selectedTypeInverse}
+        isTypeInverse
       >
         <InputContainer.InputTxt>KPI Title</InputContainer.InputTxt>
         <InputContainer.Input
@@ -154,6 +156,7 @@ function KpiForm({ register, control, selectedTypeInverse, formState }) {
                 options={content.options}
                 value={field.value}
                 onChange={field.onChange}
+                isTypeInverse={true}
               />
             );
           }}
@@ -162,7 +165,7 @@ function KpiForm({ register, control, selectedTypeInverse, formState }) {
       <InputContainer
         hasError={Boolean(errors.kpiCaption)}
         token="md"
-        type={selectedTypeInverse}
+        isTypeInverse
       >
         <InputContainer.InputTxt>KPI Caption</InputContainer.InputTxt>
         <InputContainer.Input
@@ -187,17 +190,15 @@ function KpiForm({ register, control, selectedTypeInverse, formState }) {
         errors={errors}
         contents={firstTargetInputsContents}
         register={register}
-        selectedTypeInverse={selectedTypeInverse}
       />
 
       <TargetInputs
         errors={errors}
         contents={secondTargetInputsContents}
         register={register}
-        selectedTypeInverse={selectedTypeInverse}
       />
     </section>
   );
 }
 
-export default KpiForm;
+export default Form;

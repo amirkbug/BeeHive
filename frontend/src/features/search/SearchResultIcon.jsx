@@ -23,10 +23,13 @@ const baseClasses = {
   rounded-md
   shrink-0
   size-9
+
+  dark:bg-secondary-500 dark:text-primary-100
+  bg-primary-100 text-secondary-500
   `,
 };
 
-function SearchResultIcon({ icon, selectedTypeInverse }) {
+function SearchResultIcon({ icon }) {
   const icons = {
     "home": HomeIcon,
     "database": DatabaseIcon,
@@ -51,7 +54,6 @@ function SearchResultIcon({ icon, selectedTypeInverse }) {
     <span
       className={`
         ${baseClasses.span}
-        ${selectedTypeInverse === "primary" ? "bg-secondary-500 text-primary-100" : "bg-primary-100 text-secondary-500"}
       `}
     >
       <Icon />

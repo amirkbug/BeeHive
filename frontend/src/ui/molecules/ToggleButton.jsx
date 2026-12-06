@@ -1,4 +1,3 @@
-import { useThemeContext } from "../../contexts/ThemeContext";
 import Button from "./Button";
 const baseClasses = {
   button: `
@@ -12,7 +11,6 @@ function ToggleButton({
   isReverse = false,
   className = "",
 }) {
-  const { selectedTypeInverse, type } = useThemeContext();
   return (
     <Button
       className={`
@@ -20,7 +18,7 @@ function ToggleButton({
         ${className}
       `}
       token="sm"
-      type={isReverse ? type : selectedTypeInverse}
+      isTypeInverse={isReverse}
       onClick={onClick}
     >
       {children}

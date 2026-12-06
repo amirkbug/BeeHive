@@ -16,10 +16,13 @@ import {
   Area,
   AreaChart,
 } from "recharts";
+
 import { compactFormatter } from "../../utils/numberHelpers";
 import { useSelector } from "react-redux";
+import { memo, useMemo } from "react";
 
-// Dumb data
+// Static data
+
 const data = [
   { month: "Jan", revenue: 4200, profit: 1100 },
   { month: "Feb", revenue: 5800, profit: 1500 },
@@ -47,57 +50,101 @@ const scatterData = [
   { month: "Jun", x: 6, revenue: 7400, profit: 2600 },
 ];
 
-// Objects for different variations
+const DEFAULT_DOT = {
+  r: 3,
+};
+
+const ACTIVE_DOT = {
+  r: 6,
+};
+
+const BAR_RADIUS_REVENUE = [4, 4, 0, 0];
+
+const BAR_RADIUS_PROFIT = [2, 2, 0, 0];
+
+const BAR_Y_AXIS_LABEL = {
+  position: "insideTopLeft",
+  angle: -90,
+  dy: 60,
+};
+
+const SCATTER_DOMAIN = [1, 6];
+
+const SCATTER_TICKS = [1, 2, 3, 4, 5, 6];
+
+// Static formatters
+
+const formatCompact = (value) => compactFormatter(value);
+
+const formatCompactNumber = (value) => compactFormatter(Number(value));
+
+const formatScatterMonth = (value) => scatterData[value - 1]?.month ?? "";
+
+// Chart configuration
+
 const tokens = {
   sm: {
-    containerPadding: "p-6",
-    barAndLineAndScatterChartSize: { width: 731, height: 206 },
-    pieAndDonutChartSize: { width: 196, height: 176 },
+    containerPadding: "p-8",
+    barAndLineAndScatterChartSize: {
+      width: 731,
+      height: 206,
+    },
+    pieAndDonutChartSize: {
+      width: 196,
+      height: 176,
+    },
     donutChartRadius: 42,
   },
+
   md: {
     containerPadding: "px-6 py-8",
-    barAndLineAndScatterChartSize: { width: 715, height: 256 },
-    pieAndDonutChartSize: { width: 285, height: 246.5 },
+    barAndLineAndScatterChartSize: {
+      width: 715,
+      height: 256,
+    },
+    pieAndDonutChartSize: {
+      width: 285,
+      height: 246.5,
+    },
     donutChartRadius: 59,
   },
+
   lg: {
     containerPadding: "p-12",
-    barAndLineAndScatterChartSize: { width: 683, height: 324 },
-    pieAndDonutChartSize: { width: 345, height: 319 },
+    barAndLineAndScatterChartSize: {
+      width: 683,
+      height: 324,
+    },
+    pieAndDonutChartSize: {
+      width: 345,
+      height: 319,
+    },
     donutChartRadius: 78,
   },
 };
 
 const types = {
   primary: {
-    containerClasses: "text-primary-100-alpha-60 bg-secondary-500",
     tooltip: {
       labelBackground: "var(--color-primary-100)",
       txtColor: "var(--color-secondary-500)",
     },
+
     txtColor: {
       firstBarAndGrid: "var(--color-primary-100)",
       secondBar: "var(--color-primary-100-alpha-60)",
     },
-    chartColors: {
-      primaryColor: "var(--color-accent-100)",
-      secondaryColor: "var(--color-accent-100-alpha-60)",
-    },
   },
+
   secondary: {
-    containerClasses: "text-primary-100-alpha-60 bg-primary-100",
     tooltip: {
       labelBackground: "var(--color-secondary-500)",
       txtColor: "var(--color-primary-100)",
     },
+
     txtColor: {
       firstBarAndGrid: "var(--color-secondary-500)",
       secondBar: "var(--color-secondary-500-alpha-60)",
-    },
-    chartColors: {
-      primaryColor: "var(--color-accent-100)",
-      secondaryColor: "var(--color-accent-100-alpha-60)",
     },
   },
 };
@@ -110,60 +157,93 @@ const paddingBaseOnChartType = {
   lg: "pr-10 pb-8 pt-12",
 };
 
-//Base classes
 const baseClasses = {
   article: `
-  items-center justify-center
-  max-w-3xl
-  rounded-lg
-  shrink-0
-  transition-all
-`,
+    items-center justify-center
+    max-w-3xl
+    rounded-lg
+    shrink-0
+    transition-all
+    text-primary-100-alpha-60 
+    bg-primary-100
+    dark:text-primary-100-alpha-60 
+    dark:bg-secondary-500
+  `,
 };
 
-function Chart({
+const Chart = memo(function Chart({
   chartType = "pie",
   token = "lg",
   type = "secondary",
   className = "",
 }) {
-  // Error boundary / fallback values
   const selectedPaddingBaseOnChartType =
     paddingBaseOnChartType[token] ?? paddingBaseOnChartType.sm;
+
   const selectedType = types[type] ?? types.primary;
+
   const selectedToken = tokens[token] ?? tokens.md;
+
   const selectedChartType = chartTypes.includes(chartType) ? chartType : "bar";
 
-  const { primary, secondary, accent } = useSelector(
-    (state) => state.settings.chartColors,
+  // Redux colors
+
+  const primary = useSelector((state) => state.settings.chartColors.primary);
+
+  const secondary = useSelector(
+    (state) => state.settings.chartColors.secondary,
   );
 
-  //Component itself
+  const accent = useSelector((state) => state.settings.chartColors.accent);
+
+  // Memoized dynamic styles
+  const chartStyle = useMemo(
+    () => ({
+      ...selectedToken.barAndLineAndScatterChartSize,
+      maxWidth: "100%",
+    }),
+    [selectedToken],
+  );
+
+  const pieChartStyle = selectedToken.pieAndDonutChartSize;
+
+  const activeShape = useMemo(
+    () => ({
+      fill: secondary,
+    }),
+    [secondary],
+  );
+
+  const articleStyle = useMemo(
+    () => ({
+      "--accent-color": accent,
+    }),
+    [accent],
+  );
+
+  // Chart container
+
   return (
     <article
-      style={{
-        "--accent-color": accent,
-      }}
+      style={articleStyle}
       className={`
         hover:shadow-[0_0_20px_var(--accent-color)]
         ${baseClasses.article}
-        ${selectedType.containerClasses}
-        ${selectedChartType === "pie" || selectedChartType === "dougnut" ? "" : `${selectedPaddingBaseOnChartType} pl-0`}
+        ${
+        selectedChartType === "pie" || selectedChartType === "dougnut"
+        ? "h-full"
+        : `${selectedPaddingBaseOnChartType} pl-0`
+        }
         ${selectedToken.containerPadding}
         ${className}
       `}
     >
+      {/* Scatter Chart */}
+
       {selectedChartType === "scatter" && (
-        <ScatterChart
-          responsive
-          style={{
-            width: selectedToken.barAndLineAndScatterChartSize.width,
-            height: selectedToken.barAndLineAndScatterChartSize.height,
-            maxWidth: "100%",
-          }}
-        >
+        <ScatterChart responsive style={chartStyle}>
           <CartesianGrid
-            stroke={selectedType.txtColor.firstBarAndGrid}
+            stroke={"var(--color-primary-300)"}
             strokeOpacity={0.25}
             strokeDasharray="4 4"
           />
@@ -171,18 +251,17 @@ function Chart({
           <XAxis
             type="number"
             dataKey="x"
-            domain={[1, 6]}
-            ticks={[1, 2, 3, 4, 5, 6]}
-            tickFormatter={(value) => scatterData[value - 1]?.month ?? ""}
-            tick={{ fill: selectedType.txtColor.secondBar, fontSize: 12 }}
-            axisLine={{ stroke: selectedType.txtColor.firstBarAndGrid }}
+            domain={SCATTER_DOMAIN}
+            ticks={SCATTER_TICKS}
+            tickFormatter={formatScatterMonth}
+            tick={"var(--color-primary-300)"}
           />
 
           <YAxis
             type="number"
-            tick={{ fill: selectedType.txtColor.secondBar, fontSize: 12 }}
+            tick={"var(--color-primary-300)"}
             axisLine={false}
-            tickFormatter={(value) => compactFormatter(value)}
+            tickFormatter={formatCompact}
           />
 
           <ChartTooltip
@@ -205,32 +284,23 @@ function Chart({
           />
         </ScatterChart>
       )}
+
+      {/* Area Chart */}
+
       {selectedChartType === "area" && (
-        <AreaChart
-          responsive
-          data={data}
-          style={{
-            width: selectedToken.barAndLineAndScatterChartSize.width,
-            height: selectedToken.barAndLineAndScatterChartSize.height,
-            maxWidth: "100%",
-          }}
-        >
+        <AreaChart responsive data={data} style={chartStyle}>
           <CartesianGrid
-            stroke={selectedType.txtColor.firstBarAndGrid}
+            stroke={"var(--color-primary-300)"}
             strokeOpacity={0.25}
             strokeDasharray="4 4"
           />
 
-          <XAxis
-            dataKey="month"
-            tick={{ fill: selectedType.txtColor.secondBar, fontSize: 12 }}
-            axisLine={{ stroke: selectedType.txtColor.firstBarAndGrid }}
-          />
+          <XAxis dataKey="month" tick={"var(--color-primary-300)"} />
 
           <YAxis
-            tick={{ fill: selectedType.txtColor.secondBar, fontSize: 12 }}
+            tick={"var(--color-primary-300)"}
             axisLine={false}
-            tickFormatter={(value) => compactFormatter(value)}
+            tickFormatter={formatCompact}
           />
 
           <ChartTooltip
@@ -257,32 +327,23 @@ function Chart({
           />
         </AreaChart>
       )}
+
+      {/* Line Chart */}
+
       {selectedChartType === "line" && (
-        <LineChart
-          responsive
-          data={data}
-          style={{
-            width: selectedToken.barAndLineAndScatterChartSize.width,
-            height: selectedToken.barAndLineAndScatterChartSize.height,
-            maxWidth: "100%",
-          }}
-        >
+        <LineChart responsive data={data} style={chartStyle}>
           <CartesianGrid
-            stroke={selectedType.txtColor.firstBarAndGrid}
+            stroke={"var(--color-primary-300)"}
             strokeOpacity={0.25}
             strokeDasharray="4 4"
           />
 
-          <XAxis
-            dataKey="month"
-            tick={{ fill: selectedType.txtColor.secondBar, fontSize: 12 }}
-            axisLine={{ stroke: selectedType.txtColor.firstBarAndGrid }}
-          />
+          <XAxis dataKey="month" tick={"var(--color-primary-300)"} />
 
           <YAxis
-            tick={{ fill: selectedType.txtColor.secondBar, fontSize: 12 }}
+            tick={"var(--color-primary-300)"}
             axisLine={false}
-            tickFormatter={(value) => compactFormatter(value)}
+            tickFormatter={formatCompact}
           />
 
           <ChartTooltip
@@ -296,8 +357,8 @@ function Chart({
             name="Revenue"
             stroke={primary}
             strokeWidth={2.5}
-            dot={{ r: 3 }}
-            activeDot={{ r: 6 }}
+            dot={DEFAULT_DOT}
+            activeDot={ACTIVE_DOT}
           />
 
           <Line
@@ -306,24 +367,24 @@ function Chart({
             name="Profit"
             stroke={secondary}
             strokeWidth={2.5}
-            dot={{ r: 3 }}
-            activeDot={{ r: 6 }}
+            dot={DEFAULT_DOT}
+            activeDot={ACTIVE_DOT}
           />
         </LineChart>
       )}
+
+      {/* Donut Chart */}
+
       {selectedChartType === "dougnut" && (
-        <PieChart responsive style={selectedToken.pieAndDonutChartSize}>
+        <PieChart responsive style={pieChartStyle}>
           <Pie
-            activeShape={{
-              fill: secondary,
-            }}
+            activeShape={activeShape}
             paddingAngle={5}
             innerRadius={selectedToken.donutChartRadius}
             data={pieData}
             dataKey="profit"
             nameKey="month"
             fill={primary}
-            stroke={selectedType.txtColor.firstBarAndGrid}
           />
 
           <ChartTooltip
@@ -332,19 +393,19 @@ function Chart({
           />
         </PieChart>
       )}
+
+      {/* Pie Chart */}
+
       {selectedChartType === "pie" && (
-        <PieChart responsive style={selectedToken.pieAndDonutChartSize}>
+        <PieChart responsive style={pieChartStyle}>
           <Pie
-            activeShape={{
-              fill: secondary,
-            }}
+            activeShape={activeShape}
             paddingAngle={0.5}
             cornerRadius={3}
             data={pieData}
             dataKey="profit"
             nameKey="month"
             fill={primary}
-            stroke={selectedType.txtColor.firstBarAndGrid}
           />
 
           <ChartTooltip
@@ -353,6 +414,9 @@ function Chart({
           />
         </PieChart>
       )}
+
+      {/* Bar Chart */}
+
       {selectedChartType === "bar" && (
         <BarChart
           style={selectedToken.barAndLineAndScatterChartSize}
@@ -360,7 +424,7 @@ function Chart({
           data={data}
         >
           <CartesianGrid
-            stroke={selectedType.txtColor.firstBarAndGrid}
+            stroke={"var(--color-primary-300)"}
             strokeOpacity={0.25}
             strokeDasharray="4 4"
           />
@@ -370,42 +434,29 @@ function Chart({
             backgroundColor={selectedType.tooltip.labelBackground}
           />
 
-          <XAxis
-            tick={{
-              fill: selectedType.txtColor.secondBar,
-              fontSize: 12,
-            }}
-            dataKey="month"
-          />
+          <XAxis tick={"var(--color-primary-300)"} dataKey="month" />
 
           <YAxis
-            tick={{
-              fill: selectedType.txtColor.secondBar,
-              fontSize: 12,
-            }}
-            tickFormatter={(label) => compactFormatter(label)}
-            label={{
-              position: "insideTopLeft",
-              angle: -90,
-              dy: 60,
-            }}
+            tick={"var(--color-primary-300)"}
+            tickFormatter={formatCompact}
+            label={BAR_Y_AXIS_LABEL}
           />
 
-          <Bar radius={[4, 4, 0, 0]} fill={primary} dataKey="revenue">
+          <Bar radius={BAR_RADIUS_REVENUE} fill={primary} dataKey="revenue">
             <LabelList
               fill={primary}
               dataKey="revenue"
               position="top"
-              formatter={(label) => compactFormatter(Number(label))}
+              formatter={formatCompactNumber}
               fontSize={11}
             />
           </Bar>
 
-          <Bar radius={[2, 2, 0, 0]} fill={secondary} dataKey="profit">
+          <Bar radius={BAR_RADIUS_PROFIT} fill={secondary} dataKey="profit">
             <LabelList
               dataKey="profit"
               position="top"
-              formatter={(label) => compactFormatter(Number(label))}
+              formatter={formatCompactNumber}
               fontSize={11}
               fill={secondary}
             />
@@ -414,6 +465,6 @@ function Chart({
       )}
     </article>
   );
-}
+});
 
 export default Chart;

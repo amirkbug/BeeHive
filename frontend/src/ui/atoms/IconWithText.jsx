@@ -1,6 +1,6 @@
-import { TargetIcon } from "@solar-icons/react/linear";
 import IconDoutone from "./IconDoutone";
-import { useThemeContext } from "../../contexts/ThemeContext";
+
+import { TargetIcon } from "@solar-icons/react/linear";
 
 const baseClasses = {
   span: `
@@ -11,12 +11,15 @@ const baseClasses = {
     `,
 };
 
-function IconWithText({ Icon = TargetIcon, title = "Database" }) {
-  const { selectedTypeInverse } = useThemeContext();
+function IconWithText({
+  Icon = TargetIcon,
+  isTypeInverse = false,
+  title = "Database",
+}) {
   return (
     <span className={baseClasses.span}>
       <p>{title}</p>
-      <IconDoutone type={selectedTypeInverse} Icon={Icon} size={18} />
+      <IconDoutone isTypeInverse={isTypeInverse} Icon={Icon} size={18} />
     </span>
   );
 }

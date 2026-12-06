@@ -14,35 +14,23 @@ const baseClasses = {
   `,
 };
 
-function KpiFormButtons({ selectedTypeInverse, reset }) {
+function FormButtons({ reset }) {
   function handleResetForm() {
     reset();
   }
   return (
     <section className={baseClasses.section}>
-      <Button type={selectedTypeInverse} htmlType="submit">
+      <Button isTypeInverse htmlType="submit">
         Save Changes
-        <IconDoutone
-          type={selectedTypeInverse}
-          size={18}
-          Icon={CheckReadIcon}
-        />
+        <IconDoutone size={18} Icon={CheckReadIcon} isTypeInverse />
       </Button>
 
-      <Button
-        onClick={handleResetForm}
-        type={selectedTypeInverse}
-        htmlType="button"
-      >
+      <Button onClick={handleResetForm} htmlType="button" isTypeInverse>
         Cancel
-        <IconDoutone
-          type={selectedTypeInverse}
-          size={18}
-          Icon={CloseCircleIcon}
-        />
+        <IconDoutone size={18} Icon={CloseCircleIcon} isTypeInverse />
       </Button>
     </section>
   );
 }
 
-export default KpiFormButtons;
+export default FormButtons;

@@ -1,6 +1,5 @@
 import Kpi from "../../../ui/organs/Kpi";
 
-import { useThemeContext } from "../../../contexts/ThemeContext";
 import {
   chartValue,
   formatKpiNumber,
@@ -26,7 +25,6 @@ const baseClasses = {
 //Component itself
 function KpiPreview() {
   const { id } = useParams();
-  const { selectedTypeInverse } = useThemeContext();
 
   const kpiContents = useSelector((state) => state.settings.kpiContents);
   const selectedKpi = kpiContents.find((kpi) => String(kpi.id) === id);
@@ -41,7 +39,6 @@ function KpiPreview() {
         key={selectedKpi.id}
         chartValue={progress}
         token="md"
-        type={selectedTypeInverse}
         kpiType={getKpiType(progress)}
         KpiIconName={kpiIcon}
         SubTxtIcon={null}

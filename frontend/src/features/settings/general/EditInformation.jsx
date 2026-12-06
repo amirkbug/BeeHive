@@ -8,14 +8,12 @@ import {
   LetterIcon,
   LockPasswordIcon,
 } from "@solar-icons/react/line-duotone";
-import { useThemeContext } from "../../../contexts/ThemeContext";
 import { editPicAndUsername } from "../../authentication/authenticationSlice";
 import { useDispatch, useSelector } from "react-redux";
 import { Pen2Icon } from "@solar-icons/react/linear";
 import { useNavigate } from "react-router-dom";
 
 function EditInformation() {
-  const { selectedTypeInverse } = useThemeContext();
   const {
     user: { gmail, userName },
   } = useSelector((state) => state.authentication);
@@ -34,7 +32,7 @@ function EditInformation() {
   return (
     <>
       <EditProfile />
-      <InputContainer token="lg" type={selectedTypeInverse}>
+      <InputContainer token="lg" isTypeInverse>
         <InputContainer.Input
           LeftIcon={UserCircleIcon}
           id="userName"
@@ -43,7 +41,7 @@ function EditInformation() {
           placeholderText="Username"
         />
       </InputContainer>
-      <InputContainer token="lg" type={selectedTypeInverse}>
+      <InputContainer token="lg" isTypeInverse>
         <InputContainer.Input
           LeftIcon={LetterIcon}
           disabled
@@ -53,13 +51,13 @@ function EditInformation() {
             <IconDoutone
               onCLick={() => navigate("/comming-soong")}
               Icon={Pen2Icon}
-              type={selectedTypeInverse}
+              isTypeInverse
               size={20}
             />
           </InputContainer.InputRightContent>
         </InputContainer.Input>
       </InputContainer>
-      <InputContainer token="lg" type={selectedTypeInverse}>
+      <InputContainer token="lg" isTypeInverse>
         <InputContainer.Input
           LeftIcon={LockPasswordIcon}
           id="password"
@@ -70,7 +68,7 @@ function EditInformation() {
             <IconDoutone
               onCLick={() => navigate("/comming-soong")}
               Icon={Pen2Icon}
-              type={selectedTypeInverse}
+              isTypeInverse
               size={20}
             />
           </InputContainer.InputRightContent>

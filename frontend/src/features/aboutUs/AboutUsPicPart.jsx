@@ -10,9 +10,14 @@ const baseClasses = {
     rounded-lg
     `,
 
+  firstDiv: `
+    dark:bg-primary-100
+    bg-secondary-500
+    `,
+
   secondDiv: `
     pt-8 pr-8
-    bg-secondary-400
+    bg-[#191919]
   `,
 
   img: `
@@ -21,25 +26,17 @@ const baseClasses = {
   `,
 };
 
-function AboutUsPicPart({ picType = "logo", type }) {
+function AboutUsPicPart({ picType = "logo" }) {
   if (picType === "logo") {
     return (
       <div
         className={`
           ${baseClasses.baseDivClasses}
-          ${type === "primary" ? "bg-secondary-500" : "bg-primary-100"}
+          ${baseClasses.firstDiv}
         `}
       >
-        <Logo
-          type={type === "primary" ? "secondary" : "primary"}
-          logoType="primary"
-          token="xll"
-        />
-        <Logo
-          type={type === "primary" ? "secondary" : "primary"}
-          logoType="secondary"
-          token="xll"
-        />
+        <Logo logoType="primary" isInverseType token="xll" />
+        <Logo logoType="secondary" isInverseType token="xll" />
       </div>
     );
   }

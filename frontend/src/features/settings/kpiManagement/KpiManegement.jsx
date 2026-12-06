@@ -7,7 +7,6 @@ import { useDispatch, useSelector } from "react-redux";
 import { useParams } from "react-router-dom";
 import { setKpiContents } from "../settingsSlice";
 import { useForm } from "react-hook-form";
-import { useThemeContext } from "../../../contexts/ThemeContext";
 
 const baseClasses = {
   main: `
@@ -24,7 +23,6 @@ const baseClasses = {
 
 function KpiManegement() {
   const { id } = useParams();
-  const { selectedTypeInverse } = useThemeContext();
   const kpiContents = useSelector((state) => state.settings.kpiContents);
   const selectedKpi = kpiContents.find((kpi) => String(kpi.id) === id);
   const { register, handleSubmit, control, reset, formState } = useForm({
@@ -48,14 +46,13 @@ function KpiManegement() {
         <KpiPreview selectedKpi={selectedKpi} />
         <Form
           formState={formState}
-          selectedTypeInverse={selectedTypeInverse}
           register={register}
           control={control}
           key={id}
           selectedKpi={selectedKpi}
         />
       </main>
-      <Footer selectedTypeInverse={selectedTypeInverse} reset={reset} />
+      <Footer reset={reset} />
     </form>
   );
 }

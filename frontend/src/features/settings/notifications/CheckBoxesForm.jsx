@@ -1,7 +1,6 @@
 import IconDoutone from "../../../ui/atoms/IconDoutone";
 import CheckBox from "../../../ui/atoms/CheckBox";
 
-import { useThemeContext } from "../../../contexts/ThemeContext";
 import { LetterIcon } from "@solar-icons/react/line-duotone";
 
 const notificationSettingsTemp = [
@@ -47,6 +46,12 @@ const baseClasses = {
     text-20px font-semibold
     border-b 
     felx
+
+    border-secondary-500/10
+    dark:border-primary-100/10
+
+    text-secondary-500
+    dark:text-primary-100
     `,
 
   secondDiv: `
@@ -54,6 +59,9 @@ const baseClasses = {
     justify-between
     w-full h-fit
     text-14px font-normal
+
+    text-secondary-500
+    dark:text-primary-100
     `,
 };
 
@@ -62,33 +70,19 @@ function SwitchButtonsForm({
   Icon = LetterIcon,
   options = notificationSettingsTemp,
 }) {
-  const { type } = useThemeContext();
-
   return (
     <form className={baseClasses.form}>
-      <div
-        className={`
-          ${type === "primary" ? "border-secondary-500/10" : "border-primary-100/10"}
-          ${type === "primary" ? "text-secondary-500" : "text-primary-100"}
-          ${baseClasses.div}
-        `}
-      >
+      <div className={baseClasses.div}>
         <h1>{title}</h1>
         <span>
-          <IconDoutone size={24} type={type} Icon={Icon} />
+          <IconDoutone size={24} Icon={Icon} />
         </span>
       </div>
 
       {options.map((option) => (
-        <div
-          key={option.id}
-          className={`
-            ${type === "primary" ? "text-secondary-500" : "text-primary-100"}
-            ${baseClasses.secondDiv}
-          `}
-        >
+        <div key={option.id} className={baseClasses.secondDiv}>
           <h3>{option.name}</h3>
-          <CheckBox type={type} token="md" />
+          <CheckBox type="" token="md" />
         </div>
       ))}
     </form>

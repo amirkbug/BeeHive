@@ -27,7 +27,9 @@ function Pagination() {
           to={`/app/settings/kpi-management/${id}`}
           className={baseClasses.navLink}
         >
-          <ToggleButton className={baseClasses.button}>{id}</ToggleButton>
+          <ToggleButton isReverse className={baseClasses.button}>
+            {id}
+          </ToggleButton>
         </NavLink>
       ))}
     </section>

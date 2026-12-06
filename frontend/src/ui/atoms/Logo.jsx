@@ -1,3 +1,5 @@
+import { useThemeContext } from "../../contexts/ThemeContext";
+
 // Import all logo assets as URLs
 const logos = import.meta.glob("../../assets/icons/*.png", {
   eager: true,
@@ -55,16 +57,16 @@ const baseClasses = {
 
 function Logo({
   token = "md",
-  type = "primary",
   logoType = "primary",
+  isInverseType = false,
   className = "",
 }) {
   //Define the logo type and logo color by the type that programmer insert
   const isWithoutPolygone = logoType === "primaryWithoutPolygone";
-
+  const { selectedTypeInverse, type } = useThemeContext();
   const fileName = isWithoutPolygone
     ? "primaryWithoutLogo-PrimaryColor.png"
-    : `${logoTypes[logoType]}-${types[type]}.png`;
+    : `${logoTypes[logoType]}-${types[isInverseType ? selectedTypeInverse : type]}.png`;
 
   const imgSrc = logos[`../../assets/icons/${fileName}`];
   const size = sizes[logoType][token];

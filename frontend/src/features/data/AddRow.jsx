@@ -15,14 +15,13 @@ const baseClasses = {
 };
 
 function AddRow() {
-  const { type } = useThemeContext();
   return (
     <AddEditRowModal>
       <FormContainer.OpenButton opens="addEditRow">
         <div className={baseClasses.div}>
-          <Button type={type}>
+          <Button>
             Add row
-            <IconDoutone size={20} type={type} Icon={AddCircleIcon} />
+            <IconDoutone size={20} Icon={AddCircleIcon} />
           </Button>
         </div>
       </FormContainer.OpenButton>

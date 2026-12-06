@@ -4,12 +4,6 @@ import useCustomColor from "../../hooks/useCustomColor";
 
 import { Chart2Icon, ChartSquare2Icon } from "@solar-icons/react/line-duotone";
 
-// Object for different variations
-const types = {
-  primary: "text-primary-100 bg-secondary-500",
-  secondary: "text-secondary-500 bg-primary-100",
-};
-
 const tokens = {
   sm: {
     containerClasses: "px-4 py-3 gap-2",
@@ -48,6 +42,9 @@ const baseClasses = {
     rounded-lg
     min-w-82
     transition-shadow
+    dark:bg-secondary-500
+    dark:text-primary-100
+    bg-primary-100
   `,
 
   h2: `
@@ -67,7 +64,6 @@ const baseClasses = {
 };
 
 function Kpi({
-  type = "secondary",
   kpiType = "warning",
   token = "md",
   title = "Title",
@@ -79,7 +75,6 @@ function Kpi({
   className = "",
 }) {
   // Error boundary
-  const selectedType = types[type] ?? types.primary;
   const selectedToken = tokens[token] ?? tokens.sm;
   const { secondaryCustomColor } = useCustomColor(kpiType);
   // Component itself
@@ -92,7 +87,6 @@ function Kpi({
         hover:shadow-[0_0_20px_var(--secondary-color)]
         ${baseClasses.article}
         ${selectedToken.containerClasses}
-        ${selectedType}
         ${className}
       `}
     >

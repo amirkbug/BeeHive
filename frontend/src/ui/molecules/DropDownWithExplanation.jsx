@@ -2,8 +2,6 @@ import DropDown from "./DropDown";
 import Button from "./Button";
 import AnimatedIcon from "../atoms/AnimatedIcon";
 
-import { useThemeContext } from "../../contexts/ThemeContext";
-
 //Diffrent values for diffrent types
 const tokens = {
   sm: "text-12px",
@@ -19,6 +17,13 @@ const tempOptions = [
   { value: "every_day", label: "📅 Every Day" },
 ];
 
+const baseClasses = {
+  p: `
+  dark:text-primary-100
+  text-secondary-500
+  `,
+};
+
 //Component itself
 function DropDownWithExplanation({
   explanation = "Select the data field used to calculate this KPI.",
@@ -28,12 +33,11 @@ function DropDownWithExplanation({
   value,
   onChange,
 }) {
-  const { selectedTypeInverse, type } = useThemeContext();
   //For making the dropdown name usable
   const normalizedName = dropDownName.trim().toLowerCase().replace(/\s+/g, "_");
 
   //Error boundry
-  const selectedToken = tokens[type] ?? tokens.md;
+  const selectedToken = tokens[token] ?? tokens.md;
 
   return (
     <div
@@ -46,22 +50,22 @@ function DropDownWithExplanation({
     >
       <p
         className={`
+          ${baseClasses.p}
           ${selectedToken}
-          ${selectedTypeInverse === "primary" ? "text-primary-100" : "text-secondary-500"}
         `}
       >
         {explanation}
       </p>
-      <DropDown optionValue={value} setOptionValue={onChange} type={type}>
+      <DropDown optionValue={value} setOptionValue={onChange}>
         <DropDown.DropDownButton opens={normalizedName}>
           <Button
+            isTypeInverse
             className="
               disabled:ring-1 disabled:ring-accent-100
             "
-            type={selectedTypeInverse}
           >
             {dropDownName}
-            <AnimatedIcon position="right" type={type} token={token} />
+            <AnimatedIcon position="right" token={token} />
           </Button>
         </DropDown.DropDownButton>
         <DropDown.DropDownUl name={normalizedName}>

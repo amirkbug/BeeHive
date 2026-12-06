@@ -35,7 +35,11 @@ function ConfirmDeleteModal({ id }) {
             Cancel <IconDoutone size={18} Icon={CloseCircleIcon} />
           </Button>
         </FormContainer.CloseButton>
-        <FormContainer.Button onClick={handleDelete} type="destructive">
+        <FormContainer.Button
+          isTypeInverse
+          onClick={handleDelete}
+          type="destructive"
+        >
           Delete <IconDoutone size={18} Icon={TrashBin2Icon} />
         </FormContainer.Button>
       </FormContainer.Footer>

@@ -1,23 +1,5 @@
 import { MoonIcon, Sun2Icon } from "@solar-icons/react/linear";
 
-//Objects for diffrent variations
-const types = {
-  primary: {
-    containerClasses: "bg-secondary-500 has-checked:bg-accent-100",
-    inputClasses:
-      "bg-primary-100 hover:shadow-200-BoxShadowM checked:hover:shadow-200",
-  },
-  secondary: {
-    containerClasses: "bg-primary-100 has-checked:bg-accent-100",
-    inputClasses:
-      "bg-secondary-500 hover:shadow-200-BoxShadowM checked:hover:shadow-200",
-  },
-  darkMode: {
-    containerClasses:
-      "bg-secondary-500 shadow-100-BoxShadowM hover:shadow-300-BoxShadowM has-checked:bg-primary-100",
-    inputClasses: "bg-primary-100 shadow-200 checked:bg-secondary-500",
-  },
-};
 const tokens = {
   sm: {
     conatainerSize: "h-5 w-9",
@@ -48,45 +30,76 @@ const tokens = {
   },
 };
 
-//Base classes
 const baseClasses = {
   containerBase: `
-  relative
-  flex flex-row
-  items-center justify-between
-  p-0.5
-  rounded-full
-  transition-all
+    relative
+    flex flex-row
+    items-center justify-between
+    p-0.5
+    rounded-full
+    transition-all
   `,
 
   inputBase: `
-  absolute
-  rounded-full
-  transition-all
-  cursor-pointer appearance-none
+    absolute
+    rounded-full
+    transition-all
+    cursor-pointer appearance-none
+  `,
+
+  containerTheme: `
+    bg-secondary-500
+    has-checked:bg-accent-100
+
+    dark:bg-primary-100
+    dark:has-checked:bg-accent-100
+  `,
+
+  inputTheme: `
+    bg-primary-100
+    hover:shadow-200-BoxShadowM
+    checked:hover:shadow-200
+
+    dark:bg-secondary-500
+    dark:hover:shadow-200-BoxShadowM
+    dark:checked:hover:shadow-200
+  `,
+
+  containerDarkMode: `
+    bg-secondary-500
+    shadow-100-BoxShadowM
+    hover:shadow-300-BoxShadowM
+    has-checked:bg-primary-100
+  `,
+
+  inputDarkMode: `
+    bg-primary-100
+    shadow-200
+    checked:bg-secondary-500
   `,
 };
 
 function CheckBox({
-  type = "darkMode",
+  type = "",
   token = "sm",
   checked = false,
   onChange = () => {},
 }) {
-  //Error boundry
   const isDarkMode = type === "darkMode";
+
   const selectedToken = isDarkMode
     ? tokens.darkMode
     : (tokens[token] ?? tokens.sm);
 
-  const selectedType = types[type] ?? types.primary;
-
-  //Component itself
   return (
     <div
       className={`
         ${baseClasses.containerBase}
-        ${selectedType.containerClasses}
+        ${
+        isDarkMode
+        ? baseClasses.containerDarkMode
+        : baseClasses.containerTheme
+        }
         ${selectedToken.conatainerSize}
       `}
     >
@@ -106,11 +119,12 @@ function CheckBox({
         defaultChecked={checked}
         className={`
           ${baseClasses.inputBase}
-          ${selectedType.inputClasses}
+          ${isDarkMode ? baseClasses.inputDarkMode : baseClasses.inputTheme}
           ${selectedToken.thumbSize}
           ${selectedToken.translateAmount}
         `}
       />
+
       {isDarkMode && (
         <MoonIcon
           color={selectedToken.iconProperties.iconColor.iconColorLight}

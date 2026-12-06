@@ -14,36 +14,6 @@ function useFormContext() {
   return context;
 }
 
-//Object for diffrent variations
-const types = {
-  secondary: {
-    containerClasses: `
-    text-primary-100
-    bg-secondary-500
-  `,
-    inputClasses: `
-    text-primary-100
-    placeholder:text-primary-100-alpha-60
-    `,
-    inputTxtClasses: `
-    text-secondary-500
-    `,
-  },
-  primary: {
-    containerClasses: `
-    text-secondary-500
-    bg-primary-100
-  `,
-    inputClasses: `
-    text-secondary-500
-    placeholder:text-secondary-100-alpha-60
-    `,
-    inputTxtClasses: `
-    text-primary-100
-    `,
-  },
-};
-
 const tokens = {
   sm: {
     iconSize: 16,
@@ -81,7 +51,7 @@ const base = {
   transition-all
   has-focus:inset-ring-1 has-focus:inset-ring-accent-100
   hover:shadow-300-BoxShadowM
-  `,
+`,
   inputClassesBase: `
   font-normal
   bg-transparent
@@ -106,19 +76,18 @@ const base = {
 
 //Main Component
 function InputContainer({
-  type = "primary",
   token = "md",
   children,
   inputId = "test",
   hasError = false,
+  isTypeInverse = false,
 }) {
   //Error boundry
-  const selectedType = Object.hasOwn(types, type) ? type : "primary";
   const selectedToken = Object.hasOwn(tokens, token) ? token : "md";
 
   return (
     <InputContext.Provider
-      value={{ selectedToken, selectedType, tokens, hasError, types, inputId }}
+      value={{ selectedToken, isTypeInverse, tokens, hasError, inputId }}
     >
       <div className={base.div}>{children}</div>
     </InputContext.Provider>
@@ -135,7 +104,7 @@ function Input({
   ...inputProps
 }) {
   //Use context
-  const { tokens, selectedToken, selectedType, inputId, hasError } =
+  const { tokens, selectedToken, inputId, hasError, isTypeInverse } =
     useFormContext();
 
   const [showPassword, setShowPassword] = useState(false);
@@ -147,7 +116,11 @@ function Input({
       className={`
         ${base.containerClassesBase}
         ${tokens[selectedToken].inputHeight}
-        ${types[selectedType].containerClasses}
+        ${
+        isTypeInverse
+        ? "text-primary-100 bg-secondary-500 dark:text-secondary-500 dark:bg-primary-100"
+        : "text-secondary-500 bg-primary-100 dark:text-primary-100 dark:bg-secondary-500"
+        }
         ${classNameMainContainer}
         ${hasError ? "inset-ring-1 inset-ring-destructive-500 hover:shadow-300-destructure-BoxShadowM has-focus:inset-ring-1 has-focus:inset-ring-destructive-500" : ""}
       `}
@@ -171,8 +144,12 @@ function Input({
           placeholder={placeholderText}
           className={`
             ${base.inputClassesBase}
-            ${types[selectedType].inputClasses}
             ${tokens[selectedToken].textSize}
+            ${
+            isTypeInverse
+            ? "placeholder:text-primary-200-alpha-60 dark:placeholder:text-secondary-100-alpha-60"
+            : "placeholder:text-secondary-100-alpha-60 dark:placeholder:text-primary-100-alpha-60"
+            }
           `}
           {...inputProps}
           autoComplete="off"
@@ -215,7 +192,7 @@ function InputRightContent({ children }) {
 
 //Txtx above the input
 function InputTxt({ isCaption = false, children, classNameOnError = "" }) {
-  const { selectedToken, selectedType, inputId, hasError } = useFormContext();
+  const { selectedToken, inputId, hasError, isTypeInverse } = useFormContext();
 
   const Tag = isCaption ? "span" : "label";
 
@@ -226,8 +203,12 @@ function InputTxt({ isCaption = false, children, classNameOnError = "" }) {
       className={`
         ${base.inputTxtbase}
         ${tokens[selectedToken].textSize}
-        ${types[selectedType].inputTxtClasses}
         ${hasError ? classNameOnError : ""}
+        ${
+        isTypeInverse
+        ? " text-secondary-500 dark:text-primary-100"
+        : "text-primary-100 dark:text-secondary-500"
+        }
       `}
       {...tagProps}
     >

@@ -1,7 +1,6 @@
 import ColorPicker from "./ColorPicker";
 import OnlyColorButton from "../atoms/OnlyColorButton";
 
-import { useThemeContext } from "../../contexts/ThemeContext";
 import { useOutsideClick } from "../../hooks/useOutsideClick";
 import { useState } from "react";
 
@@ -15,7 +14,6 @@ const baseClasses = {
 };
 
 function OnlyColorBackground({ token = "md", selectedColor, onColorChange }) {
-  const { type } = useThemeContext();
   const [isOpen, setIsOpen] = useState(false);
   const ref = useOutsideClick(() => setIsOpen(false));
 
@@ -29,7 +27,6 @@ function OnlyColorBackground({ token = "md", selectedColor, onColorChange }) {
 
       <ColorPicker
         onColorChange={onColorChange}
-        type={type}
         selectedColor={selectedColor}
         className={`
           transition-all duration-200 ease-out

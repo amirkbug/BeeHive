@@ -6,7 +6,7 @@ import { useThemeContext } from "../../contexts/ThemeContext";
 import { useState } from "react";
 
 function Notifications() {
-  const { notificationsData, selectedTypeInverse } = useThemeContext();
+  const { notificationsData } = useThemeContext();
   const [isOpen, setIsOpen] = useState(false);
 
   function handleClick(e) {
@@ -21,7 +21,7 @@ function Notifications() {
   return (
     <>
       <FloatingButton
-        type={selectedTypeInverse}
+        isTypeInverse
         token="sm"
         Icon={BellRingIcon}
         onClick={handleClick}

@@ -25,7 +25,7 @@ function SettingsGeneral() {
         </p>
       </Explanations>
       <EditInformation />
-      <Line />
+      <Line color="bg-secondary-500/10 dark:bg-primary-100/10" />
       <Explanations title="Manage your application preferences.">
         <p>
           Configure your sync frequency, choose a language, and select a

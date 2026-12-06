@@ -36,11 +36,6 @@ const tokens = {
   },
 };
 
-const types = {
-  primary: { ulType: "bg-secondary-500", liType: "text-primary-100" },
-  secondary: { ulType: "bg-primary-100", liType: "text-secondary-500" },
-};
-
 //Base classes
 const base = {
   liBase: `
@@ -51,6 +46,9 @@ const base = {
   transition-all
   w-full
   hover:opacity-70
+
+  text-primary-100
+  dark:text-secondary-500
   `,
   ulBase: `
   flex flex-col
@@ -61,22 +59,18 @@ const base = {
   z-50
   rounded-lg
   transition-all
+
+  bg-secondary-500
+  dark:bg-primary-100
   `,
 };
 
 //Mother function for storing key variables and provide them
-function DropDown({
-  children,
-  type = "primary",
-  token = "sm",
-  optionValue,
-  setOptionValue,
-}) {
+function DropDown({ children, token = "sm", optionValue, setOptionValue }) {
   const [openName, setOpenName] = useState(null);
   const [details, getDetails] = useGetElementDetails();
 
   //Error boundry
-  const selectedType = types[type] ?? types.primary;
   const selectedToken = tokens[token] ?? tokens.sm;
 
   //Handle functions
@@ -90,7 +84,6 @@ function DropDown({
     <DropDownButtonContext.Provider
       value={{
         selectedToken,
-        selectedType,
         open,
         openName,
         details,
@@ -150,13 +143,8 @@ function DropDownButton({ children, opens: dropDownUlName }) {
 //The function that responsible for showing the dropdown li
 function DropDownLi({ children, value }) {
   //Use context
-  const {
-    selectedType,
-    selectedToken,
-    handleClose,
-    optionValue,
-    setOptionValue,
-  } = useDropDownContext();
+  const { selectedToken, handleClose, optionValue, setOptionValue } =
+    useDropDownContext();
 
   function handleLiClick(value) {
     setOptionValue(value);
@@ -169,7 +157,6 @@ function DropDownLi({ children, value }) {
       onClick={() => handleLiClick(value)}
       className={`
         ${optionValue === value ? "opacity-70" : ""}
-        ${selectedType.liType}
         ${selectedToken.liClasses}
         ${base.liBase}
       `}
@@ -181,7 +168,7 @@ function DropDownLi({ children, value }) {
 //The function that responsible for showing the dropdown ul
 function DropDownUl({ children, name, className = "", ...dropDownProps }) {
   //Use context
-  const { selectedType, openName, details, handleClose } = useDropDownContext();
+  const { openName, details, handleClose } = useDropDownContext();
 
   //Handle functions
   const isOpen = name === openName;
@@ -231,7 +218,6 @@ function DropDownUl({ children, name, className = "", ...dropDownProps }) {
         : "opacity-0 -translate-y-2 scale-[0.98] pointer-events-none"
         }
         ${base.ulBase}
-        ${selectedType.ulType}
         ${className}
       `}
     >

@@ -2,7 +2,6 @@ import UserProfile from "../../../ui/atoms/UserProfile";
 import Button from "../../../ui/molecules/Button";
 import FormContainer from "../../../ui/organs/FormContainer";
 
-import { useThemeContext } from "../../../contexts/ThemeContext";
 import { LinkIcon, PenIcon } from "@solar-icons/react/linear";
 import { useSelector } from "react-redux";
 import { useNavigate } from "react-router-dom";
@@ -15,6 +14,10 @@ const baseClasses = {
   px-4 py-7
   rounded-lg
   bg-linear-to-b
+
+  dark:to-secondary-500
+
+  from-(--profile-bg) to-primary-100
   `,
 
   secondDiv: `
@@ -25,7 +28,6 @@ const baseClasses = {
 };
 
 function Buttons() {
-  const { type } = useThemeContext();
   const { userBackgroundColor } = useSelector((state) => state.settings);
   const navigate = useNavigate();
 
@@ -36,7 +38,6 @@ function Buttons() {
       }}
       className={`
         ${baseClasses.div}
-        ${`${type === "secondary" ? "from-(--profile-bg) to-secondary-500" : "from-(--profile-bg) to-primary-100"}`}
       `}
     >
       <UserProfile token="xl" />
@@ -45,7 +46,7 @@ function Buttons() {
           ${baseClasses.secondDiv}
         `}
       >
-        <Button type={`outline_${type}`}>
+        <Button type="outline">
           Copy Link
           <LinkIcon size={18} />
         </Button>
@@ -53,7 +54,7 @@ function Buttons() {
           <Button
             htmlType="submit"
             onClick={() => navigate("settings")}
-            type={`outline_${type}`}
+            type="outline"
           >
             Edit Profile
             <PenIcon size={18} />

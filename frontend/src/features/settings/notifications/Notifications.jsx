@@ -1,10 +1,11 @@
+import CheckBoxesForm from "./CheckBoxesForm";
+
 import {
   BellIcon,
   ChartSquareIcon,
   LetterIcon,
   ShieldWarningIcon,
 } from "@solar-icons/react/line-duotone";
-import CheckBoxesForm from "./CheckBoxesForm";
 
 const emailNotifications = [
   {

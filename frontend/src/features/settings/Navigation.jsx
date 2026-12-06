@@ -1,5 +1,4 @@
 import NavigationButtons from "./NavigationButtons";
-import { useThemeContext } from "../../contexts/ThemeContext";
 
 const baseClasses = {
   nav: `
@@ -11,19 +10,15 @@ const baseClasses = {
   pr-7
   pb-4
   border-r
+
+  dark:border-primary-100/10
+  border-secondary-500/10
   `,
 };
 
 function Navigation() {
-  const { selectedTypeInverse } = useThemeContext();
-
   return (
-    <nav
-      className={`
-        ${baseClasses.nav}
-        ${selectedTypeInverse === "primary" ? "border-primary-100/10" : "border-secondary-500/10"}
-      `}
-    >
+    <nav className={baseClasses.nav}>
       <NavigationButtons />
     </nav>
   );

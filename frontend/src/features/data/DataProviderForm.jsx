@@ -1,18 +1,13 @@
 import InputContainer from "../../ui/molecules/InputContainer";
 
-function DataProviderForm({
-  dataProvider,
-  selectedTypeInverse,
-  errors,
-  register,
-}) {
+function DataProviderForm({ dataProvider, errors, register }) {
   if (dataProvider === "custom_api") {
     return (
       <>
         <InputContainer
           hasError={Boolean(errors.provider_config?.api_endpoint)}
           inputId="api_endpoint"
-          type={selectedTypeInverse}
+          isTypeInverse
         >
           <InputContainer.InputTxt>API Endpoint</InputContainer.InputTxt>
 
@@ -44,7 +39,7 @@ function DataProviderForm({
         <InputContainer
           hasError={Boolean(errors.provider_config?.api_key)}
           inputId="api_key"
-          type={selectedTypeInverse}
+          isTypeInverse
         >
           <InputContainer.InputTxt>API Key</InputContainer.InputTxt>
 
@@ -79,7 +74,7 @@ function DataProviderForm({
       <InputContainer
         hasError={Boolean(errors.provider_config?.property_id)}
         inputId="property_id"
-        type={selectedTypeInverse}
+        isTypeInverse
       >
         <InputContainer.InputTxt>Property ID</InputContainer.InputTxt>
 
@@ -108,7 +103,7 @@ function DataProviderForm({
       <InputContainer
         hasError={Boolean(errors.provider_config?.store_url)}
         inputId="store_url"
-        type={selectedTypeInverse}
+        isTypeInverse
       >
         <InputContainer.InputTxt>Store URL</InputContainer.InputTxt>
 
@@ -137,7 +132,7 @@ function DataProviderForm({
       <InputContainer
         hasError={Boolean(errors.provider_config?.salesforce_url)}
         inputId="salesforce_url"
-        type={selectedTypeInverse}
+        isTypeInverse
       >
         <InputContainer.InputTxt>
           Salesforce Instance URL
@@ -177,7 +172,7 @@ function DataProviderForm({
       <InputContainer
         hasError={Boolean(errors.provider_config?.portal_id)}
         inputId="portal_id"
-        type={selectedTypeInverse}
+        isTypeInverse
       >
         <InputContainer.InputTxt>Portal ID</InputContainer.InputTxt>
 
@@ -207,7 +202,7 @@ function DataProviderForm({
         <InputContainer
           hasError={Boolean(errors.provider_config?.host)}
           inputId="host"
-          type={selectedTypeInverse}
+          isTypeInverse
         >
           <InputContainer.InputTxt>Host</InputContainer.InputTxt>
 
@@ -232,7 +227,7 @@ function DataProviderForm({
         <InputContainer
           hasError={Boolean(errors.provider_config?.port)}
           inputId="port"
-          type={selectedTypeInverse}
+          isTypeInverse
         >
           <InputContainer.InputTxt>Port</InputContainer.InputTxt>
 
@@ -263,7 +258,7 @@ function DataProviderForm({
         <InputContainer
           hasError={Boolean(errors.provider_config?.database_name)}
           inputId="database_name"
-          type={selectedTypeInverse}
+          isTypeInverse
         >
           <InputContainer.InputTxt>Database Name</InputContainer.InputTxt>
 
@@ -284,7 +279,7 @@ function DataProviderForm({
         <InputContainer
           hasError={Boolean(errors.provider_config?.username)}
           inputId="username"
-          type={selectedTypeInverse}
+          isTypeInverse
         >
           <InputContainer.InputTxt>Username</InputContainer.InputTxt>
 
@@ -305,7 +300,7 @@ function DataProviderForm({
         <InputContainer
           hasError={Boolean(errors.provider_config?.password)}
           inputId="password"
-          type={selectedTypeInverse}
+          isTypeInverse
         >
           <InputContainer.InputTxt>Password</InputContainer.InputTxt>
 
@@ -333,7 +328,7 @@ function DataProviderForm({
         <InputContainer
           hasError={Boolean(errors.provider_config?.host)}
           inputId="host"
-          type={selectedTypeInverse}
+          isTypeInverse
         >
           <InputContainer.InputTxt>Host</InputContainer.InputTxt>
 
@@ -358,7 +353,7 @@ function DataProviderForm({
         <InputContainer
           hasError={Boolean(errors.provider_config?.port)}
           inputId="port"
-          type={selectedTypeInverse}
+          isTypeInverse
         >
           <InputContainer.InputTxt>Port</InputContainer.InputTxt>
 
@@ -389,7 +384,7 @@ function DataProviderForm({
         <InputContainer
           hasError={Boolean(errors.provider_config?.database_name)}
           inputId="database_name"
-          type={selectedTypeInverse}
+          isTypeInverse
         >
           <InputContainer.InputTxt>Database Name</InputContainer.InputTxt>
 
@@ -410,7 +405,7 @@ function DataProviderForm({
         <InputContainer
           hasError={Boolean(errors.provider_config?.username)}
           inputId="username"
-          type={selectedTypeInverse}
+          isTypeInverse
         >
           <InputContainer.InputTxt>Username</InputContainer.InputTxt>
 
@@ -431,7 +426,7 @@ function DataProviderForm({
         <InputContainer
           hasError={Boolean(errors.provider_config?.password)}
           inputId="password"
-          type={selectedTypeInverse}
+          isTypeInverse
         >
           <InputContainer.InputTxt>Password</InputContainer.InputTxt>
 

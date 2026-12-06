@@ -4,13 +4,6 @@ import Notifications from "./Notifications";
 
 import { useThemeContext } from "../../contexts/ThemeContext";
 
-//Objects for diffrent variations
-
-const types = {
-  primary: "bg-primary-100",
-  secondary: "bg-secondary-500",
-};
-
 //Base classes
 const baseClasses = {
   header: `
@@ -23,6 +16,9 @@ const baseClasses = {
   rounded-lg
   transition-all
   hover:shadow-200-BoxShadowM
+
+  bg-primary-100
+  dark:bg-secondary-500
   `,
 
   div: `
@@ -33,20 +29,13 @@ const baseClasses = {
 };
 
 function Header() {
-  const { isLightMode, handleDarkMode, type } = useThemeContext();
+  const { isLightMode, handleDarkMode } = useThemeContext();
 
   //Error boundry
-  const selectedType = Object.hasOwn(types, type) ? type : "primary";
 
   //Component itself
   return (
-    <header
-      className={`
-        ${baseClasses.header}
-        ${types[selectedType]}
-      `}
-    >
-      {/* <SearchIcon type={selectedTypeInverse} /> */}
+    <header className={baseClasses.header}>
       <SearchComponent />
       <div className={baseClasses.div}>
         <Notifications />

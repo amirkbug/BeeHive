@@ -10,6 +10,9 @@ const baseClasses = {
   rounded-lg
   transition-all
   cursor-pointer
+
+  text-primary-100 hover:bg-secondary-300/35
+  dark:text-secondary-500 dark:hover:bg-secondary-200
   `,
 
   div: `
@@ -20,9 +23,14 @@ const baseClasses = {
   h4: `
   font-semibold
   `,
+
+  p: `
+  text-primary-300
+  dark:text-secondary-300
+  `,
 };
 
-function SearchResult({ title, path, icon, selectedTypeInverse }) {
+function SearchResult({ title, path, icon }) {
   const navigate = useNavigate();
 
   return (
@@ -30,17 +38,12 @@ function SearchResult({ title, path, icon, selectedTypeInverse }) {
       onClick={() => navigate(`${path}`)}
       className={`
         ${baseClasses.li}
-        ${selectedTypeInverse === "secondary" ? "text-primary-100 hover:bg-secondary-300/35" : "text-secondary-500 hover:bg-secondary-200"}
       `}
     >
-      <SearchResultIcon icon={icon} selectedTypeInverse={selectedTypeInverse} />
+      <SearchResultIcon icon={icon} />
       <div className={baseClasses.div}>
         <h4 className={baseClasses.h4}>{title}</h4>
-        <p
-          className={`
-            ${selectedTypeInverse === "secondary" ? "text-primary-300" : "text-secondary-300"}
-          `}
-        >
+        <p className={baseClasses.p}>
           {path.replaceAll("/app/", "").replaceAll("/", " > ")}
         </p>
       </div>

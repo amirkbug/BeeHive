@@ -14,11 +14,18 @@ const baseClasses = {
     flex flex-col flex-2
     items-start justify-center
     gap-1
+    text-secondary-500
+    dark:text-primary-100
     `,
 
   header: `
     w-full
     text-20px font-semibold
+    `,
+
+  line: `
+    bg-secondary-500/10!
+    dark:bg-primary-100/10!
     `,
 
   p: `
@@ -30,25 +37,23 @@ function AboutUsBlock({
   title = "About NONETOAST Studio 🍞",
   children,
   picType = "logo",
-  type = "primary",
 }) {
   return (
     <section className={baseClasses.section}>
-      {picType === "logo" && <AboutUsPicPart type={type} picType="logo" />}
+      {picType === "logo" && <AboutUsPicPart picType="logo" />}
       <div
         className={`
           ${baseClasses.div}
-          ${type === "secondary" ? "text-primary-100" : "text-secondary-500"}
         `}
       >
         <header className={baseClasses.header}>
           {title}
-          <Line orientation="vertical" />
+          <Line className={baseClasses.line} orientation="vertical" />
         </header>
 
         <p className={baseClasses.p}>{children}</p>
       </div>
-      {picType === "pic" && <AboutUsPicPart type={type} picType="pic" />}
+      {picType === "pic" && <AboutUsPicPart picType="pic" />}
     </section>
   );
 }

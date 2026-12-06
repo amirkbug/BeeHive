@@ -115,7 +115,6 @@ const dataSources = [
 ];
 
 function AddEditRowModal({ id, children }) {
-  const { type, selectedTypeInverse } = useThemeContext();
   const selectedData = useSelector((state) =>
     state.data.data.find((item) => item.id === id),
   );
@@ -148,7 +147,6 @@ function AddEditRowModal({ id, children }) {
     <FormContainer
       isValid={formState.isValid}
       onSubmit={handleSubmit(onSubmit)}
-      type={selectedTypeInverse}
     >
       <FormContainer.Overlay />
 
@@ -172,9 +170,9 @@ function AddEditRowModal({ id, children }) {
           />
         )}
         <InputContainer
+          isTypeInverse
           hasError={Boolean(errors.name)}
           inputId="name"
-          type={selectedTypeInverse}
         >
           <InputContainer.InputTxt>Data Source Name</InputContainer.InputTxt>
           <InputContainer.Input
@@ -205,16 +203,11 @@ function AddEditRowModal({ id, children }) {
           optionValue={provider}
           setOptionValue={setProvider}
           token="sm"
-          type={type}
         >
           <DropDown.DropDownButton opens="data_source">
-            <Button
-              className={baseClasses.button}
-              token="md"
-              type={selectedTypeInverse}
-            >
+            <Button isTypeInverse className={baseClasses.button} token="md">
               Data Provider
-              <AnimatedIcon position="right" type={type} token="md" />
+              <AnimatedIcon position="right" token="md" />
             </Button>
           </DropDown.DropDownButton>
           <DropDown.DropDownUl className={baseClasses.ul} name="data_source">
@@ -239,22 +232,22 @@ function AddEditRowModal({ id, children }) {
                 optionValue={field.value}
                 setOptionValue={field.onChange}
                 token="sm"
-                type={type}
               >
                 <DropDown.DropDownButton opens="iconName">
                   <Button
                     className={baseClasses.button}
                     token="md"
-                    type={selectedTypeInverse}
+                    isTypeInverse
                   >
                     Select Icons
-                    <AnimatedIcon position="right" type={type} token="md" />
+                    <AnimatedIcon position="right" token="md" />
                   </Button>
                 </DropDown.DropDownButton>
                 <DropDown.DropDownUl className={baseClasses.ul} name="iconName">
                   {icons.map((icon) => (
                     <DropDown.DropDownLi key={icon.value} value={icon.value}>
                       <IconWithText
+                        isTypeInverse
                         title={icon.label}
                         Icon={icon.IconComponent}
                       />
@@ -267,20 +260,20 @@ function AddEditRowModal({ id, children }) {
         />
 
         <DataProviderForm
+          isTypeInverse
           key={provider}
-          selectedTypeInverse={selectedTypeInverse}
           dataProvider={provider}
           register={register}
           errors={errors}
         />
 
         <FormContainer.Footer>
-          <FormContainer.Button htmlType="submit">
+          <FormContainer.Button isTypeInverse htmlType="submit">
             {id ? "Edit data source" : "Add Data Source"}
           </FormContainer.Button>
 
           <FormContainer.CloseButton>
-            <Button token="md" type={selectedTypeInverse}>
+            <Button isTypeInverse token="md">
               Cancel
             </Button>
           </FormContainer.CloseButton>

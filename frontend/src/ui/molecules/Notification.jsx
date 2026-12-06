@@ -12,6 +12,8 @@ const baseClasses = {
     border-b 
     w-full
     gap-2
+    text-primary-100 border-b-primary-100/20
+    dark:text-secondary-500 dark:border-b-secondary-500/10
     `,
 
   div: `
@@ -37,7 +39,6 @@ function Notification({
   Icon = DatabaseIcon,
   title = "Data Source Connected Successfully",
   description = "Your data source has been connected successfully. BeeHive is now syncing your data and updating your dashboard metrics.",
-  type = "primary",
   notificationId,
 }) {
   const selectedIcon = notificationIconName(Icon);
@@ -52,7 +53,6 @@ function Notification({
     <section
       className={`
         ${baseClasses.section}
-        ${type === "primary" ? "text-primary-100 border-b-primary-100/20" : "text-secondary-500 border-b-secondary-500/10"}
       `}
     >
       <KpiIcon token="lg" type={kpiIconType} Icon={selectedIcon} />

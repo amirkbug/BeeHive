@@ -3,12 +3,6 @@ import Button from "./Button";
 
 import { HomeIcon } from "@solar-icons/react/line-duotone";
 
-//Objects for diffrent variations
-const types = {
-  primary: "group-[.active]:text-secondary-300",
-  secondary: "group-[.active]:text-primary-300",
-};
-
 //Base classes
 const baseClasses = {
   div: `
@@ -30,29 +24,25 @@ const baseClasses = {
 };
 
 function SideBarButton({
-  type = "secondary",
   children,
   Icon = HomeIcon,
   className = "",
+  isTypeInverse = false,
 }) {
-  //Error boundry
-  const selectedType = types[type] ?? types.primary;
-
   //Component itself
   return (
     <div className={baseClasses.div}>
       <FloatingButton
-        type={type}
+        isTypeInverse={isTypeInverse}
         className={baseClasses.floatingButton}
         Icon={Icon}
         token="sm"
       />
       <Button
-        type={type}
+        isTypeInverse={isTypeInverse}
         className={`
           ${baseClasses.button}
           ${className}
-          ${selectedType}
         `}
       >
         {children}

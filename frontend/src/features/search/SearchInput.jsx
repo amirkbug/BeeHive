@@ -10,6 +10,9 @@ const baseClasses = {
   hover:shadow-300-BoxShadowM
   rounded-full
   max-w-50
+
+  bg-secondary-500
+  dark:bg-primary-100
   `,
 
   button: `
@@ -30,22 +33,17 @@ const baseClasses = {
   appearance-none
   min-w-10
   text-14px
+
+  text-primary-100 placeholder:text-primary-500
+  dark:text-secondary-500 dark:placeholder:text-secondary-200
 `,
 };
 
-function SearchInput({
-  onOpen,
-  isOpen,
-  type,
-  selectedTypeInverse,
-  search,
-  setSearch,
-}) {
+function SearchInput({ onOpen, isOpen, search, setSearch }) {
   return (
     <div
       className={`
         ${baseClasses.div}
-        ${type === "primary" ? "bg-secondary-500" : "bg-primary-100"}
         ${isOpen ? "w-1/5" : "size-10"}
       `}
     >
@@ -55,11 +53,7 @@ function SearchInput({
           ${baseClasses.button}
         `}
       >
-        <IconDoutone
-          Icon={MagnifierIcon}
-          type={selectedTypeInverse}
-          size={20}
-        />
+        <IconDoutone Icon={MagnifierIcon} isTypeInverse size={20} />
       </button>
       <input
         autoComplete="off"
@@ -67,7 +61,6 @@ function SearchInput({
         onChange={(e) => setSearch(e.target.value)}
         className={`
           ${baseClasses.input}
-          ${type === "primary" ? "text-primary-100 placeholder:text-primary-500" : "text-secondary-500 placeholder:text-secondary-200"}
           ${isOpen ? "opacity-100 delay-20" : "opacity-0 delay-0"}
         `}
         name="search"

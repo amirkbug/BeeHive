@@ -4,6 +4,10 @@ import ButtonComponent from "../molecules/Button";
 
 import { useOutsideClick } from "../../hooks/useOutsideClick";
 import { cloneElement, createContext, useContext, useState } from "react";
+import { createPortal } from "react-dom";
+import { AnimatePresence, motion } from "motion/react";
+import { fadeMotion } from "../../utils/motionPresets";
+import { useThemeContext } from "../../contexts/ThemeContext";
 
 //1)Create context
 const FormContext = createContext();
@@ -17,22 +21,6 @@ function useFormContext() {
   }
   return context;
 }
-
-//Objects for diffrent variations
-const types = {
-  primary: {
-    txtColor: "text-primary-100",
-    bgColor: "bg-secondary-500",
-    articleClasses: "bg-secondary-500 text-primary-100",
-    lineColor: "bg-primary-300",
-  },
-  secondary: {
-    txtColor: "text-secondary-500",
-    bgColor: "bg-primary-100",
-    articleClasses: "bg-primary-100 text-secondary-500",
-    lineColor: "bg-secondary-300",
-  },
-};
 
 const sizes = {
   md: "w-143.25 h-103.75 p-12",
@@ -98,12 +86,11 @@ function FormContainer({
   children,
   shadow = "regular",
   size = "lg",
-  type = "primary",
   onSubmit,
+  isTypeInverse = false,
   isValid,
 }) {
   //Error boundry
-  const selectedType = Object.hasOwn(types, type) ? type : "primary";
   const selectedSize = sizes[size] ?? sizes.lg;
   const selectedShadowForm = formShadows[shadow] ?? formShadows.regular;
 
@@ -127,12 +114,12 @@ function FormContainer({
   return (
     <FormContext.Provider
       value={{
-        selectedType,
         selectedSize,
         selectedShadowForm,
         close,
         open,
         openName,
+        isTypeInverse,
         handleSubmit,
       }}
     >
@@ -144,27 +131,29 @@ function FormContainer({
 //Window that had the main content
 function Window({ children, name }) {
   //Use context values
-  const { selectedType, openName, close, handleSubmit } = useFormContext();
+  const { openName, isTypeInverse, close, handleSubmit } = useFormContext();
   //States and variables
   const isOpen = name === openName;
   const ref = useOutsideClick(close);
   //Component itself
-  return (
-    <form
-      onSubmit={handleSubmit}
-      ref={ref}
-      className={`
-        ${baseClasses.articleBaseClasses}
-        ${
-        isOpen
-        ? "opacity-100 pointer-events-auto"
-        : "opacity-0 pointer-events-none"
-        }
-        ${types[selectedType].articleClasses}
-      `}
-    >
-      {children}
-    </form>
+  return createPortal(
+    <AnimatePresence>
+      {isOpen && (
+        <motion.form
+          onSubmit={handleSubmit}
+          ref={ref}
+          className={`
+            ${baseClasses.articleBaseClasses}
+            ${isTypeInverse ? "bg-secondary-500 text-primary-100 dark:bg-primary-100 dark:text-secondary-500" : "dark:bg-secondary-500 dark:text-primary-100 bg-primary-100 text-secondary-500"}
+          `}
+          {...fadeMotion}
+        >
+          {children}
+        </motion.form>
+      )}
+    </AnimatePresence>,
+
+    document.body,
   );
 }
 
@@ -178,16 +167,16 @@ const formBaseClasses = {
 
 //Form component responsible for showing the form
 function Form({ children }) {
-  const { selectedSize, selectedShadowForm, selectedType, handleSubmit } =
+  const { selectedSize, isTypeInverse, selectedShadowForm, handleSubmit } =
     useFormContext();
 
   return (
     <main
       className={`
+        ${isTypeInverse ? "bg-secondary-500 dark:bg-primary-100" : "dark:bg-secondary-500 bg-primary-100"}
         ${baseClasses.mainBaseClasses}
         ${selectedSize}
         ${selectedShadowForm}
-        ${types[selectedType].bgColor}
       `}
     >
       <form
@@ -225,7 +214,7 @@ const messageModalShadows = {
 
 function MessageWindow({ children, shadow = "regular", name }) {
   //Use context values
-  const { openName, close, selectedType } = useFormContext();
+  const { openName, close, isTypeInverse } = useFormContext();
   const selectedShadowMessageModal =
     messageModalShadows[shadow] ?? formShadows.regular;
   //States and variables
@@ -236,8 +225,8 @@ function MessageWindow({ children, shadow = "regular", name }) {
       ref={ref}
       className={`
         ${baseMessageWindowClasses.article}
-        ${types[selectedType].articleClasses}
         ${selectedShadowMessageModal}
+        ${isTypeInverse ? "bg-secondary-500 text-primary-100 dark:bg-primary-100 dark:text-secondary-500" : "dark:bg-secondary-500 dark:text-primary-100 bg-primary-100 text-secondary-500"}
         ${
         isOpen
         ? "opacity-100 pointer-events-auto"
@@ -263,18 +252,14 @@ const logoBaseClasses = {
 
 //Logo component responsible for the logo
 function Logo({ emoji = "☀️" }) {
-  const { selectedType } = useFormContext();
+  const { type } = useThemeContext();
 
   return (
     <span className={logoBaseClasses.span}>
       {emoji ? (
         <span className={logoBaseClasses.secondSpan}>{emoji}</span>
       ) : (
-        <LogoComponent
-          token="xll"
-          type={selectedType === "primary" ? "secondary" : "primary"}
-          logoType={selectedType}
-        />
+        <LogoComponent isInverseType token="xll" logoType={type} />
       )}
     </span>
   );
@@ -288,13 +273,13 @@ const titleBaseClasses = {
 
 //Title component shows the title of the form
 function Title({ children }) {
-  const { selectedType } = useFormContext();
+  const { isTypeInverse } = useFormContext();
 
   return (
     <h1
       className={`
         ${titleBaseClasses.h1}
-        ${types[selectedType].txtColor}
+        ${isTypeInverse ? "text-primary-100 dark:text-secondary-500" : "dark:text-primary-100 text-secondary-500"}
       `}
     >
       {children}
@@ -310,12 +295,12 @@ const descriptionBaseClasses = {
 
 //Description for more information about the form
 function Description({ children }) {
-  const { selectedType } = useFormContext();
+  const { isTypeInverse } = useFormContext();
   return (
     <p
       className={`
         ${descriptionBaseClasses.p}
-        ${types[selectedType].txtColor}
+        ${isTypeInverse ? "text-primary-100 dark:text-secondary-500" : "dark:text-primary-100 text-secondary-500"}
       `}
     >
       {children}
@@ -338,13 +323,8 @@ function Footer({ children }) {
 
 //Button component talk for himself
 function Button({ children, type, ...props }) {
-  const { selectedType } = useFormContext();
-
   return (
-    <ButtonComponent
-      {...props}
-      type={type ? `${selectedType}_${type}` : selectedType}
-    >
+    <ButtonComponent type={type} {...props}>
       {children}
     </ButtonComponent>
   );
@@ -356,17 +336,18 @@ function Overlay() {
 
   const isOpen = openName !== null;
 
-  return (
-    <div
-      className={`
-        ${baseClasses.overlayBaseClasses}
-        ${
-        isOpen
-        ? "opacity-100 pointer-events-auto"
-        : "opacity-0 pointer-events-none"
-        }
-      `}
-    />
+  return createPortal(
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          className={`
+            ${baseClasses.overlayBaseClasses}
+          `}
+          {...fadeMotion}
+        />
+      )}
+    </AnimatePresence>,
+    document.body,
   );
 }
 
@@ -424,7 +405,7 @@ function Header({
   description = "Connect a data source to BeeHive to import and sync your data automatically.",
   isInMessageModal = false,
 }) {
-  const { selectedType } = useFormContext();
+  const { isTypeInverse } = useFormContext();
 
   return (
     <header
@@ -436,9 +417,11 @@ function Header({
       <h2 className={headerBaseClasses.headerH2}>{title}</h2>
       {!isInMessageModal && (
         <Line
-          className={headerBaseClasses.line}
+          className={`
+            ${headerBaseClasses.line}
+            ${isTypeInverse ? "bg-secondary-300 dark:bg-primary-300" : "dark:bg-secondary-300 bg-primary-300"}
+          `}
           orientation="vertical"
-          color={types[selectedType].lineColor}
         />
       )}
       <p className={headerBaseClasses.p}>{description}</p>

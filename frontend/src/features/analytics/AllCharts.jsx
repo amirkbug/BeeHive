@@ -13,15 +13,13 @@ const baseClasses = {
     `,
 };
 
-function AllCharts({ selectedTypeInverse }) {
+function AllCharts() {
   return (
     <section className={baseClasses.section}>
-      <Chart token="sm" type={selectedTypeInverse} chartType="bar" />
-      <Chart token="sm" type={selectedTypeInverse} chartType="dougnut" />
-      <Chart token="sm" type={selectedTypeInverse} chartType="area" />
-      <Chart token="sm" type={selectedTypeInverse} chartType="line" />
-      <Chart token="sm" type={selectedTypeInverse} chartType="pie" />
-      <Chart token="sm" type={selectedTypeInverse} chartType="bar" />
+      <Chart token="sm" chartType="bar" />
+      <Chart token="sm" chartType="dougnut" />
+      <Chart token="sm" chartType="area" />
+      <Chart token="sm" chartType="line" />
     </section>
   );
 }

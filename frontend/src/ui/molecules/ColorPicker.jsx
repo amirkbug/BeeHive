@@ -16,6 +16,9 @@ const baseClasses = {
     p-3
     shadow-lg
     transition-all
+
+    bg-secondary-500
+    dark:bg-primary-100
   `,
 
   mainAndSecondSectionlex: `
@@ -33,7 +36,7 @@ const baseClasses = {
   `,
 };
 
-function ColorPicker({ type, onColorChange, selectedColor, className = "" }) {
+function ColorPicker({ onColorChange, selectedColor, className = "" }) {
   const hsva = rgbaStringToHsva(selectedColor);
   function handleColorChange(newHsva) {
     const nextColor = {
@@ -48,7 +51,6 @@ function ColorPicker({ type, onColorChange, selectedColor, className = "" }) {
     <article
       className={`
         ${baseClasses.article}
-        ${type === "primary" ? "bg-secondary-500" : "bg-primary-100"}
         ${className}
       `}
     >

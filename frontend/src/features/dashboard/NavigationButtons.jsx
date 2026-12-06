@@ -6,7 +6,6 @@ import {
   CalendarDateIcon,
   CalendarMinimalisticIcon,
 } from "@solar-icons/react/line-duotone";
-import { useThemeContext } from "../../contexts/ThemeContext";
 import NavigationButton from "../../ui/organs/NavigationButton";
 
 const baseClasses = {
@@ -22,6 +21,8 @@ const baseClasses = {
   line: `
   flex-1
   ml-4!
+  bg-secondary-500/10!
+  dark:bg-primary-100/10!
   `,
 };
 
@@ -49,17 +50,15 @@ const buttonsContentTemp = [
 ];
 
 function NavigationButtons() {
-  const { selectedTypeInverse } = useThemeContext();
-
   return (
     <nav className={baseClasses.nav}>
       <Line className={baseClasses.line} />
       {buttonsContentTemp.map((content) => (
         <NavigationButton
           key={content.to}
-          selectedTypeInverse={selectedTypeInverse}
           content={content}
           paramName="period"
+          isReverse
         />
       ))}
     </nav>

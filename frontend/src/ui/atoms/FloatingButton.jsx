@@ -7,17 +7,6 @@ const tokens = {
   lg: "h-14 w-14",
 };
 
-const types = {
-  primary: {
-    button: "bg-primary-100 active:bg-primary-200",
-    icon: "text-secondary-500 group-active:text-secondary-300 group-[.active]:text-secondary-300",
-  },
-  secondary: {
-    button: "bg-secondary-500 active:bg-secondary-400",
-    icon: "text-primary-100 group-active:text-primary-300 group-[.active]:text-primary-300",
-  },
-};
-
 //Base classes
 const baseClasses = {
   button: `
@@ -36,13 +25,12 @@ const baseClasses = {
 function FloatingButton({
   className = "",
   token = "md",
-  type = "primary",
   Icon = HomeIcon,
+  isTypeInverse = false,
   onClick,
 }) {
   //Error boundry
   const size = tokens[token] ?? tokens.md;
-  const variant = types[type] ?? types.primary;
 
   //Component itself
   return (
@@ -52,8 +40,8 @@ function FloatingButton({
       className={`
         ${baseClasses.button}
         ${size}
-        ${variant.button}
         ${className}
+        ${isTypeInverse ? "dark:bg-primary-100 dark:active:bg-primary-200 bg-secondary-500 active:bg-secondary-400" : "bg-primary-100 active:bg-primary-200 dark:bg-secondary-500 dark:active:bg-secondary-400"}
       `}
     >
       <Icon
@@ -62,7 +50,7 @@ function FloatingButton({
         secondaryColor="var(--color-accent-100)"
         className={`
           ${baseClasses.icon}
-          ${variant.icon}
+          ${isTypeInverse ? "dark:text-secondary-500 dark:group-active:text-secondary-300 dark:group-[.active]:text-secondary-300 text-primary-100 group-active:text-primary-300 group-[.active]:text-primary-300" : "text-secondary-500 group-active:text-secondary-300 group-[.active]:text-secondary-300 dark:text-primary-100 dark:group-active:text-primary-300 dark:group-[.active]:text-primary-300"}
         `}
       />
     </button>

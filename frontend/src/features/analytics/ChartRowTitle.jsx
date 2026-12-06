@@ -14,16 +14,11 @@ const baseClasses = {
     `,
 };
 
-function ChartRowTitle({ selectedTypeInverse, Icon, time }) {
+function ChartRowTitle({ Icon, time }) {
   return (
     <div className={baseClasses.secondDiv}>
-      <Button
-        className={baseClasses.button}
-        token="sm"
-        type={selectedTypeInverse}
-        disabled
-      >
-        <IconDoutone type={selectedTypeInverse} size={16} Icon={Icon} /> {time}
+      <Button isTypeInverse className={baseClasses.button} token="sm" disabled>
+        <IconDoutone isTypeInverse size={16} Icon={Icon} /> {time}
       </Button>
     </div>
   );
