@@ -1,6 +1,6 @@
 
 from rest_framework import serializers
-from settings.models import (
+from user_settings.models import (
     SettingsGeneral,
     SettingsNotifications,
     SettingsCustomization,

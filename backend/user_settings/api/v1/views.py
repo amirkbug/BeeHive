@@ -15,7 +15,7 @@ from .serializer import (
     )
     
 
-from settings.models import (
+from user_settings.models import (
     SettingsGeneral,
     SettingsCustomization,
     SettingsNotifications

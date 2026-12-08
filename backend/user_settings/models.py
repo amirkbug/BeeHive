@@ -1,24 +1,16 @@
 from django.db import models
-from django.contrib.auth.models import User
+from django.contrib.auth import get_user_model
 from colorfield.fields import ColorField
 
-def default_kpi_colors():
-    return {
-        "successColor": "#2F9E44",
-        "successColorSecondary": "#C7EBCF",
-        "warningColor": "#F2B41C",
-        "warningColorSecondary": "#FFE7AA",
-        "destructiveColor": "#D64545",
-        "destructiveColorSecondary": "#F7C7C7",
-    }
+from .defaults import (
+    default_charts_colors ,
+    default_kpi_colors ,
+    default_username
+    )
+
+User = get_user_model()
 
 
-def default_charts_colors():
-    return {
-        "primary": "#F2B41C",
-        "secondary": "#F2B41C99",
-        "accent": "#F2B41CCC",
-    }
 
 
 class SettingsGeneral(models.Model):
@@ -28,6 +20,7 @@ class SettingsGeneral(models.Model):
         related_name="general_settings"
     )
 
+    username = models.CharField(max_length=50 , default=default_username)
     profile_pic = models.ImageField(upload_to="trainer", default="default.jpg")
     background_color = ColorField(default='#E7D7B5')
     is_light_mode = models.BooleanField(default=True)
@@ -39,7 +32,7 @@ class SettingsGeneral(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
-        return f"{self.user.username} - General Settings"
+        return f"{self.user.email} - General Settings"
 
     class Meta:
         ordering = ("created_at",)
@@ -59,7 +52,7 @@ class SettingsCustomization(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
-        return f"{self.user.username} - Customization"
+        return f"{self.user.email} - Customization"
 
     class Meta:
         ordering = ("created_at",)
@@ -101,7 +94,7 @@ class SettingsNotifications(models.Model):
     updated_at = models.DateTimeField(auto_now=True)
 
     def __str__(self):
-        return f"{self.user.username} - Notification Settings"
+        return f"{self.user.email} - Notification Settings"
 
     class Meta:
         ordering = ("created_at",)
