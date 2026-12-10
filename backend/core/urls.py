@@ -11,21 +11,26 @@ from drf_yasg import openapi
 ...
 
 schema_view = get_schema_view(
-   openapi.Info(
-      title="BeeHive API",
-      default_version='v1',
-      description=(
-      "BeeHive is a data analytics platform that helps users connect, "
-      "manage, and analyze data from multiple sources. It provides "
-      "interactive dashboards, customizable charts, tables, and key "
-      "performance indicators (KPIs) to turn raw data into actionable insights."
-      ),
-      terms_of_service="https://www.google.com/policies/terms/",
-      contact=openapi.Contact(email="contact@snippets.local"),
-      license=openapi.License(name="BSD License"),
-   ),
-   public=True,
-   permission_classes=(permissions.AllowAny,),
+    openapi.Info(
+        title="BeeHive API",
+        default_version="v1",
+        description=(
+            "BeeHive is a data analytics platform that helps users connect, "
+            "manage, and analyze data from multiple sources. It provides "
+            "interactive dashboards, customizable charts, tables, and key "
+            "performance indicators (KPIs) to turn raw data into actionable insights."
+        ),
+        terms_of_service=None,
+        contact=openapi.Contact(
+            name="BeeHive Development Team",
+            email="amirworkplacett@gmail.com",
+        ),
+        license=openapi.License(
+            name="MIT License",
+        ),
+    ),
+    public=True,
+    permission_classes=(permissions.AllowAny,),
 )
 
 urlpatterns = [
