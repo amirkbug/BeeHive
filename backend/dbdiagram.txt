@@ -74,8 +74,8 @@ Table data_sources {
 
   name varchar(150) [not null]
   provider_type varchar(50) [not null]
-  icon_name varchar(100)
   provider_config json
+  icon_name varchar(100)
   is_active boolean [default: true]
 
   created_at datetime

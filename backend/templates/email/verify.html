@@ -1,0 +1,24 @@
+```html
+{% extends "mail_templated/base.tpl" %}
+
+{% block subject %}
+Verify Your Email Address
+{% endblock %}
+
+{% block html %}
+<h2>Hello {{ user.email }},</h2>
+
+<p>Welcome to BeeHive!</p>
+
+<p>Thank you for creating an account. To complete your registration and verify your email address, please click the button below:</p>
+
+<a href="http://127.0.0.1:8000/api/v1/accounts/verify-done/{{ uidb64 }}/{{ token }}/">
+    Verify My Email Address
+</a>
+
+<p>If you didn't create an account with BeeHive, you can safely ignore this email.</p>
+
+<p>Best regards,<br>
+The BeeHive Team</p>
+{% endblock %}
+```
