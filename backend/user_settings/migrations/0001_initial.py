@@ -2,7 +2,7 @@
 
 import colorfield.fields
 import django.db.models.deletion
-import user_settings.defaults
+import user_settings.utils.defaults
 from django.conf import settings
 from django.db import migrations, models
 
@@ -20,8 +20,8 @@ class Migration(migrations.Migration):
             name='SettingsCustomization',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('kpi_colors', models.JSONField(default=user_settings.defaults.default_kpi_colors)),
-                ('charts_colors', models.JSONField(default=user_settings.defaults.default_charts_colors)),
+                ('kpi_colors', models.JSONField(default=user_settings.utils.defaults.default_kpi_colors)),
+                ('charts_colors', models.JSONField(default=user_settings.utils.defaults.default_charts_colors)),
                 ('created_at', models.DateTimeField(auto_now_add=True)),
                 ('updated_at', models.DateTimeField(auto_now=True)),
                 ('user', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='customization', to=settings.AUTH_USER_MODEL)),
@@ -34,7 +34,7 @@ class Migration(migrations.Migration):
             name='SettingsGeneral',
             fields=[
                 ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('username', models.CharField(default=user_settings.defaults.default_username, max_length=50)),
+                ('username', models.CharField(default=user_settings.utils.defaults.default_username, max_length=50)),
                 ('profile_pic', models.ImageField(default='default.jpg', upload_to='trainer')),
                 ('background_color', colorfield.fields.ColorField(default='#E7D7B5', image_field=None, max_length=25, samples=None)),
                 ('is_light_mode', models.BooleanField(default=True)),

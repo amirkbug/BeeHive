@@ -2,7 +2,7 @@ from django.db import models
 from django.contrib.auth import get_user_model
 from colorfield.fields import ColorField
 
-from .defaults import (
+from .utils.defaults import (
     default_charts_colors ,
     default_kpi_colors ,
     default_username

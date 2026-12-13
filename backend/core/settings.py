@@ -11,6 +11,8 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 """
 
 from pathlib import Path
+from dotenv import load_dotenv
+import os
 
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
@@ -182,4 +184,14 @@ MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 AUTH_USER_MODEL = "accounts.User"
 
+# passwordResetToken limited time
 PASSWORD_RESET_TIMEOUT = 60 * 60 * 24
+
+# loading the env file that we gave docker
+BASE_DIR = Path(__file__).resolve().parent.parent
+
+load_dotenv(BASE_DIR / ".env")
+
+DATA_SOURCE_ENCRYPTION_KEY = os.environ.get(
+    "DATA_SOURCE_ENCRYPTION_KEY"
+)

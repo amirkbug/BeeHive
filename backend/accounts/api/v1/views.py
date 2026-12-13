@@ -14,7 +14,7 @@ from rest_framework_simplejwt.settings import api_settings
 from mail_templated import send_mail
 
 from accounts.models import User
-from accounts.tokens import email_verification_token
+from accounts.utils.tokens import email_verification_token
 from accounts.throttles import EmailVerificationThrottle
 
 from .serializer import (

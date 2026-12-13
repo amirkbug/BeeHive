@@ -3,6 +3,8 @@ from rest_framework.permissions import IsAuthenticated
 
 from django.shortcuts import get_object_or_404
 
+from user_settings.permissions import IsVerified
+
 
 from .serializer import (
     SettingsGeneralSerializer,
@@ -86,7 +88,7 @@ class CustomizationSettingsView(RetrieveUpdateAPIView):
     #     return Response(serializer.data,status=status.HTTP_200_OK)
 
 class NotificationSettingsView(RetrieveUpdateAPIView):
-    permission_classes = [IsAuthenticated]
+    permission_classes = [IsVerified]
     serializer_class = SettingsNotificationsSerializer
 
     
