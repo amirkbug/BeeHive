@@ -2,30 +2,8 @@ from django.db import models
 from accounts.models import User
 
 from data.utils.encryption import decrypt_config
+from data.utils.choices_lists import PROVIDER_TYPES , ICON_NAMES
 
-PROVIDER_TYPES = [
-    ("google_analytics", "Google Analytics"),
-    ("shopify", "Shopify"),
-    ("salesforce", "Salesforce"),
-    ("hubspot", "HubSpot"),
-    ("mysql", "MySQL"),
-    ("postgresql", "PostgreSQL"),
-    ("custom_api", "Custom API"),
-]
-
-ICON_NAMES = [
-    ("shop", "Shop"),
-    ("cart-large", "Cart large"),
-    ("chart-square", "Chart square"),
-    ("graph-up", "Graph up"),
-    ("wallet-money", "Wallet money"),
-    ("database", "Database"),
-    ("users-group-rounded", "Users group"),
-    ("buildings", "Buildings"),
-    ("target", "Target"),
-    ("cloud", "Cloud"),
-    ("cpu", "CPU"),
-]
 
 
 class DataSources(models.Model):
