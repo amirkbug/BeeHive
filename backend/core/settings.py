@@ -49,7 +49,6 @@ INSTALLED_APPS = [
     "analytics",
     "dashboard",
     "data",
-    "search",
     "user_settings",
     "root",
 ]

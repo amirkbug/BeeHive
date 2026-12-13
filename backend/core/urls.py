@@ -40,7 +40,6 @@ urlpatterns = [
     path("api/v1/analytics/", include("analytics.api.v1.urls")),
     path("api/v1/dashboard/", include("dashboard.api.v1.urls")),
     path("api/v1/data/", include("data.api.v1.urls")),
-    path("api/v1/search/", include("search.api.v1.urls")),
     path("api/v1/user_settings/", include("user_settings.api.v1.urls")),
     path("api/v1/root/", include("root.api.v1.urls")),
 

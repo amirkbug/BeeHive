@@ -15,6 +15,7 @@ class CreateDataSourcesApi(CreateAPIView):
     permission_classes = [IsAuthenticated]
     serializer_class = DataSourcesSerializer
 
+
 class GetDataSourcesResult(GenericAPIView):
     permission_classes = [IsAuthenticated]
 
@@ -22,15 +23,29 @@ class GetDataSourcesResult(GenericAPIView):
 
         period = request.query_params.get("period", "daily")
         sortBy = request.query_params.get("sortBy", "all")
+        search = request.query_params.get("search", "")
 
-        data_sources = DataSources.objects.filter(user=request.user)
+        data_sources = DataSources.objects.filter(
+            user=request.user
+        )
+
+        # Search
+        if search:
+            data_sources = data_sources.filter(
+                name__icontains=search
+            )
+
         results = []
 
         for data_source in data_sources:
             config = data_source.get_provider_config()
             provider_type = data_source.provider_type
 
-            result = RequestToDataSource(provider_type, config, period)
+            result = RequestToDataSource(
+                provider_type,
+                config,
+                period
+            )
 
             results.append({
                 "name": data_source.name,
@@ -38,6 +53,7 @@ class GetDataSourcesResult(GenericAPIView):
                 "data": result
             })
 
+        # Sorting
         match sortBy:
             case "all":
                 pass
