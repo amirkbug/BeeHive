@@ -3,7 +3,8 @@ from ..providers.shopify.client import get_shopify_data
 from ..providers.google_Analytics.client import get_google_analytics_data
 from ..providers.hubSpot.client import get_hubspot_data
 from ..providers.salesforce.client import get_salesforce_data
-
+from ..providers.postgresql.client import get_postgresql_data
+from ..providers.custom_api.client import get_custom_api_data
 
 def RequestToDataSource(provider_type, config, period):
 
@@ -23,6 +24,12 @@ def RequestToDataSource(provider_type, config, period):
 
             case "salesforce":
                 fetch_data = get_salesforce_data
+
+            case "postgresql":
+                fetch_data = get_postgresql_data
+
+            case "custom_api":
+                fetch_data = get_custom_api_data
 
             case _:
                 raise ValueError("Unsupported data source type")
