@@ -1,20 +1,9 @@
+
 import requests
-from datetime import datetime, time, timedelta, timezone
 from urllib.parse import urljoin
 
 
-def to_salesforce_datetime(date):
-    return (
-        datetime.combine(
-            date,
-            time.min,
-            tzinfo=timezone.utc
-        )
-        .strftime("%Y-%m-%dT%H:%M:%SZ")
-    )
-
-
-def get_salesforce_data(config, start_date, end_date):
+def get_salesforce_data(config):
 
     base_url = config["salesforce_url"].rstrip("/")
     access_token = config["access_token"]
@@ -26,20 +15,13 @@ def get_salesforce_data(config, start_date, end_date):
         "Authorization": f"Bearer {access_token}",
     }
 
-    start_datetime = to_salesforce_datetime(start_date)
-    end_datetime = to_salesforce_datetime(
-        end_date + timedelta(days=1)
-    )
-
-    query = (
-        "SELECT Id, Amount, CreatedDate "
-        "FROM Opportunity "
-        f"WHERE CreatedDate >= {start_datetime} "
-        f"AND CreatedDate < {end_datetime}"
-    )
+    query = """
+        SELECT Id, Amount, CreatedDate
+        FROM Opportunity
+        ORDER BY CreatedDate ASC
+    """
 
     params = {"q": query}
-
     results = []
 
     while url:
@@ -48,7 +30,7 @@ def get_salesforce_data(config, start_date, end_date):
             url,
             headers=headers,
             params=params,
-            timeout=20,
+            timeout=30,
         )
 
         response.raise_for_status()
@@ -57,11 +39,11 @@ def get_salesforce_data(config, start_date, end_date):
         for opportunity in response_data.get("records", []):
             amount = opportunity.get("Amount")
 
-            if amount is not None:
-                results.append({
-                    "id": opportunity["Id"],
-                    "amount": float(amount),
-                })
+            results.append({
+                "id": opportunity["Id"],
+                "date": opportunity["CreatedDate"],
+                "amount": float(amount) if amount is not None else None,
+            })
 
         next_url = response_data.get("nextRecordsUrl")
 

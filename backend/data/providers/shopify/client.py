@@ -20,8 +20,7 @@ def get_shopify_access_token(config):
     return response.json()["access_token"]
 
 
-def get_shopify_data(config, start_date, end_date, reverse=False):
-
+def get_shopify_data(config, reverse=False):
     access_token = get_shopify_access_token(config)
 
     url = f"https://{config['shop_domain']}/admin/api/2026-10/graphql.json"
@@ -31,16 +30,11 @@ def get_shopify_data(config, start_date, end_date, reverse=False):
         "Content-Type": "application/json",
     }
 
-    filter_query = (
-        f"created_at:>={start_date} "
-        f"created_at:<{end_date}"
-    )
-
     query = """
-        query GetOrders($filter: String!, $reverse: Boolean!) {
+        query GetOrders($cursor: String, $reverse: Boolean!) {
             orders(
-                first: 10,
-                query: $filter,
+                first: 250,
+                after: $cursor,
                 sortKey: CREATED_AT,
                 reverse: $reverse
             ) {
@@ -54,38 +48,52 @@ def get_shopify_data(config, start_date, end_date, reverse=False):
                         }
                     }
                 }
+                pageInfo {
+                    hasNextPage
+                    endCursor
+                }
             }
         }
     """
 
-    response = requests.post(
-        url,
-        headers=headers,
-        json={
-            "query": query,
-            "variables": {
-                "filter": filter_query,
-                "reverse": reverse
-            }
-        },
-        timeout=20,
-    )
+    orders = []
+    cursor = None
+    has_next_page = True
 
-    response.raise_for_status()
+    while has_next_page:
+        response = requests.post(
+            url,
+            headers=headers,
+            json={
+                "query": query,
+                "variables": {
+                    "cursor": cursor,
+                    "reverse": reverse,
+                },
+            },
+            timeout=30,
+        )
 
-    result = response.json()
+        response.raise_for_status()
 
-    if "errors" in result:
-        raise Exception(result["errors"])
+        result = response.json()
 
-    orders = result["data"]["orders"]["nodes"]
+        if "errors" in result:
+            raise Exception(result["errors"])
 
-    return [
-        {
-            "id": order["id"],
-            "amount": float(
-                order["totalPriceSet"]["shopMoney"]["amount"]
-            ),
-        }
-        for order in orders
-    ]
+        order_data = result["data"]["orders"]
+
+        for order in order_data["nodes"]:
+            orders.append({
+                "id": order["id"],
+                "date": order["createdAt"],
+                "amount": float(
+                    order["totalPriceSet"]["shopMoney"]["amount"]
+                ),
+            })
+
+        page_info = order_data["pageInfo"]
+        has_next_page = page_info["hasNextPage"]
+        cursor = page_info["endCursor"]
+
+    return orders

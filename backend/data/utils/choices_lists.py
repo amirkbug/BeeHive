@@ -21,3 +21,9 @@ ICON_NAMES = [
     ("cloud", "Cloud"),
     ("cpu", "CPU"),
 ]
+
+SYNC_FREQUENCY_SECONDS = {
+    "every_hour": 3600,
+    "every_6_hours": 21600,
+    "daily": 86400,
+}

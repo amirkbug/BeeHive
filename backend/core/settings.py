@@ -183,15 +183,26 @@ SWAGGER_SETTINGS = {
     ],
 }
 
+# cache settings
+CACHES = {
+    "default": {
+        "BACKEND": "django_redis.cache.RedisCache",
+        "LOCATION": "redis://redis:6379/1",
+        "OPTIONS": {
+            "CLIENT_CLASS": "django_redis.client.DefaultClient",
+        },
+        "KEY_PREFIX": "beehive",
+        "TIMEOUT": 3600,
+    }
+}
+
+
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
 AUTH_USER_MODEL = "accounts.User"
 
 # passwordResetToken limited time
 PASSWORD_RESET_TIMEOUT = 60 * 60 * 24
-
-# loading the env file that we gave docker
-BASE_DIR = Path(__file__).resolve().parent.parent
 
 load_dotenv(BASE_DIR / ".env")
 

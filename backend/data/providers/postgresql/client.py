@@ -1,9 +1,9 @@
+
 import psycopg
 from psycopg import sql
-from datetime import timedelta
 
 
-def get_postgresql_data(config, start_date, end_date):
+def get_postgresql_data(config):
 
     connection = psycopg.connect(
         host=config["host"],
@@ -18,10 +18,10 @@ def get_postgresql_data(config, start_date, end_date):
         query = sql.SQL("""
             SELECT
                 {id_column} AS id,
-                {amount_column} AS amount
+                {amount_column} AS amount,
+                {date_column} AS date
             FROM {schema}.{table}
-            WHERE {date_column} >= %s
-              AND {date_column} < %s
+            ORDER BY {date_column} ASC
         """).format(
             id_column=sql.Identifier(config["id_column"]),
             amount_column=sql.Identifier(config["amount_column"]),
@@ -31,17 +31,15 @@ def get_postgresql_data(config, start_date, end_date):
         )
 
         with connection.cursor() as cursor:
-            cursor.execute(
-                query,
-                (start_date, end_date + timedelta(days=1)),
-            )
+            cursor.execute(query)
 
             rows = cursor.fetchall()
 
             return [
                 {
                     "id": row[0],
-                    "amount": float(row[1]),
+                    "amount": float(row[1]) if row[1] is not None else None,
+                    "date": row[2].isoformat() if row[2] is not None else None,
                 }
                 for row in rows
             ]

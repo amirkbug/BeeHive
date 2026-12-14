@@ -1,4 +1,6 @@
-from ..utils.date_filtering import get_date_range, get_previous_date_range
+
+from django.core.cache import cache
+
 from ..providers.shopify.client import get_shopify_data
 from ..providers.google_Analytics.client import get_google_analytics_data
 from ..providers.hubSpot.client import get_hubspot_data
@@ -6,45 +8,65 @@ from ..providers.salesforce.client import get_salesforce_data
 from ..providers.postgresql.client import get_postgresql_data
 from ..providers.custom_api.client import get_custom_api_data
 
-def RequestToDataSource(provider_type, config, period):
+
+SYNC_FREQUENCY_SECONDS = {
+    "every_hour": 3600,
+    "every_6_hours": 21600,
+    "daily": 86400,
+}
+
+
+def RequestToDataSource(
+    provider_type,
+    config,
+    data_source_id,
+    user_id,
+    sync_frequency
+):
+
+    cache_key = f"datasource:{user_id}:{data_source_id}"
+
+    timeout = SYNC_FREQUENCY_SECONDS.get(sync_frequency)
+
+    if timeout is None:
+        return {
+            "status": "error",
+            "message": "Invalid sync frequency",
+        }
+
+    cached_data = cache.get(cache_key)
+
+    if cached_data is not None:
+        return cached_data
 
     try:
-        start_date, end_date = get_date_range(period)
-        previous_start_date, previous_end_date = get_previous_date_range(period)
-
         match provider_type:
             case "shopify":
                 fetch_data = get_shopify_data
-
             case "google_analytics":
                 fetch_data = get_google_analytics_data
-
             case "hubspot":
                 fetch_data = get_hubspot_data
-
             case "salesforce":
                 fetch_data = get_salesforce_data
-
             case "postgresql":
                 fetch_data = get_postgresql_data
-
             case "custom_api":
                 fetch_data = get_custom_api_data
-
             case _:
                 raise ValueError("Unsupported data source type")
 
-        current_data = fetch_data(config, start_date, end_date)
-        previous_data = fetch_data(config, previous_start_date, previous_end_date)
-
-        return {
+        result = {
             "status": "success",
-            "current": current_data,
-            "previouse": previous_data
+            "data": fetch_data(config),
         }
 
     except Exception as error:
-        return {
+        result = {
             "status": "error",
-            "message": str(error)
+            "message": str(error),
         }
+
+    cache.set(cache_key, result, timeout)
+
+    return result
