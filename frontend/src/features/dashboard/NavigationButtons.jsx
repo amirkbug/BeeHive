@@ -3,7 +3,6 @@ import Line from "../../ui/atoms/Line";
 import {
   CalendarIcon,
   CalendarMarkIcon,
-  CalendarDateIcon,
   CalendarMinimalisticIcon,
 } from "@solar-icons/react/line-duotone";
 import NavigationButton from "../../ui/organs/NavigationButton";
@@ -41,11 +40,6 @@ const buttonsContentTemp = [
     title: "Past week",
     to: "weekly",
     Icon: CalendarIcon,
-  },
-  {
-    title: "Today",
-    to: "daily",
-    Icon: CalendarDateIcon,
   },
 ];
 

@@ -19,7 +19,6 @@ import {
   CloudIcon,
   CpuIcon,
 } from "@solar-icons/react/line-duotone";
-import { useThemeContext } from "../../contexts/ThemeContext";
 import { Controller, useForm } from "react-hook-form";
 import { addData, editData } from "./dataSlice";
 import { useDispatch, useSelector } from "react-redux";

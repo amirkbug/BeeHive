@@ -6,6 +6,7 @@ const baseClasses = {
   div: `
   flex flex-col
   w-full h-full
+  pb-11.5
   `,
 };
 

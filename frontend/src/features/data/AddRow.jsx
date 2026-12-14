@@ -4,7 +4,6 @@ import Button from "../../ui/molecules/Button";
 import IconDoutone from "../../ui/atoms/IconDoutone";
 
 import { AddCircleIcon } from "@solar-icons/react/line-duotone";
-import { useThemeContext } from "../../contexts/ThemeContext";
 
 const baseClasses = {
   div: `

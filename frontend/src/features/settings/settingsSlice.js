@@ -31,7 +31,6 @@ const initialState = {
       trendDirection: "higher_is_better",
       kpiCaption: "Revenue generated this month",
       targets: {
-        daily: 2000,
         weekly: 14000,
         monthly: 60000,
         yearly: 720000,
@@ -46,7 +45,6 @@ const initialState = {
       trendDirection: "higher_is_better",
       kpiCaption: "Orders received this month",
       targets: {
-        daily: 2000,
         weekly: 700,
         monthly: 3000,
         yearly: 36000,
@@ -61,7 +59,6 @@ const initialState = {
       trendDirection: "lower_is_better",
       kpiCaption: "Total expenses this month",
       targets: {
-        daily: 150,
         weekly: 3000,
         monthly: 4500,
         yearly: 54000,

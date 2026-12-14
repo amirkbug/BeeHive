@@ -49,9 +49,6 @@ function EditPreferences() {
           </Button>
         </DropDown.DropDownButton>
         <DropDown.DropDownUl name="sync_frequency">
-          <DropDown.DropDownLi value="every_15_minutes">
-            ⏱️ Every 15 Minutes
-          </DropDown.DropDownLi>
           <DropDown.DropDownLi value="every_hour">
             🕐 Every Hour
           </DropDown.DropDownLi>
