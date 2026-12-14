@@ -1,8 +1,12 @@
 from django.db import models
-from accounts.models import User
+from django.contrib.auth import get_user_model
+
 from data.models import DataSources
 
 from dashboard.utils.choices_lists import KPI_ICON_NAMES , TREND_DIRECTION , NUMBER_FORMAT
+
+User = get_user_model()
+
 
 class Kpis(models.Model):
     user = models.ForeignKey(

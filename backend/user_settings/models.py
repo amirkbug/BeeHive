@@ -2,6 +2,8 @@ from django.db import models
 from django.contrib.auth import get_user_model
 from colorfield.fields import ColorField
 
+from .utils.choices_lists import LANGUAGE , SYNC_FREQUENCY , CUSTOMIZATION_PRESET
+
 from .utils.defaults import (
     default_charts_colors ,
     default_kpi_colors ,
@@ -9,8 +11,6 @@ from .utils.defaults import (
     )
 
 User = get_user_model()
-
-
 
 
 class SettingsGeneral(models.Model):
@@ -24,9 +24,9 @@ class SettingsGeneral(models.Model):
     profile_pic = models.ImageField(upload_to="trainer", default="default.jpg")
     background_color = ColorField(default='#E7D7B5')
     is_light_mode = models.BooleanField(default=True)
-    sync_frequency = models.CharField(max_length=50 , default="every_hour")
-    customization_preset = models.CharField(max_length=100 , default="default")
-    language = models.CharField(max_length=50 , default="english")
+    sync_frequency = models.CharField(max_length=50 , default="every_hour" , choices=SYNC_FREQUENCY)
+    customization_preset = models.CharField(max_length=100 , default="default" , choices=CUSTOMIZATION_PRESET)
+    language = models.CharField(max_length=50 , default="english" , choices=LANGUAGE)
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)

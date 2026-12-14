@@ -1,10 +1,10 @@
 from django.db import models
-from accounts.models import User
+from django.contrib.auth import get_user_model
 
 from data.utils.encryption import decrypt_config
 from data.utils.choices_lists import PROVIDER_TYPES , ICON_NAMES
 
-
+User = get_user_model()
 
 class DataSources(models.Model):
 
