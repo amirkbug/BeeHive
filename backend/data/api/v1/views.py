@@ -26,7 +26,7 @@ class GetDataSourcesResult(GenericAPIView):
 
     def get(self, request):
 
-        period = request.query_params.get("period", "daily")
+        period = request.query_params.get("period", "weekly")
         sortBy = request.query_params.get("sortBy", "all")
         search = request.query_params.get("search", "")
 
