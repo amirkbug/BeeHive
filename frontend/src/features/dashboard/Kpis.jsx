@@ -25,7 +25,7 @@ const baseClasses = {
 
 function Kpis() {
   const [searchParams] = useSearchParams();
-  const targetPeriod = searchParams.get("period") || "monthly";
+  const targetPeriod = searchParams.get("period") || "weekly";
   const kpiContents = useSelector((state) => state.settings.kpiContents);
 
   return (

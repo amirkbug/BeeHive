@@ -4,7 +4,7 @@ import { createSlice } from "@reduxjs/toolkit";
 const initialState = {
   user: {
     userName: "NONTOAST",
-    gmail: "NONTOAST@gmail.com",
+    email: "NONTOAST@gmail.com",
     password: "k1bugNONTOAST",
     profile: null,
   },

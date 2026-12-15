@@ -1,7 +1,6 @@
 import ChartsRow from "../features/analytics/ChartsRow";
 
 import {
-  CalendarDateIcon,
   CalendarMarkIcon,
   CalendarIcon,
   CalendarMinimalisticIcon,

@@ -17,6 +17,7 @@ import { useForm } from "react-hook-form";
 import { useDispatch, useSelector } from "react-redux";
 import { login, signup } from "./authenticationSlice";
 import { useNavigate } from "react-router-dom";
+import { login as loginRequest } from "../../services/apiAuth";
 
 const AuthenticationContext = createContext();
 
@@ -231,6 +232,8 @@ function Login() {
 
   function onSubmit(data) {
     dispatch(login(data));
+    console.log(data);
+    loginRequest(data);
   }
 
   return (
@@ -254,10 +257,10 @@ function Login() {
             {"  "}
             here
           </FormContainer.Description>
-          <InputContainer hasError={Boolean(errors.gmail)} token="md">
-            <InputContainer.InputTxt>Gmail :</InputContainer.InputTxt>
+          <InputContainer hasError={Boolean(errors.email)} token="md">
+            <InputContainer.InputTxt>Email :</InputContainer.InputTxt>
             <InputContainer.Input
-              {...register("gmail", {
+              {...register("email", {
                 required: "Email is required",
                 pattern: {
                   value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,

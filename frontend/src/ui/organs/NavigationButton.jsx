@@ -6,7 +6,9 @@ import { useSearchParams } from "react-router-dom";
 function NavigationButton({ content, isReverse = false, paramName }) {
   const [searchParams, setSearchParams] = useSearchParams();
 
-  const isActive = searchParams.get(paramName) === content.to;
+  const isActive = searchParams.get(paramName)
+    ? searchParams.get(paramName) === content.to
+    : content.to === "weekly";
 
   function handleClick() {
     setSearchParams({ [paramName]: content.to });

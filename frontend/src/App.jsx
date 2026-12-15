@@ -5,6 +5,8 @@ import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
 
 import { ThemeContextProvider } from "./contexts/ThemeContext";
+import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
+import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
 
 // Pages
 const Authentication = lazy(() => import("./pages/Authentication"));
@@ -38,48 +40,60 @@ const AboutBeeHive = lazy(
 // Layout
 const AppLayout = lazy(() => import("./ui/AppLayout"));
 
+// Query client
+const queryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 60 * 1000,
+    },
+  },
+});
+
 function App() {
   return (
-    <ThemeContextProvider>
-      <BrowserRouter>
-        <Suspense fallback={<Loading />}>
-          <Routes>
-            <Route path="*" element={<PageNotFound />} />
+    <QueryClientProvider client={queryClient}>
+      <ReactQueryDevtools initialIsOpen={false} />
+      <ThemeContextProvider>
+        <BrowserRouter>
+          <Suspense fallback={<Loading />}>
+            <Routes>
+              <Route path="*" element={<PageNotFound />} />
 
-            <Route index element={<Authentication />} />
+              <Route index element={<Authentication />} />
 
-            <Route path="comming-soong" element={<CommingSoon />} />
+              <Route path="comming-soong" element={<CommingSoon />} />
 
-            <Route element={<ProtectedRoute />}>
-              <Route path="app" element={<AppLayout />}>
-                <Route path="aboutus" element={<AboutUs />} />
+              <Route element={<ProtectedRoute />}>
+                <Route path="app" element={<AppLayout />}>
+                  <Route path="aboutus" element={<AboutUs />} />
 
-                <Route path="dashboard" element={<Dashboard />} />
+                  <Route path="dashboard" element={<Dashboard />} />
 
-                <Route path="data" element={<Data />} />
+                  <Route path="data" element={<Data />} />
 
-                <Route path="analytics" element={<Analytics />} />
+                  <Route path="analytics" element={<Analytics />} />
 
-                <Route path="settings" element={<Settings />}>
-                  <Route index element={<General />} />
+                  <Route path="settings" element={<Settings />}>
+                    <Route index element={<General />} />
 
-                  <Route path="notifications" element={<Notifications />} />
+                    <Route path="notifications" element={<Notifications />} />
 
-                  <Route path="customazation" element={<Customazation />} />
+                    <Route path="customazation" element={<Customazation />} />
 
-                  <Route
-                    path="kpi-management/:id"
-                    element={<KpiManegement />}
-                  />
+                    <Route
+                      path="kpi-management/:id"
+                      element={<KpiManegement />}
+                    />
 
-                  <Route path="about-us" element={<AboutBeeHive />} />
+                    <Route path="about-us" element={<AboutBeeHive />} />
+                  </Route>
                 </Route>
               </Route>
-            </Route>
-          </Routes>
-        </Suspense>
-      </BrowserRouter>
-    </ThemeContextProvider>
+            </Routes>
+          </Suspense>
+        </BrowserRouter>
+      </ThemeContextProvider>
+    </QueryClientProvider>
   );
 }
 

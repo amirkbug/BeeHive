@@ -57,7 +57,10 @@ function SideBarNavigationButtons() {
 
       <UserLogoPreview />
 
-      <NavLink className={baseClasses.navLink} to="/app/dashboard?period=daily">
+      <NavLink
+        className={baseClasses.navLink}
+        to="/app/dashboard?period=weekly"
+      >
         <SideBarButton isTypeInverse Icon={HomeIcon}>
           <IconDoutone isTypeInverse Icon={HomeIcon} size={20} />
           Home
