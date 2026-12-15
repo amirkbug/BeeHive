@@ -47,6 +47,7 @@ INSTALLED_APPS = [
     "rest_framework",
     "rest_framework_simplejwt",
     "rest_framework_simplejwt.token_blacklist",
+    "corsheaders",
     'mail_templated',
     "colorfield",
     "accounts",
@@ -65,6 +66,7 @@ MIDDLEWARE = [
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
     'django.middleware.clickjacking.XFrameOptionsMiddleware',
+    'corsheaders.middleware.CorsMiddleware',
 ]
 
 ROOT_URLCONF = 'core.urls'
@@ -209,3 +211,9 @@ load_dotenv(BASE_DIR / ".env")
 DATA_SOURCE_ENCRYPTION_KEY = os.environ.get(
     "DATA_SOURCE_ENCRYPTION_KEY"
 )
+
+# who can request to this
+CORS_ALLOWED_ORIGINS = [
+    "http://localhost:5173"
+]
+ALLOWED_HOSTS = ["*"]
