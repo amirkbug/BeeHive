@@ -113,7 +113,6 @@ class ResetPasswordDoneSerializer(serializers.Serializer):
 
         return user
 
-class LogoutSerializer(serializers.Serializer):
     refresh = serializers.CharField(write_only=True)
 
     def validate(self , attrs):

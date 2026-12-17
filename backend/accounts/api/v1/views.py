@@ -1,6 +1,11 @@
 from django.shortcuts import get_object_or_404
 from django.utils.http import urlsafe_base64_encode, urlsafe_base64_decode
 from django.utils.encoding import force_bytes
+from django.utils.decorators import method_decorator
+from django.views.decorators.csrf import ensure_csrf_cookie , csrf_protect
+from django.conf import settings
+
+from ...utils.token_services import set_refresh_cookie , delete_refresh_cookie
 
 from rest_framework.views import APIView
 from rest_framework.generics import GenericAPIView
@@ -10,6 +15,8 @@ from rest_framework.permissions import IsAuthenticated , AllowAny
 
 from rest_framework_simplejwt.tokens import RefreshToken , AccessToken
 from rest_framework_simplejwt.settings import api_settings
+from rest_framework_simplejwt.views import TokenObtainPairView , TokenRefreshView
+from rest_framework_simplejwt.exceptions import InvalidToken , TokenError
 
 from mail_templated import send_mail
 
@@ -22,14 +29,84 @@ from .serializer import (
     ChangePasswordSerializer,
     ResetPasswordSerializer,
     ResetPasswordDoneSerializer,
-    LogoutSerializer,
     )
 
+@method_decorator(ensure_csrf_cookie, name="dispatch")
+class CSRFView(APIView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
 
+    def get(self, request):
+        return Response({"detail": "CSRF cookie set"})
 
+@method_decorator(csrf_protect, name="dispatch")
+class Login(TokenObtainPairView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def post(self, request, *args, **kwargs):
+        response = super().post(request, *args, **kwargs)
+
+        if response.status_code == status.HTTP_200_OK:
+            data = dict(response.data)
+            refresh_token = data.pop("refresh")
+
+            response.data = data
+
+            set_refresh_cookie(response, refresh_token)
+
+        return response
+
+@method_decorator(csrf_protect, name="dispatch")
+class RefreshTokenView(TokenRefreshView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
+
+    def post(self, request, *args, **kwargs):
+        refresh_token = request.COOKIES.get(
+            settings.REFRESH_COOKIE_NAME
+        )
+
+        if not refresh_token:
+            response = Response(
+                {"detail": "Refresh token not found."},
+                status=status.HTTP_401_UNAUTHORIZED
+            )
+            delete_refresh_cookie(response)
+            return response
+
+        serializer = self.get_serializer(
+            data={"refresh": refresh_token}
+        )
+
+        try:
+            serializer.is_valid(raise_exception=True)
+        except InvalidToken:
+            response = Response(
+                {"detail": "Refresh token is invalid or expired."},
+                status=status.HTTP_401_UNAUTHORIZED
+            )
+            delete_refresh_cookie(response)
+            return response
+
+        data = dict(serializer.validated_data)
+        new_refresh_token = data.pop("refresh", None)
+
+        response = Response(
+            data,
+            status=status.HTTP_200_OK
+        )
+
+        if new_refresh_token:
+            set_refresh_cookie(response, new_refresh_token)
+
+        return response
+
+@method_decorator(csrf_protect , name="dispatch")
 class Signup(GenericAPIView):
     serializer_class = SignUpSerializer
     permission_classes = [AllowAny]
+    authentication_classes = []
 
     def post(self, request, *args, **kwargs):
         serializer = self.get_serializer(data=request.data)
@@ -37,15 +114,16 @@ class Signup(GenericAPIView):
         user = serializer.save()
 
         refresh = RefreshToken.for_user(user)
-
-        return Response(
+        
+        response = Response(
             {
                 "message": "Your account has been created successfully.",
                 "access": str(refresh.access_token),
-                "refresh": str(refresh),
             },
             status=status.HTTP_201_CREATED
         )
+        set_refresh_cookie(response, str(refresh))
+        return response
 
 class EmailVerification(APIView):
     permission_classes = [IsAuthenticated]
@@ -178,16 +256,28 @@ class ResetPasswordDone(GenericAPIView):
             status=status.HTTP_200_OK
         )
 
-class LogoutApiView(GenericAPIView):
-    serializer_class = LogoutSerializer
-    permission_classes = [IsAuthenticated]
+@method_decorator(csrf_protect, name="dispatch")
+class LogoutApiView(APIView):
+    permission_classes = [AllowAny]
+    authentication_classes = []
 
     def post(self, request, *args, **kwargs):
-        serializer = self.get_serializer(data=request.data)
-        serializer.is_valid(raise_exception=True)
-        serializer.save()
+        refresh_token = request.COOKIES.get(
+            settings.REFRESH_COOKIE_NAME
+        )
 
-        return Response(
+        if refresh_token:
+            try:
+                token = RefreshToken(refresh_token)
+                token.blacklist()
+            except TokenError:
+                pass
+
+        response = Response(
             {"message": "You have been logged out successfully."},
             status=status.HTTP_200_OK
         )
+
+        delete_refresh_cookie(response)
+
+        return response
