@@ -51,7 +51,10 @@ const base = {
   transition-all
   has-focus:inset-ring-1 has-focus:inset-ring-accent-100
   hover:shadow-300-BoxShadowM
+
+  has-[:disabled]:shadow-none
 `,
+
   inputClassesBase: `
   font-normal
   bg-transparent
@@ -59,19 +62,29 @@ const base = {
   appearance-none
   flex-1
   min-w-0
-  w-full
+  w-full  
 `,
+
   iconsDivClasses: `
   flex flex-row
   items-center
   gap-2
   font-light
   `,
+
   inputTxtbase: `
   flex flex-row
   items-center justify-start
   gap-2
 `,
+
+  rightIcon: `
+  flex
+  items-center justify-center
+  cursor-pointer
+
+  disabled:cursor-not-allowed
+  `,
 };
 
 //Main Component
@@ -101,6 +114,7 @@ function Input({
   classNameMainContainer = "",
   children,
   type = "text",
+  disabled = false,
   ...inputProps
 }) {
   //Use context
@@ -141,6 +155,7 @@ function Input({
         <input
           id={inputId}
           type={inputType}
+          disabled={disabled}
           placeholder={placeholderText}
           className={`
             ${base.inputClassesBase}
@@ -158,14 +173,11 @@ function Input({
       {children}
       {isPassword && (
         <button
+          disabled={disabled}
           type="button"
           onClick={() => setShowPassword((prev) => !prev)}
           onMouseDown={(e) => e.preventDefault()}
-          className="
-            flex
-            items-center justify-center
-            cursor-pointer
-          "
+          className={base.rightIcon}
         >
           {showPassword ? <EyeIcon size={18} /> : <EyeClosedIcon size={18} />}
         </button>

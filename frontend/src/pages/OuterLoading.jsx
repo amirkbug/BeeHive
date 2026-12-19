@@ -15,7 +15,7 @@ const baseClasses = {
   `,
 };
 
-function Loading() {
+function OuterLoading() {
   return (
     <AuthenticationLayout>
       <AuthenticationLayout.Overlay />
@@ -27,4 +27,4 @@ function Loading() {
   );
 }
 
-export default Loading;
+export default OuterLoading;

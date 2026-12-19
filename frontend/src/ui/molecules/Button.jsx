@@ -87,6 +87,11 @@ const baseClasses = {
   hover:shadow-200-BoxShadowM
   active:inset-ring-accent-100 active:shadow-none active:inset-ring-1 active:scale-95
   focus-visible:inset-ring-accent-100
+
+  disabled:cursor-not-allowed
+  disabled:shadow-none
+  disabled:scale-100
+  disabled:inset-ring-0
   `,
 };
 
@@ -130,7 +135,6 @@ function Button({
         ${selectedToken}
         ${selectedType}
         ${hasType ? type : themeClasses}
-        ${disabled ? "pointer-events-none" : ""}
         ${className}
       `}
     >

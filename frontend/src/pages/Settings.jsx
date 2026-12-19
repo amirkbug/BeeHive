@@ -1,5 +1,7 @@
+import { Suspense } from "react";
 import Navigation from "../features/settings/Navigation";
 import { Outlet } from "react-router-dom";
+import InnerLoading from "./InnerLoading";
 
 const baseClasses = {
   div: `
@@ -33,7 +35,9 @@ function Settings() {
       <section className={baseClasses.section}>
         <main className={baseClasses.main}>
           <Navigation />
-          <Outlet />
+          <Suspense fallback={<InnerLoading />}>
+            <Outlet />
+          </Suspense>
         </main>
       </section>
     </div>

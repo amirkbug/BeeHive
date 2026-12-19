@@ -1,10 +1,10 @@
-import { useSelector } from "react-redux";
 import { Navigate, Outlet } from "react-router-dom";
+import { getAccessToken } from "../services/tokenStore";
 
 function ProtectedRoute() {
-  const { isLoggedIn } = useSelector((state) => state.authentication);
+  const userToken = getAccessToken();
 
-  if (!isLoggedIn) {
+  if (!userToken) {
     return <Navigate to="/" replace />;
   }
 

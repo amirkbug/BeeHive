@@ -16,16 +16,8 @@ const authenticationSlice = createSlice({
   name: "authentication",
   initialState,
   reducers: {
-    login(state, action) {
-      if (
-        state.user.gmail !== action.payload.gmail ||
-        state.user.password !== action.payload.password
-      ) {
-        state.error = "Invalid email or password";
-        return;
-      }
+    login(state) {
       state.isLoggedIn = true;
-      state.error = null;
     },
     signup(state, action) {
       const { password, gmail } = action.payload;

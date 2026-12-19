@@ -1,7 +1,9 @@
 import Header from "./organs/Header";
 import SideBar from "./organs/SideBar";
+import InnerLoading from "../pages/InnerLoading";
 
 import { Outlet } from "react-router-dom";
+import { Suspense } from "react";
 //Base classes
 const baseClasses = {
   main: `
@@ -29,11 +31,15 @@ function AppLayout() {
   return (
     <main className={baseClasses.main}>
       <SideBar />
+
       <section className={baseClasses.section}>
         <div className={baseClasses.div}>
           <Header />
         </div>
-        <Outlet />
+
+        <Suspense fallback={<InnerLoading />}>
+          <Outlet />
+        </Suspense>
       </section>
     </main>
   );

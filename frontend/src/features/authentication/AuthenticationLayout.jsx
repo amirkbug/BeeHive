@@ -3,6 +3,7 @@ import darkModeBackground from "../../assets/AuthenticationBackgrounds/darkModeB
 import Logo from "../../ui/atoms/Logo";
 import FormContainer from "../../ui/organs/FormContainer";
 import InputContainer from "../../ui/molecules/InputContainer";
+import MiniLoading from "../../ui/organs/MiniLoading";
 
 import { createContext, useContext, useReducer } from "react";
 import { useThemeContext } from "../../contexts/ThemeContext";
@@ -14,10 +15,10 @@ import {
 } from "@solar-icons/react/linear";
 import { FaGithub } from "react-icons/fa";
 import { useForm } from "react-hook-form";
-import { useDispatch, useSelector } from "react-redux";
-import { login, signup } from "./authenticationSlice";
-import { useNavigate } from "react-router-dom";
-import { login as loginRequest } from "../../services/apiAuth";
+import { useSelector } from "react-redux";
+import { Link, useNavigate } from "react-router-dom";
+import { useLogin } from "./useLogin";
+import { useSignup } from "./useSignup";
 
 const AuthenticationContext = createContext();
 
@@ -219,21 +220,22 @@ function TextButton({ children, formType }) {
 
 //Login form
 function Login() {
-  const { activeForm, user } = useAuthenticationContext();
-  const { register, handleSubmit, formState } = useForm({
-    defaultValues: user,
-  });
+  const { activeForm } = useAuthenticationContext();
+  const { register, handleSubmit, formState, reset } = useForm();
 
   const { errors } = formState;
 
-  const { error } = useSelector((state) => state.authentication);
-
-  const dispatch = useDispatch();
+  const { login: loginApi, isPending } = useLogin();
 
   function onSubmit(data) {
-    dispatch(login(data));
-    console.log(data);
-    loginRequest(data);
+    if (!data) {
+      return;
+    }
+    loginApi(data, {
+      onSettled: () => {
+        reset();
+      },
+    });
   }
 
   return (
@@ -267,10 +269,11 @@ function Login() {
                   message: "Please enter a valid email address",
                 },
               })}
+              disabled={isPending}
               placeholderText="Enter your email address"
             />
             <InputContainer.InputTxt>
-              {errors.gmail?.message || ""}
+              {errors.email?.message || ""}
             </InputContainer.InputTxt>
           </InputContainer>
           <InputContainer hasError={Boolean(errors.password)} token="md">
@@ -288,12 +291,13 @@ function Login() {
                     "Password must contain uppercase, lowercase, and a number",
                 },
               })}
+              disabled={isPending}
               type="password"
               LeftIcon={LockPasswordIcon}
               placeholderText="*******"
             />
             <InputContainer.InputTxt>
-              {errors.password?.message || error || ""}
+              {errors.password?.message || ""}
             </InputContainer.InputTxt>
           </InputContainer>
 
@@ -308,14 +312,22 @@ function Login() {
           </TextButton>
 
           <FormContainer.Footer>
-            <FormContainer.Button htmlType="submit">
-              Submit
-              <LoginIcon size={18} />
+            <FormContainer.Button disabled={isPending} htmlType="submit">
+              {isPending ? (
+                <MiniLoading />
+              ) : (
+                <>
+                  Submit
+                  <LoginIcon size={18} />
+                </>
+              )}
             </FormContainer.Button>
-            <FormContainer.Button>
-              Login with github
-              <FaGithub size={18} />
-            </FormContainer.Button>
+            <Link to="/comming-soong">
+              <FormContainer.Button disabled={isPending}>
+                Login with github
+                <FaGithub size={18} />
+              </FormContainer.Button>
+            </Link>
           </FormContainer.Footer>
         </FormContainer.Form>
       </FormContainer>
@@ -325,20 +337,28 @@ function Login() {
 
 //Signup form
 function SignUp() {
-  const { activeForm, user } = useAuthenticationContext();
+  const { activeForm } = useAuthenticationContext();
 
-  const { register, handleSubmit, formState, getValues } = useForm({
-    defaultValues: { ...user, password2: user.password },
-  });
+  const { register, handleSubmit, formState, getValues, reset } = useForm();
 
   const { errors } = formState;
 
   const { error } = useSelector((state) => state.authentication);
 
-  const dispatch = useDispatch();
+  const { signup, isPending } = useSignup();
 
   function onSubmit(data) {
-    dispatch(signup(data));
+    if (!data) {
+      return;
+    }
+    signup(
+      { email: data.email, password: data.password },
+      {
+        onSettled: () => {
+          reset();
+        },
+      },
+    );
   }
   return (
     <div
@@ -359,20 +379,21 @@ function SignUp() {
             You have an account? <TextButton formType="login">Login</TextButton>{" "}
             here
           </FormContainer.Description>
-          <InputContainer hasError={Boolean(errors.gmail)} token="md">
+          <InputContainer hasError={Boolean(errors.email)} token="md">
             <InputContainer.InputTxt>Gmail :</InputContainer.InputTxt>
             <InputContainer.Input
-              {...register("gmail", {
+              {...register("email", {
                 required: "Email is required",
                 pattern: {
                   value: /^[^\s@]+@[^\s@]+\.[^\s@]+$/,
                   message: "Please enter a valid email address",
                 },
               })}
+              disabled={isPending}
               placeholderText="Enter your email address"
             />
             <InputContainer.InputTxt>
-              {errors.gmail?.message || ""}
+              {errors.email?.message || ""}
             </InputContainer.InputTxt>
           </InputContainer>
 
@@ -391,6 +412,7 @@ function SignUp() {
                     "Password must contain uppercase, lowercase, and a number",
                 },
               })}
+              disabled={isPending}
               type="password"
               LeftIcon={LockPasswordIcon}
               placeholderText="*******"
@@ -410,6 +432,7 @@ function SignUp() {
                 validate: (value) =>
                   value === getValues("password") || "Passwords do not match",
               })}
+              disabled={isPending}
               type="password"
               LeftIcon={LockPasswordIcon}
               placeholderText="*******"
@@ -420,14 +443,22 @@ function SignUp() {
           </InputContainer>
 
           <FormContainer.Footer>
-            <FormContainer.Button htmlType="submit">
-              Join now
-              <UserPlusIcon size={18} />
+            <FormContainer.Button disabled={isPending} htmlType="submit">
+              {isPending ? (
+                <MiniLoading />
+              ) : (
+                <>
+                  Join now
+                  <UserPlusIcon size={18} />
+                </>
+              )}
             </FormContainer.Button>
-            <FormContainer.Button>
-              Signup with github
-              <FaGithub size={18} />
-            </FormContainer.Button>
+            <Link to="/comming-soong">
+              <FormContainer.Button disabled={isPending}>
+                Signup with github
+                <FaGithub size={18} />
+              </FormContainer.Button>
+            </Link>
           </FormContainer.Footer>
         </FormContainer.Form>
       </FormContainer>
