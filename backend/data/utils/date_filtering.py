@@ -1,6 +1,8 @@
+from datetime import date, datetime, time, timedelta, timezone as dt_timezone
+
 from dateutil.relativedelta import relativedelta
-from datetime import datetime, time, timedelta, timezone as dt_timezone
 from django.utils import timezone
+
 
 def get_date_range(period):
     today = timezone.localdate()
@@ -53,13 +55,28 @@ def get_previous_date_range(period):
 
     return start_date, end_date
 
+def get_data_base_on_date(start_time , end_time , all_data):
+    # Filter current period
+    filtred_base_on_date_date = list(filter(
+        lambda item: (
+            item["date"] is not None
+            and start_time <= date.fromisoformat(item["date"][:10]) <= end_time
+        ),
+        all_data
+    ))
 
+    # total amount base on the period user set
+    total = 0
+            
+    for item in filtred_base_on_date_date :
+        total += item["amount"] or 0
 
+    return total
 
-def to_timestamp(date):
+def to_timestamp(target_date):
     return int(
         datetime.combine(
-            date,
+            target_date,
             time.min,
             tzinfo=dt_timezone.utc
         ).timestamp() * 1000

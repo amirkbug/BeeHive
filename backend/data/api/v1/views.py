@@ -10,6 +10,7 @@ from data.utils.requests import RequestToDataSource
 from data.utils.date_filtering import (
     get_date_range,
     get_previous_date_range,
+    get_data_base_on_date,
 )
 from data.models import DataSources
 
@@ -72,6 +73,7 @@ class GetDataSourcesResult(GenericAPIView):
                     "id": data_source.id,
                     "name": data_source.name,
                     "provider_type": data_source.provider_type,
+                    "icon_name":data_source.icon_name,
                     "data": result,
                 })
                 continue
@@ -96,22 +98,49 @@ class GetDataSourcesResult(GenericAPIView):
                 all_data
             ))
 
+            # total amount base on the period user set
             current_total = 0
-            previous_total = 0
-
+            
             for item in current_data:
                 current_total += item["amount"] or 0
 
-            for item in previous_data :
-                previous_total += item["amount"] or 0
 
-            change = current_total - previous_total
+            # weekly profit
+            previous_weekly_start, previous_weekly_end = get_previous_date_range("weekly")
+            weekly_previous_total = get_data_base_on_date(previous_weekly_start , previous_weekly_end , all_data)
+
+            current_weekly_start , current_weekly_end = get_date_range("weekly")
+            weekly_current_total = get_data_base_on_date(current_weekly_start , current_weekly_end , all_data)
+
+            weekly_profit = weekly_current_total - weekly_previous_total
+
+            # monthly profit
+            previous_monthly_start , previous_monthly_end = get_previous_date_range("monthly")
+            previous_monthly_total = get_data_base_on_date(previous_monthly_start , previous_monthly_end , all_data)
+
+            current_monthly_start , current_monthly_end = get_date_range("monthly")
+            current_monthly_total = get_data_base_on_date(current_monthly_start , current_monthly_end , all_data)
+
+            monthly_profit = current_monthly_total - previous_monthly_total
+
+            # yearly profit
+            previous_yearly_start , previous_yearly_end = get_previous_date_range("yearly")
+            previous_yearly_total = get_data_base_on_date(previous_yearly_start , previous_yearly_end , all_data)
+
+            current_yearly_start , current_yearly_end = get_date_range("yearly")
+            current_yearly_total = get_data_base_on_date(current_yearly_start , current_yearly_end , all_data)
+
+            yearly_profit = current_yearly_total - previous_yearly_total
 
             results.append({
                 "id": data_source.id,
                 "name": data_source.name,
                 "provider_type": data_source.provider_type,
-                "change": change,
+                "icon_name": data_source.icon_name,
+                "weekly_profit": weekly_profit,
+                "monthly_profit": monthly_profit,
+                "yearly_profit": yearly_profit,
+                "current_amount": current_total,
                 "data": {
                     "status": "success",
                     "current": current_data,

@@ -10,7 +10,7 @@ from ..providers.custom_api.client import get_custom_api_data
 
 
 SYNC_FREQUENCY_SECONDS = {
-    "every_hour": 3600,
+    "every_hour": 60,
     "every_6_hours": 21600,
     "daily": 86400,
 }
