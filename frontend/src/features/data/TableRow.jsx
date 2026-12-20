@@ -20,6 +20,19 @@ const baseClasses = {
   bg-primary-100
   dark:bg-secondary-500
   `,
+
+  tooltip: `
+    w-fit max-w-1/2
+    min-w-0
+    px-3 py-2
+    rounded-lg
+    text-xs leading-5
+    whitespace-normal
+    text-justify
+    shadow-lg
+    dark:text-secondary-500! dark:bg-primary-100!
+
+    `,
 };
 
 function TableRow({ row }) {

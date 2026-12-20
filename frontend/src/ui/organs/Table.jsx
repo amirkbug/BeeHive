@@ -1,6 +1,7 @@
 import Button from "../molecules/Button";
 import NavigationButton from "./NavigationButton";
 
+import { DangerTriangleIcon } from "@solar-icons/react/linear";
 import { createContext, memo, useContext } from "react";
 import {
   WidgetIcon,
@@ -21,6 +22,7 @@ import {
   CpuIcon,
 } from "@solar-icons/react/line-duotone";
 import { AltArrowUpIcon, AltArrowDownIcon } from "@solar-icons/react/bold";
+import CustomTooltip from "./CustomTooltip";
 
 //Maybe in the feature i made a reusable Compound component out of that for now its perfect
 //1)Create context
@@ -33,7 +35,7 @@ const testData = [
     icon_name: "shop",
     name: "International Business",
     balance: 1250000,
-    daily_profit: 125000,
+    weekly_profit: 125000,
     monthly_profit: -32500,
     yearly_profit: 48750,
   },
@@ -42,7 +44,7 @@ const testData = [
     icon_name: "chart-square",
     name: "Investment Portfolio",
     balance: 24850,
-    daily_profit: 1250,
+    weekly_profit: 1250,
     monthly_profit: 640,
     yearly_profit: 3200,
   },
@@ -51,7 +53,7 @@ const testData = [
     icon_name: "wallet-money",
     name: "Crypto Wallet",
     balance: 8420,
-    daily_profit: -230,
+    weekly_profit: -230,
     monthly_profit: -850,
     yearly_profit: 90,
   },
@@ -60,7 +62,7 @@ const testData = [
     icon_name: "wallet",
     name: "Emergency Fund",
     balance: 12000,
-    daily_profit: 0,
+    weekly_profit: 0,
     monthly_profit: 0,
     yearly_profit: 0,
   },
@@ -69,7 +71,7 @@ const testData = [
     icon_name: "chart-square",
     name: "Stock Portfolio",
     balance: 45700,
-    daily_profit: 2400,
+    weekly_profit: 2400,
     monthly_profit: 1180,
     yearly_profit: 5600,
   },
@@ -78,7 +80,7 @@ const testData = [
     icon_name: "bolt",
     name: "Trading Account",
     balance: 6320,
-    daily_profit: -420,
+    weekly_profit: -420,
     monthly_profit: -175,
     yearly_profit: -85,
   },
@@ -87,7 +89,7 @@ const testData = [
     icon_name: "users-group-rounded",
     name: "Business Revenue",
     balance: 18250,
-    daily_profit: 950,
+    weekly_profit: 950,
     monthly_profit: -300,
     yearly_profit: 120,
   },
@@ -96,7 +98,7 @@ const testData = [
     icon_name: "widget",
     name: "Travel Savings",
     balance: 125.75,
-    daily_profit: 12,
+    weekly_profit: 12,
     monthly_profit: -4,
     yearly_profit: 35,
   },
@@ -105,7 +107,7 @@ const testData = [
     icon_name: "widget",
     name: "Travel Savings",
     balance: 125.75,
-    daily_profit: 12,
+    weekly_profit: 12,
     monthly_profit: -4,
     yearly_profit: 35,
   },
@@ -114,7 +116,7 @@ const testData = [
     icon_name: "widget",
     name: "Travel Savings",
     balance: 125.75,
-    daily_profit: 12,
+    weekly_profit: 12,
     monthly_profit: -4,
     yearly_profit: 35,
   },
@@ -123,7 +125,7 @@ const testData = [
     icon_name: "widget",
     name: "Travel Savings",
     balance: 125.75,
-    daily_profit: 12,
+    weekly_profit: 12,
     monthly_profit: -4,
     yearly_profit: 35,
   },
@@ -132,7 +134,7 @@ const testData = [
     icon_name: "widget",
     name: "Travel Savings",
     balance: 125.75,
-    daily_profit: 12,
+    weekly_profit: 12,
     monthly_profit: -4,
     yearly_profit: 35,
   },
@@ -141,7 +143,7 @@ const testData = [
     icon_name: "widget",
     name: "Travel Savings",
     balance: 125.75,
-    daily_profit: 12,
+    weekly_profit: 12,
     monthly_profit: -4,
     yearly_profit: 35,
   },
@@ -150,7 +152,7 @@ const testData = [
     icon_name: "shop",
     name: "Online Store",
     balance: 58200,
-    daily_profit: 3200,
+    weekly_profit: 3200,
     monthly_profit: 1450,
     yearly_profit: 8200,
   },
@@ -160,58 +162,48 @@ const testData = [
 const tempHeaderContent = [
   {
     title: "Icon",
-    Icon: (
-      <WidgetIcon
-        size={16}
-        secondaryColor="var(--color-accent-100)"
-        secondaryOpacity={1}
-      />
-    ),
+    Icon: <WidgetIcon size={16} />,
     type: "primary",
-    to: "",
   },
   {
     title: "Title",
     Icon: ChartSquareIcon,
     type: "secondary",
     to: "title",
+    paramName: "sortBy",
   },
   {
-    title: "balance",
+    title: "Amount",
     Icon: WalletMoneyIcon,
     type: "secondary",
-    to: "balance",
+    to: "amount",
+    paramName: "sortBy",
   },
   {
     title: "Yearly",
     Icon: CalendarMarkIcon,
     type: "secondary",
     to: "yearly",
+    paramName: "period",
   },
   {
     title: "Monthly",
     Icon: CalendarMinimalisticIcon,
     type: "secondary",
     to: "monthly",
+    paramName: "period",
   },
   {
     title: "Weekly",
     Icon: CalendarIcon,
     type: "secondary",
     to: "weekly",
+    paramName: "period",
   },
-
   {
     title: "Actions",
-    Icon: (
-      <MenuDotsVerticalIcon
-        size={16}
-        secondaryColor="var(--color-accent-100)"
-        secondaryOpacity={1}
-      />
-    ),
+    Icon: <MenuDotsVerticalIcon size={16} />,
     type: "primary",
-    to: "",
   },
 ];
 
@@ -261,6 +253,7 @@ const baseClasses = {
   gap-4
   pb-4 pl-4
   pr-9
+  
   `,
 
   tbody: `
@@ -344,32 +337,34 @@ function TableHeader() {
           ${"grid-cols-" + headerContent.length}
         `}
       >
-        {headerContent.map((content, i) =>
-          i === 0 || i === headerContent.length - 1 ? (
+        {headerContent.map((content) => {
+          const isPrimary = content.type === "primary";
+
+          return (
             <td
-              key={i}
+              key={content.title}
               className={`
-                ${baseClasses.theadTrFirstTd}
+                ${isPrimary ? baseClasses.theadTrFirstTd : baseClasses.theadTrSecondTd}
                 ${baseClasses.td}
               `}
             >
-              <Button disabled={true} isTypeInverse token="sm">
-                {content.title}
-                {content.Icon}
-              </Button>
+              {isPrimary ? (
+                <Button disabled={true} isTypeInverse token="sm">
+                  {content.title}
+                  {content.Icon}
+                </Button>
+              ) : (
+                <NavigationButton
+                  paramName={content.paramName}
+                  content={content}
+                  defaultValue={
+                    content.paramName === "sortBy" ? "title" : "weekly"
+                  }
+                />
+              )}
             </td>
-          ) : (
-            <td
-              key={i}
-              className={`
-                ${baseClasses.theadTrSecondTd}
-                ${baseClasses.td}
-              `}
-            >
-              <NavigationButton paramName="sortBy" content={content} />
-            </td>
-          ),
-        )}
+          );
+        })}
       </tr>
     </thead>
   );
@@ -380,14 +375,17 @@ const TableCell = memo(function TableCell({ item, children }) {
   const {
     icon_name,
     name,
-    balance,
-    daily_profit,
+    current_amount,
+    data: { status, message },
+    yearly_profit,
     weekly_profit,
     monthly_profit,
   } = item;
 
   //Choose the icon base on the item icon_name
   const Icon = iconMap[icon_name] ?? WidgetIcon;
+
+  const hasError = status === "error" ? true : false;
 
   //Component itself
   return (
@@ -399,12 +397,16 @@ const TableCell = memo(function TableCell({ item, children }) {
           ${baseClasses.secondTd}
         `}
       >
-        <Icon
-          size={16}
-          className={baseClasses.tdIcon}
-          secondaryColor="var(--color-accent-100)"
-          secondaryOpacity={1}
-        />
+        {hasError ? (
+          <CustomTooltip message={message} place="right" />
+        ) : (
+          <Icon
+            size={16}
+            className={baseClasses.tdIcon}
+            secondaryColor="var(--color-accent-100)"
+            secondaryOpacity={1}
+          />
+        )}
       </td>
 
       <td
@@ -420,7 +422,7 @@ const TableCell = memo(function TableCell({ item, children }) {
           ${baseClasses.secondTd}
         `}
       >
-        {balance}
+        {current_amount === 0 || hasError ? 0 : current_amount}
       </td>
 
       <td
@@ -428,9 +430,9 @@ const TableCell = memo(function TableCell({ item, children }) {
           ${baseClasses.secondTd}
         `}
       >
-        {daily_profit === 0 ? (
-          "-"
-        ) : daily_profit > 0 ? (
+        {yearly_profit === 0 || hasError ? (
+          0
+        ) : yearly_profit > 0 ? (
           <span
             className={`
               text-success-400
@@ -438,7 +440,7 @@ const TableCell = memo(function TableCell({ item, children }) {
             `}
           >
             <AltArrowUpIcon size={9} color="var(--color-success-400)" />
-            {daily_profit}
+            {yearly_profit}
           </span>
         ) : (
           <span
@@ -448,7 +450,7 @@ const TableCell = memo(function TableCell({ item, children }) {
             `}
           >
             <AltArrowDownIcon size={9} color="var(--color-destructive-400)" />
-            {Math.abs(daily_profit)}
+            {Math.abs(yearly_profit)}
           </span>
         )}
       </td>
@@ -461,41 +463,8 @@ const TableCell = memo(function TableCell({ item, children }) {
           ${baseClasses.secondTd}
         `}
       >
-        {weekly_profit === 0 ? (
-          "-"
-        ) : weekly_profit > 0 ? (
-          <span
-            className={`
-              text-success-400
-              ${baseClasses.span}
-            `}
-          >
-            <AltArrowUpIcon size={9} color="var(--color-success-400)" />
-            {weekly_profit}
-          </span>
-        ) : (
-          <span
-            className={`
-              text-destructive-400
-              ${baseClasses.span}
-            `}
-          >
-            <AltArrowDownIcon size={9} color="var(--color-destructive-400)" />
-            {Math.abs(weekly_profit)}
-          </span>
-        )}
-      </td>
-
-      <td
-        className={`
-          justify-center
-          text-secondary-500
-          dark:text-primary-100
-          ${baseClasses.secondTd}
-        `}
-      >
-        {monthly_profit === 0 ? (
-          "-"
+        {monthly_profit === 0 || hasError ? (
+          0
         ) : monthly_profit > 0 ? (
           <span
             className={`
@@ -515,6 +484,39 @@ const TableCell = memo(function TableCell({ item, children }) {
           >
             <AltArrowDownIcon size={9} color="var(--color-destructive-400)" />
             {Math.abs(monthly_profit)}
+          </span>
+        )}
+      </td>
+
+      <td
+        className={`
+          justify-center
+          text-secondary-500
+          dark:text-primary-100
+          ${baseClasses.secondTd}
+        `}
+      >
+        {weekly_profit === 0 || hasError ? (
+          0
+        ) : weekly_profit > 0 ? (
+          <span
+            className={`
+              text-success-400
+              ${baseClasses.span}
+            `}
+          >
+            <AltArrowUpIcon size={9} color="var(--color-success-400)" />
+            {weekly_profit}
+          </span>
+        ) : (
+          <span
+            className={`
+              text-destructive-400
+              ${baseClasses.span}
+            `}
+          >
+            <AltArrowDownIcon size={9} color="var(--color-destructive-400)" />
+            {Math.abs(weekly_profit)}
           </span>
         )}
       </td>

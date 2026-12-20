@@ -1,3 +1,5 @@
+import CustomTooltip from "../../../ui/organs/CustomTooltip";
+
 //calculate data number temp
 export const convertDataSourceToNumber = (dataProvider) => {
   const data = {
@@ -70,7 +72,7 @@ export const convertDataSourceToNumber = (dataProvider) => {
 };
 //Calculating whether the user is in profit or loss
 export const calculateRowShadowClasses = (row) => {
-  const values = [row.daily_profit, row.monthly_profit, row.yearly_profit];
+  const values = [row.weekly_profit, row.monthly_profit, row.yearly_profit];
 
   const profitCount = values.filter((value) => value > 0).length;
   const lossCount = values.filter((value) => value < 0).length;
@@ -85,24 +87,36 @@ export const calculateRowShadowClasses = (row) => {
 };
 
 //Sort the data by searchparams
-export const sortDataBy = (sortBy, data) => {
+export const sortDataBy = (sortBy, data = []) => {
+  const sortedData = [...data];
+
   switch (sortBy) {
-    case "daily":
-      return [...data].sort((a, b) => b.daily_profit - a.daily_profit);
+    case "yearly":
+      return sortedData.sort(
+        (a, b) => (b.yearly_profit ?? 0) - (a.yearly_profit ?? 0),
+      );
 
     case "monthly":
-      return [...data].sort((a, b) => b.monthly_profit - a.monthly_profit);
+      return sortedData.sort(
+        (a, b) => (b.monthly_profit ?? 0) - (a.monthly_profit ?? 0),
+      );
 
     case "weekly":
-      return [...data].sort((a, b) => b.weekly_profit - a.weekly_profit);
+      return sortedData.sort(
+        (a, b) => (b.weekly_profit ?? 0) - (a.weekly_profit ?? 0),
+      );
 
-    case "balance":
-      return [...data].sort((a, b) => b.balance - a.balance);
+    case "amount":
+      return sortedData.sort(
+        (a, b) => (b.current_amount ?? 0) - (a.current_amount ?? 0),
+      );
 
     case "title":
-      return [...data].sort((a, b) => a.name.localeCompare(b.name));
+      return sortedData.sort((a, b) => a.name.localeCompare(b.name));
 
     default:
-      return [...data].sort((a, b) => b.daily_profit - a.daily_profit);
+      return sortedData.sort(
+        (a, b) => (b.monthly_profit ?? 0) - (a.monthly_profit ?? 0),
+      );
   }
 };

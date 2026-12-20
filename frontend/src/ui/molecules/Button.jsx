@@ -85,7 +85,7 @@ const baseClasses = {
   outline-0
   inset-ring-0
   hover:shadow-200-BoxShadowM
-  active:inset-ring-accent-100 active:shadow-none active:inset-ring-1 active:scale-95
+  active:inset-ring-accent-100 active:shadow-none active:inset-ring-1 active:scale-99
   focus-visible:inset-ring-accent-100
 
   disabled:cursor-not-allowed

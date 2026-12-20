@@ -3,15 +3,24 @@ import ToggleButton from "../molecules/ToggleButton";
 
 import { useSearchParams } from "react-router-dom";
 
-function NavigationButton({ content, isReverse = false, paramName }) {
+function NavigationButton({
+  content,
+  isReverse = false,
+  paramName,
+  defaultValue = "weekly",
+}) {
   const [searchParams, setSearchParams] = useSearchParams();
 
   const isActive = searchParams.get(paramName)
     ? searchParams.get(paramName) === content.to
-    : content.to === "weekly";
+    : content.to === defaultValue;
 
   function handleClick() {
-    setSearchParams({ [paramName]: content.to });
+    const newParams = new URLSearchParams(searchParams);
+
+    newParams.set(paramName, content.to);
+
+    setSearchParams(newParams);
   }
 
   return (
