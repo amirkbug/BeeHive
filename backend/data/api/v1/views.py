@@ -99,10 +99,10 @@ class GetDataSourcesResult(GenericAPIView):
             ))
 
             # total amount base on the period user set
-            current_total = 0
-            
-            for item in current_data:
-                current_total += item["amount"] or 0
+            total = sum(
+                item["amount"] or 0
+                for item in all_data
+            )
 
 
             # weekly profit
@@ -140,7 +140,7 @@ class GetDataSourcesResult(GenericAPIView):
                 "weekly_profit": weekly_profit,
                 "monthly_profit": monthly_profit,
                 "yearly_profit": yearly_profit,
-                "current_amount": current_total,
+                "current_amount": total,
                 "data": {
                     "status": "success",
                     "current": current_data,
