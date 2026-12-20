@@ -87,6 +87,7 @@ export const calculateRowShadowClasses = (row) => {
 };
 
 //Sort the data by searchparams
+
 export const sortDataBy = (sortBy, data = []) => {
   const sortedData = [...data];
 
@@ -116,7 +117,7 @@ export const sortDataBy = (sortBy, data = []) => {
 
     default:
       return sortedData.sort(
-        (a, b) => (b.monthly_profit ?? 0) - (a.monthly_profit ?? 0),
+        (a, b) => (b.weekly_profit ?? 0) - (a.weekly_profit ?? 0),
       );
   }
 };

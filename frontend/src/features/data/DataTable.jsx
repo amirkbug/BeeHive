@@ -19,7 +19,7 @@ function DataTable() {
   const { data, error, isPending } = useGetDataSources();
 
   const sortBy = searchParams.get("sortBy") || "title";
-  const sortedData = sortDataBy(sortBy, data);
+  const sortedData = sortDataBy(sortBy, data ?? []);
 
   return (
     <Table>

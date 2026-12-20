@@ -162,48 +162,58 @@ const testData = [
 const tempHeaderContent = [
   {
     title: "Icon",
-    Icon: <WidgetIcon size={16} />,
+    Icon: (
+      <WidgetIcon
+        size={16}
+        secondaryColor="var(--color-accent-100)"
+        secondaryOpacity={1}
+      />
+    ),
     type: "primary",
+    to: "",
   },
   {
     title: "Title",
     Icon: ChartSquareIcon,
     type: "secondary",
     to: "title",
-    paramName: "sortBy",
   },
   {
     title: "Amount",
     Icon: WalletMoneyIcon,
     type: "secondary",
     to: "amount",
-    paramName: "sortBy",
   },
   {
     title: "Yearly",
     Icon: CalendarMarkIcon,
     type: "secondary",
     to: "yearly",
-    paramName: "period",
   },
   {
     title: "Monthly",
     Icon: CalendarMinimalisticIcon,
     type: "secondary",
     to: "monthly",
-    paramName: "period",
   },
   {
     title: "Weekly",
     Icon: CalendarIcon,
     type: "secondary",
     to: "weekly",
-    paramName: "period",
   },
+
   {
     title: "Actions",
-    Icon: <MenuDotsVerticalIcon size={16} />,
+    Icon: (
+      <MenuDotsVerticalIcon
+        size={16}
+        secondaryColor="var(--color-accent-100)"
+        secondaryOpacity={1}
+      />
+    ),
     type: "primary",
+    to: "",
   },
 ];
 
@@ -337,34 +347,32 @@ function TableHeader() {
           ${"grid-cols-" + headerContent.length}
         `}
       >
-        {headerContent.map((content) => {
-          const isPrimary = content.type === "primary";
-
-          return (
+        {headerContent.map((content, i) =>
+          i === 0 || i === headerContent.length - 1 ? (
             <td
-              key={content.title}
+              key={i}
               className={`
-                ${isPrimary ? baseClasses.theadTrFirstTd : baseClasses.theadTrSecondTd}
+                ${baseClasses.theadTrFirstTd}
                 ${baseClasses.td}
               `}
             >
-              {isPrimary ? (
-                <Button disabled={true} isTypeInverse token="sm">
-                  {content.title}
-                  {content.Icon}
-                </Button>
-              ) : (
-                <NavigationButton
-                  paramName={content.paramName}
-                  content={content}
-                  defaultValue={
-                    content.paramName === "sortBy" ? "title" : "weekly"
-                  }
-                />
-              )}
+              <Button disabled={true} isTypeInverse token="sm">
+                {content.title}
+                {content.Icon}
+              </Button>
             </td>
-          );
-        })}
+          ) : (
+            <td
+              key={i}
+              className={`
+                ${baseClasses.theadTrSecondTd}
+                ${baseClasses.td}
+              `}
+            >
+              <NavigationButton paramName="sortBy" content={content} />
+            </td>
+          ),
+        )}
       </tr>
     </thead>
   );
