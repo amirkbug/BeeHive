@@ -5,6 +5,7 @@ import DropDown from "../../ui/molecules/DropDown";
 import AnimatedIcon from "../../ui/atoms/AnimatedIcon";
 import DataProviderForm from "./DataProviderForm";
 import IconWithText from "../../ui/atoms/IconWithText";
+import MiniLoading from "../../ui/organs/MiniLoading";
 
 import {
   ShopIcon,
@@ -20,10 +21,8 @@ import {
   CpuIcon,
 } from "@solar-icons/react/line-duotone";
 import { Controller, useForm } from "react-hook-form";
-import { addData, editData } from "./dataSlice";
-import { useDispatch, useSelector } from "react-redux";
 import React, { useState } from "react";
-import { convertDataSourceToNumber } from "./utils/dataHelpers";
+import { useCreateDataSources } from "./utils/useCreateDataSources";
 
 const baseClasses = {
   div: `
@@ -108,38 +107,29 @@ const dataSources = [
   { label: "🛍️ Shopify", value: "shopify" },
   { label: "☁️ Salesforcey", value: "salesforce" },
   { label: "🎯 HubSpot", value: "hubspot" },
-  { label: "🐬 MySQL", value: "mysql" },
   { label: "🐘 PostgreSQL", value: "postgresql" },
   { label: "🔗 Custom API", value: "custom_api" },
 ];
 
-function AddEditRowModal({ id, children }) {
-  const selectedData = useSelector((state) =>
-    state.data.data.find((item) => item.id === id),
-  );
-
+function AddRowModal({ children }) {
   const { register, control, handleSubmit, formState, reset } = useForm({
     shouldUnregister: true,
-    defaultValues: selectedData,
   });
-  const [provider, setProvider] = useState("google_analytics");
+  const [provider, setProvider] = useState("hubspot");
+  const { createDataSource, isPending } = useCreateDataSources();
   const { errors } = formState;
 
-  const dispatch = useDispatch();
-
   function onSubmit(data) {
-    if (id) {
-      dispatch(editData({ id: id, newData: data }));
-    } else {
-      dispatch(
-        addData({
-          ...data,
-          id: crypto.randomUUID(),
-          data_provider: provider,
-          ...convertDataSourceToNumber(provider),
-        }),
-      );
+    if (!data) {
+      return;
     }
+
+    const formData = {
+      ...data,
+      provider_type: provider,
+    };
+
+    createDataSource(formData);
   }
 
   return (
@@ -151,23 +141,17 @@ function AddEditRowModal({ id, children }) {
 
       {React.cloneElement(children, {
         onOpen: () => {
-          reset(selectedData);
-          setProvider(selectedData?.data_provider ?? "google_analytics");
+          reset();
+          setProvider("hubspot");
         },
       })}
 
       <FormContainer.Window name="addEditRow">
-        {id ? (
-          <FormContainer.Header
-            title="Edit Data Source"
-            description="Update your data source details and configuration."
-          />
-        ) : (
-          <FormContainer.Header
-            title="Add Data Source"
-            description="Connect a new data source to your dashboard and start tracking its performance."
-          />
-        )}
+        <FormContainer.Header
+          title="Add Data Source"
+          description="Connect a new data source to your dashboard and start tracking its performance."
+        />
+
         <InputContainer
           isTypeInverse
           hasError={Boolean(errors.name)}
@@ -175,6 +159,7 @@ function AddEditRowModal({ id, children }) {
         >
           <InputContainer.InputTxt>Data Source Name</InputContainer.InputTxt>
           <InputContainer.Input
+            disabled={isPending}
             LeftIcon={null}
             placeholderText="e.g. Sales Dashboard"
             {...register("name", {
@@ -203,7 +188,7 @@ function AddEditRowModal({ id, children }) {
           setOptionValue={setProvider}
           token="sm"
         >
-          <DropDown.DropDownButton opens="data_source">
+          <DropDown.DropDownButton disabled={isPending} opens="data_source">
             <Button isTypeInverse className={baseClasses.button} token="md">
               Data Provider
               <AnimatedIcon position="right" token="md" />
@@ -232,7 +217,7 @@ function AddEditRowModal({ id, children }) {
                 setOptionValue={field.onChange}
                 token="sm"
               >
-                <DropDown.DropDownButton opens="iconName">
+                <DropDown.DropDownButton disabled={isPending} opens="iconName">
                   <Button
                     className={baseClasses.button}
                     token="md"
@@ -267,12 +252,16 @@ function AddEditRowModal({ id, children }) {
         />
 
         <FormContainer.Footer>
-          <FormContainer.Button isTypeInverse htmlType="submit">
-            {id ? "Edit data source" : "Add Data Source"}
+          <FormContainer.Button
+            disabled={isPending}
+            isTypeInverse
+            htmlType="submit"
+          >
+            {isPending ? <MiniLoading /> : "Add Data Source"}
           </FormContainer.Button>
 
           <FormContainer.CloseButton>
-            <Button isTypeInverse token="md">
+            <Button disabled={isPending} isTypeInverse token="md">
               Cancel
             </Button>
           </FormContainer.CloseButton>
@@ -282,4 +271,4 @@ function AddEditRowModal({ id, children }) {
   );
 }
 
-export default AddEditRowModal;
+export default AddRowModal;

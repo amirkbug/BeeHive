@@ -100,7 +100,7 @@ function DropDown({ children, token = "sm", optionValue, setOptionValue }) {
 }
 
 //The function that responsible for showing the open button
-function DropDownButton({ children, opens: dropDownUlName }) {
+function DropDownButton({ children, opens: dropDownUlName, disabled }) {
   const { getDetails, setOpenName, openName } = useDropDownContext();
   const buttonRef = useRef(null);
   const isOpen = openName === dropDownUlName;
@@ -134,7 +134,7 @@ function DropDownButton({ children, opens: dropDownUlName }) {
       "
     >
       {cloneElement(children, {
-        disabled: isOpen,
+        disabled: isOpen || disabled,
         htmlType: "button",
       })}
     </div>

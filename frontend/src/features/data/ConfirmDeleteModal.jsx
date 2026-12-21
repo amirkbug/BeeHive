@@ -6,14 +6,10 @@ import {
   CloseCircleIcon,
   TrashBin2Icon,
 } from "@solar-icons/react/line-duotone";
-import { deleteData } from "./dataSlice";
-import { useDispatch } from "react-redux";
 
-function ConfirmDeleteModal({ id }) {
-  const dispatch = useDispatch();
-
+function ConfirmDeleteModal({ id, deleteSource }) {
   function handleDelete() {
-    dispatch(deleteData(id));
+    deleteSource(id);
   }
 
   return (

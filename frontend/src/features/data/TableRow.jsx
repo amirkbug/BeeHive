@@ -2,10 +2,11 @@ import Table from "../../ui/organs/Table";
 import FormContainer from "../../ui/organs/FormContainer";
 import IconDoutone from "../../ui/atoms/IconDoutone";
 import ConfirmDeleteModal from "./ConfirmDeleteModal";
-import EditRow from "./EditRow";
+import InnerLoading from "../../pages/InnerLoading";
 
 import { TrashBinTrashIcon } from "@solar-icons/react/line-duotone";
 import { calculateRowShadowClasses } from "./utils/dataHelpers";
+import { useDeleteDataSources } from "./utils/useDeleteDataSources";
 
 const baseClasses = {
   tr: `
@@ -37,9 +38,13 @@ const baseClasses = {
 
 function TableRow({ row }) {
   const rowShadowClasses = calculateRowShadowClasses(row);
+  const { deleteSource, isPending } = useDeleteDataSources();
+
+  function handleTrClick() {}
 
   return (
     <tr
+      onClick={handleTrClick}
       key={row.id}
       className={`
         ${baseClasses.tr}
@@ -50,19 +55,18 @@ function TableRow({ row }) {
         <FormContainer isTypeInverse shadow="destructive">
           <FormContainer.Overlay />
           <FormContainer.OpenButton opens="deleteData">
-            <button type="button" aria-label="Delete">
-              <IconDoutone Icon={TrashBinTrashIcon} size={16} />
-            </button>
+            {isPending ? (
+              <InnerLoading />
+            ) : (
+              <button type="button" aria-label="Delete">
+                <IconDoutone Icon={TrashBinTrashIcon} size={16} />
+              </button>
+            )}
           </FormContainer.OpenButton>
 
           <FormContainer.MessageWindow shadow="destructive" name="deleteData">
-            <ConfirmDeleteModal id={row.id} />
+            <ConfirmDeleteModal id={row.id} deleteSource={deleteSource} />
           </FormContainer.MessageWindow>
-        </FormContainer>
-
-        <FormContainer shadow="success">
-          <FormContainer.Overlay />
-          <EditRow id={row.id} />
         </FormContainer>
       </Table.TableCell>
     </tr>

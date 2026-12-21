@@ -5,7 +5,7 @@ import InnerLoading from "../../pages/InnerLoading";
 
 import { useSearchParams } from "react-router-dom";
 import { sortDataBy } from "./utils/dataHelpers";
-import { useGetDataSources } from "./useGetDataSources";
+import { useGetDataSources } from "./utils/useGetDataSources";
 
 const baseClasses = {
   tr: `

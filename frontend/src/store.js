@@ -1,5 +1,5 @@
 import settingsReducer from "./features/settings/settingsSlice";
-import dataReducer from "./features/data/dataSlice";
+import dataReducer from "./features/data/utils/dataSlice";
 import authenticationReducer from "./features/authentication/authenticationSlice";
 
 import { configureStore } from "@reduxjs/toolkit";

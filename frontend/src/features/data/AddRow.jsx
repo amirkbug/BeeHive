@@ -1,4 +1,4 @@
-import AddEditRowModal from "./AddEditRowModal";
+import AddRowModal from "./AddRowModal";
 import FormContainer from "../../ui/organs/FormContainer";
 import Button from "../../ui/molecules/Button";
 import IconDoutone from "../../ui/atoms/IconDoutone";
@@ -15,7 +15,7 @@ const baseClasses = {
 
 function AddRow() {
   return (
-    <AddEditRowModal>
+    <AddRowModal>
       <FormContainer.OpenButton opens="addEditRow">
         <div className={baseClasses.div}>
           <Button>
@@ -24,7 +24,7 @@ function AddRow() {
           </Button>
         </div>
       </FormContainer.OpenButton>
-    </AddEditRowModal>
+    </AddRowModal>
   );
 }
 

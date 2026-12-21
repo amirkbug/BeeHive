@@ -185,9 +185,9 @@ const Chart = memo(function Chart({
   const selectedToken = tokens[token] ?? tokens.md;
 
   const selectedChartType = chartTypes.includes(chartType) ? chartType : "bar";
+  //Real data from server
 
   // Redux colors
-
   const primary = useSelector((state) => state.settings.chartColors.primary);
 
   const secondary = useSelector(
