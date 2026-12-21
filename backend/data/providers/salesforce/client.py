@@ -3,7 +3,7 @@ import requests
 from urllib.parse import urljoin
 
 
-def get_salesforce_data(config):
+def get_salesforce_data(config, start_date, end_date):
 
     base_url = config["salesforce_url"].rstrip("/")
     access_token = config["access_token"]
@@ -37,17 +37,26 @@ def get_salesforce_data(config):
         response_data = response.json()
 
         for opportunity in response_data.get("records", []):
-            amount = opportunity.get("Amount")
 
             results.append({
                 "id": opportunity["Id"],
-                "date": opportunity["CreatedDate"],
-                "amount": float(amount) if amount is not None else None,
+                "amount": (
+                    float(opportunity["Amount"])
+                    if opportunity["Amount"] is not None
+                    else None
+                ),
+                "date": opportunity["CreatedDate"][:10]
+                if opportunity["CreatedDate"]
+                else None,
             })
 
         next_url = response_data.get("nextRecordsUrl")
 
-        url = urljoin(base_url + "/", next_url) if next_url else None
+        url = (
+            urljoin(base_url + "/", next_url)
+            if next_url
+            else None
+        )
 
         params = None
 

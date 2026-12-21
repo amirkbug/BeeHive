@@ -39,8 +39,10 @@ def get_previous_date_range(period):
             end_date = start_date
 
         case "weekly":
-            end_date = today - timedelta(days=7)
-            start_date = end_date - timedelta(days=today.weekday())
+            current_week_start = today - timedelta(days=today.weekday())
+
+            start_date = current_week_start - timedelta(days=7)
+            end_date = current_week_start - timedelta(days=1)
 
         case "monthly":
             start_date = today.replace(day=1) - relativedelta(months=1)

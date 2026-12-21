@@ -2,7 +2,13 @@
 from datetime import date
 
 from rest_framework.permissions import IsAuthenticated
-from rest_framework.generics import CreateAPIView, GenericAPIView
+
+from rest_framework.generics import (
+    CreateAPIView,
+    GenericAPIView ,
+    DestroyAPIView
+)
+
 from rest_framework.response import Response
 from rest_framework import status
 
@@ -165,3 +171,12 @@ class GetDataSourcesResult(GenericAPIView):
                 )
 
         return Response(results)
+
+class DeleteDataSources(DestroyAPIView):
+    permission_classes = [IsAuthenticated]
+    queryset = DataSources.objects.all()
+    lookup_field = "pk"
+
+    def get_queryset(self):
+        return DataSources.objects.filter(user=self.request.user)
+    
