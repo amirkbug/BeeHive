@@ -1,26 +1,26 @@
 
 from datetime import date
 
+from .serializer import DataSourcesSerializer
+
 from rest_framework.permissions import IsAuthenticated
 
+from rest_framework.response import Response
+from rest_framework import status
 from rest_framework.generics import (
     CreateAPIView,
     GenericAPIView ,
     DestroyAPIView
 )
 
-from rest_framework.response import Response
-from rest_framework import status
-
+from data.models import DataSources
 from data.utils.requests import RequestToDataSource
 from data.utils.date_filtering import (
     get_date_range,
     get_previous_date_range,
     get_data_base_on_date,
 )
-from data.models import DataSources
 
-from .serializer import DataSourcesSerializer
 
 
 class CreateDataSourcesApi(CreateAPIView):
@@ -153,22 +153,6 @@ class GetDataSourcesResult(GenericAPIView):
                     "previous": previous_data,
                 },
             })
-
-        # Sorting
-        match sortBy:
-            case "all":
-                pass
-
-            case "title":
-                results.sort(
-                    key=lambda item: item["name"].lower()
-                )
-
-            case _:
-                return Response(
-                    {"message": "Invalid sortBy"},
-                    status=status.HTTP_400_BAD_REQUEST
-                )
 
         return Response(results)
 
