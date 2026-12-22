@@ -171,6 +171,7 @@ const testData = [
 
 const initialState = {
   data: testData,
+  chosenId: null,
 };
 
 const dataSlice = createSlice({
@@ -191,7 +192,11 @@ const dataSlice = createSlice({
         item.id === id ? { ...item, ...newData } : item,
       );
     },
+
+    choseData(state, action) {
+      state.chosenId = action.payload.id;
+    },
   },
 });
 export default dataSlice.reducer;
-export const { addData, deleteData, editData } = dataSlice.actions;
+export const { addData, deleteData, editData, choseData } = dataSlice.actions;

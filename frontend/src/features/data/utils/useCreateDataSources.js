@@ -1,6 +1,7 @@
+import toast from "react-hot-toast";
+
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { createDataSources } from "../../../services/apiData";
-import toast from "react-hot-toast";
 
 export function useCreateDataSources() {
   const queryClient = useQueryClient();
@@ -19,7 +20,6 @@ export function useCreateDataSources() {
         error.response?.data?.message ||
         "Failed to create data source. Please try again.";
 
-      console.log(error);
       toast.error(message);
     },
   });

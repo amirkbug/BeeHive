@@ -14,12 +14,34 @@ const baseClasses = {
 `,
 };
 
-function Charts({ chartTypes = ["scatter", "dougnut", "bar"], token = "lg" }) {
+function Charts({
+  chartTypes = ["scatter", "dougnut", "bar"],
+  token = "lg",
+  previousData,
+  currentData,
+  period,
+}) {
   return (
     <section className={baseClasses.section}>
-      <Chart chartType={chartTypes.at(0)} token={token} />
-      <Chart chartType={chartTypes.at(1)} token={token} />
-      <Chart chartType={chartTypes.at(2)} token={token} />
+      <Chart
+        period={period}
+        previousData={previousData}
+        currentData={currentData}
+        chartType={chartTypes.at(0)}
+        token={token}
+      />
+      <Chart
+        previousData={previousData}
+        currentData={currentData}
+        chartType={chartTypes.at(1)}
+        token={token}
+      />
+      <Chart
+        previousData={previousData}
+        currentData={currentData}
+        chartType={chartTypes.at(2)}
+        token={token}
+      />
     </section>
   );
 }

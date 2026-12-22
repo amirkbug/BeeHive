@@ -1,9 +1,8 @@
-import ChartTooltip from "../atoms/ChartTooltip";
+import CustomContent from "../atoms/ChartTooltip";
 
 import {
   Bar,
   BarChart,
-  LabelList,
   XAxis,
   YAxis,
   CartesianGrid,
@@ -15,40 +14,11 @@ import {
   Scatter,
   Area,
   AreaChart,
+  Tooltip,
 } from "recharts";
-
 import { compactFormatter } from "../../utils/numberHelpers";
 import { useSelector } from "react-redux";
 import { memo, useMemo } from "react";
-
-// Static data
-
-const data = [
-  { month: "Jan", revenue: 4200, profit: 1100 },
-  { month: "Feb", revenue: 5800, profit: 1500 },
-  { month: "Mar", revenue: 7200, profit: 2400 },
-  { month: "Apr", revenue: 6100, profit: 1800 },
-  { month: "May", revenue: 8900, profit: 3100 },
-  { month: "Jun", revenue: 7400, profit: 2600 },
-];
-
-const pieData = [
-  { month: "Jan", profit: 1100 },
-  { month: "Feb", profit: 1500 },
-  { month: "Mar", profit: 2400 },
-  { month: "Apr", profit: 1800 },
-  { month: "May", profit: 3100 },
-  { month: "Jun", profit: 2600 },
-];
-
-const scatterData = [
-  { month: "Jan", x: 1, revenue: 4200, profit: 1100 },
-  { month: "Feb", x: 2, revenue: 5800, profit: 1500 },
-  { month: "Mar", x: 3, revenue: 7200, profit: 2400 },
-  { month: "Apr", x: 4, revenue: 6100, profit: 1800 },
-  { month: "May", x: 5, revenue: 8900, profit: 3100 },
-  { month: "Jun", x: 6, revenue: 7400, profit: 2600 },
-];
 
 const DEFAULT_DOT = {
   r: 3,
@@ -62,23 +32,9 @@ const BAR_RADIUS_REVENUE = [4, 4, 0, 0];
 
 const BAR_RADIUS_PROFIT = [2, 2, 0, 0];
 
-const BAR_Y_AXIS_LABEL = {
-  position: "insideTopLeft",
-  angle: -90,
-  dy: 60,
-};
-
-const SCATTER_DOMAIN = [1, 6];
-
-const SCATTER_TICKS = [1, 2, 3, 4, 5, 6];
-
 // Static formatters
 
 const formatCompact = (value) => compactFormatter(value);
-
-const formatCompactNumber = (value) => compactFormatter(Number(value));
-
-const formatScatterMonth = (value) => scatterData[value - 1]?.month ?? "";
 
 // Chart configuration
 
@@ -176,6 +132,9 @@ const Chart = memo(function Chart({
   token = "lg",
   type = "secondary",
   className = "",
+  currentData,
+  previousData,
+  period = "weekly",
 }) {
   const selectedPaddingBaseOnChartType =
     paddingBaseOnChartType[token] ?? paddingBaseOnChartType.sm;
@@ -195,6 +154,40 @@ const Chart = memo(function Chart({
   );
 
   const accent = useSelector((state) => state.settings.chartColors.accent);
+
+  const getXValue = (date, period) => {
+    switch (period) {
+      case "weekly":
+        // Saturday = 0 ... Friday = 6
+        return (date.getDay() + 1) % 7;
+
+      case "monthly":
+        // 1 ... 31
+        return date.getDate();
+
+      case "yearly":
+        // January = 0 ... December = 11
+        return date.getMonth();
+
+      default:
+        return 0;
+    }
+  };
+
+  // we need an timestamp in data for future calculations
+  const normalizeData = (data) =>
+    data.map((item) => {
+      const date = new Date(item.date);
+
+      return {
+        ...item,
+        timestamp: date.getTime(),
+        xValue: getXValue(date, period),
+      };
+    });
+
+  const normalizedCurrentData = normalizeData(currentData);
+  const normalizedPreviousData = normalizeData(previousData);
 
   // Memoized dynamic styles
   const chartStyle = useMemo(
@@ -221,8 +214,83 @@ const Chart = memo(function Chart({
     [accent],
   );
 
-  // Chart container
+  // Format date values based on the selected period.
+  const formatDateValue = (value) => {
+    switch (period) {
+      case "weekly":
+        return ["Sat", "Sun", "Mon", "Tue", "Wed", "Thu", "Fri"][value] ?? "";
 
+      case "monthly":
+        return String(value);
+
+      case "yearly":
+        return (
+          [
+            "Jan",
+            "Feb",
+            "Mar",
+            "Apr",
+            "May",
+            "Jun",
+            "Jul",
+            "Aug",
+            "Sep",
+            "Oct",
+            "Nov",
+            "Dec",
+          ][value] ?? ""
+        );
+
+      default:
+        return "";
+    }
+  };
+
+  const xAxisTicks = {
+    weekly: [0, 1, 2, 3, 4, 5, 6],
+    monthly: Array.from({ length: 31 }, (_, index) => index + 1),
+    yearly: Array.from({ length: 12 }, (_, index) => index),
+  };
+
+  const aggregateData = (data) => {
+    const totals = new Map();
+
+    data.forEach((item) => {
+      const currentAmount = totals.get(item.xValue) ?? 0;
+
+      totals.set(item.xValue, currentAmount + Number(item.amount || 0));
+    });
+
+    return totals;
+  };
+
+  const currentTotals = aggregateData(normalizedCurrentData);
+  const previousTotals = aggregateData(normalizedPreviousData);
+
+  const comparisonData = xAxisTicks[period].map((xValue) => ({
+    xValue,
+    current: currentTotals.get(xValue) ?? 0,
+    previous: previousTotals.get(xValue) ?? 0,
+  }));
+
+  const pieComparisonData = [
+    {
+      name: "Current",
+      amount: normalizedCurrentData.reduce(
+        (total, item) => total + Number(item.amount || 0),
+        0,
+      ),
+    },
+    {
+      name: "Previous",
+      amount: normalizedPreviousData.reduce(
+        (total, item) => total + Number(item.amount || 0),
+        0,
+      ),
+    },
+  ];
+
+  // Chart container
   return (
     <article
       style={articleStyle}
@@ -243,43 +311,54 @@ const Chart = memo(function Chart({
       {selectedChartType === "scatter" && (
         <ScatterChart responsive style={chartStyle}>
           <CartesianGrid
-            stroke={"var(--color-primary-300)"}
+            stroke="var(--color-primary-300)"
             strokeOpacity={0.25}
             strokeDasharray="4 4"
           />
 
           <XAxis
             type="number"
-            dataKey="x"
-            domain={SCATTER_DOMAIN}
-            ticks={SCATTER_TICKS}
-            tickFormatter={formatScatterMonth}
-            tick={"var(--color-primary-300)"}
+            dataKey="xValue"
+            domain={
+              period === "weekly"
+                ? [0, 6]
+                : period === "monthly"
+                  ? [1, 31]
+                  : [0, 11]
+            }
+            ticks={xAxisTicks[period]}
+            tickFormatter={formatDateValue}
+            tick="var(--color-primary-300)"
           />
 
           <YAxis
             type="number"
-            tick={"var(--color-primary-300)"}
+            dataKey="amount"
+            tick="var(--color-primary-300)"
             axisLine={false}
             tickFormatter={formatCompact}
           />
 
-          <ChartTooltip
-            labelColor={selectedType.tooltip.txtColor}
-            backgroundColor={selectedType.tooltip.labelBackground}
+          <Tooltip
+            content={
+              <CustomContent
+                backgroundColor={selectedType.tooltip.labelBackground}
+              />
+            }
+            isAnimationActive={false}
           />
 
           <Scatter
-            name="Revenue"
-            data={scatterData}
-            dataKey="revenue"
+            name="Current"
+            data={normalizedCurrentData}
+            dataKey="amount"
             fill={primary}
           />
 
           <Scatter
-            name="Profit"
-            data={scatterData}
-            dataKey="profit"
+            name="Previous"
+            data={normalizedPreviousData}
+            dataKey="amount"
             fill={secondary}
           />
         </ScatterChart>
@@ -288,41 +367,60 @@ const Chart = memo(function Chart({
       {/* Area Chart */}
 
       {selectedChartType === "area" && (
-        <AreaChart responsive data={data} style={chartStyle}>
+        <AreaChart responsive data={comparisonData} style={chartStyle}>
           <CartesianGrid
-            stroke={"var(--color-primary-300)"}
+            stroke="var(--color-primary-300)"
             strokeOpacity={0.25}
             strokeDasharray="4 4"
           />
 
-          <XAxis dataKey="month" tick={"var(--color-primary-300)"} />
+          <XAxis
+            type="number"
+            dataKey="xValue"
+            domain={
+              period === "weekly"
+                ? [0, 6]
+                : period === "monthly"
+                  ? [1, 31]
+                  : [0, 11]
+            }
+            ticks={xAxisTicks[period]}
+            interval={0}
+            tickFormatter={formatDateValue}
+            tick="var(--color-primary-300)"
+          />
 
           <YAxis
-            tick={"var(--color-primary-300)"}
+            tick="var(--color-primary-300)"
             axisLine={false}
             tickFormatter={formatCompact}
           />
 
-          <ChartTooltip
-            labelColor={selectedType.tooltip.txtColor}
-            backgroundColor={selectedType.tooltip.labelBackground}
+          <Tooltip
+            content={
+              <CustomContent
+                backgroundColor={selectedType.tooltip.labelBackground}
+              />
+            }
+            isAnimationActive={false}
           />
-
           <Area
             type="monotone"
-            dataKey="revenue"
-            name="Revenue"
+            dataKey="current"
+            name="Current"
             stroke={primary}
             fill={primary}
+            fillOpacity={0.2}
             strokeWidth={2.5}
           />
 
           <Area
             type="monotone"
-            dataKey="profit"
-            name="Profit"
+            dataKey="previous"
+            name="Previous"
             stroke={secondary}
             fill={secondary}
+            fillOpacity={0.2}
             strokeWidth={2.5}
           />
         </AreaChart>
@@ -331,30 +429,48 @@ const Chart = memo(function Chart({
       {/* Line Chart */}
 
       {selectedChartType === "line" && (
-        <LineChart responsive data={data} style={chartStyle}>
+        <LineChart responsive data={comparisonData} style={chartStyle}>
           <CartesianGrid
-            stroke={"var(--color-primary-300)"}
+            stroke="var(--color-primary-300)"
             strokeOpacity={0.25}
             strokeDasharray="4 4"
           />
 
-          <XAxis dataKey="month" tick={"var(--color-primary-300)"} />
+          <XAxis
+            type="number"
+            dataKey="xValue"
+            domain={
+              period === "weekly"
+                ? [0, 6]
+                : period === "monthly"
+                  ? [1, 31]
+                  : [0, 11]
+            }
+            ticks={xAxisTicks[period]}
+            interval={0}
+            tickFormatter={formatDateValue}
+            tick="var(--color-primary-300)"
+          />
 
           <YAxis
-            tick={"var(--color-primary-300)"}
+            tick="var(--color-primary-300)"
             axisLine={false}
             tickFormatter={formatCompact}
           />
 
-          <ChartTooltip
-            labelColor={selectedType.tooltip.txtColor}
-            backgroundColor={selectedType.tooltip.labelBackground}
+          <Tooltip
+            content={
+              <CustomContent
+                backgroundColor={selectedType.tooltip.labelBackground}
+              />
+            }
+            isAnimationActive={false}
           />
 
           <Line
-            type="linear"
-            dataKey="revenue"
-            name="Revenue"
+            type="monotone"
+            dataKey="current"
+            name="Current"
             stroke={primary}
             strokeWidth={2.5}
             dot={DEFAULT_DOT}
@@ -362,9 +478,9 @@ const Chart = memo(function Chart({
           />
 
           <Line
-            type="linear"
-            dataKey="profit"
-            name="Profit"
+            type="monotone"
+            dataKey="previous"
+            name="Previous"
             stroke={secondary}
             strokeWidth={2.5}
             dot={DEFAULT_DOT}
@@ -378,18 +494,21 @@ const Chart = memo(function Chart({
       {selectedChartType === "dougnut" && (
         <PieChart responsive style={pieChartStyle}>
           <Pie
-            activeShape={activeShape}
-            paddingAngle={5}
+            data={pieComparisonData}
+            dataKey="amount"
+            nameKey="name"
             innerRadius={selectedToken.donutChartRadius}
-            data={pieData}
-            dataKey="profit"
-            nameKey="month"
+            paddingAngle={5}
             fill={primary}
           />
 
-          <ChartTooltip
-            labelColor={selectedType.tooltip.txtColor}
-            backgroundColor={selectedType.tooltip.labelBackground}
+          <Tooltip
+            content={
+              <CustomContent
+                backgroundColor={selectedType.tooltip.labelBackground}
+              />
+            }
+            isAnimationActive={false}
           />
         </PieChart>
       )}
@@ -399,18 +518,21 @@ const Chart = memo(function Chart({
       {selectedChartType === "pie" && (
         <PieChart responsive style={pieChartStyle}>
           <Pie
-            activeShape={activeShape}
+            data={pieComparisonData}
+            dataKey="amount"
+            nameKey="name"
             paddingAngle={0.5}
             cornerRadius={3}
-            data={pieData}
-            dataKey="profit"
-            nameKey="month"
             fill={primary}
           />
 
-          <ChartTooltip
-            labelColor={selectedType.tooltip.txtColor}
-            backgroundColor={selectedType.tooltip.labelBackground}
+          <Tooltip
+            content={
+              <CustomContent
+                backgroundColor={selectedType.tooltip.labelBackground}
+              />
+            }
+            isAnimationActive={false}
           />
         </PieChart>
       )}
@@ -418,49 +540,49 @@ const Chart = memo(function Chart({
       {/* Bar Chart */}
 
       {selectedChartType === "bar" && (
-        <BarChart
-          style={selectedToken.barAndLineAndScatterChartSize}
-          responsive
-          data={data}
-        >
+        <BarChart responsive data={comparisonData} style={chartStyle}>
           <CartesianGrid
-            stroke={"var(--color-primary-300)"}
+            stroke="var(--color-primary-300)"
             strokeOpacity={0.25}
             strokeDasharray="4 4"
           />
 
-          <ChartTooltip
-            labelColor={selectedType.tooltip.txtColor}
-            backgroundColor={selectedType.tooltip.labelBackground}
+          <XAxis
+            dataKey="xValue"
+            ticks={xAxisTicks[period]}
+            interval={0}
+            tickFormatter={formatDateValue}
+            tick="var(--color-primary-300)"
           />
-
-          <XAxis tick={"var(--color-primary-300)"} dataKey="month" />
 
           <YAxis
-            tick={"var(--color-primary-300)"}
+            tick="var(--color-primary-300)"
+            axisLine={false}
             tickFormatter={formatCompact}
-            label={BAR_Y_AXIS_LABEL}
           />
 
-          <Bar radius={BAR_RADIUS_REVENUE} fill={primary} dataKey="revenue">
-            <LabelList
-              fill={primary}
-              dataKey="revenue"
-              position="top"
-              formatter={formatCompactNumber}
-              fontSize={11}
-            />
-          </Bar>
+          <Tooltip
+            content={
+              <CustomContent
+                backgroundColor={selectedType.tooltip.labelBackground}
+              />
+            }
+            isAnimationActive={false}
+          />
 
-          <Bar radius={BAR_RADIUS_PROFIT} fill={secondary} dataKey="profit">
-            <LabelList
-              dataKey="profit"
-              position="top"
-              formatter={formatCompactNumber}
-              fontSize={11}
-              fill={secondary}
-            />
-          </Bar>
+          <Bar
+            dataKey="current"
+            name="Current"
+            fill={primary}
+            radius={BAR_RADIUS_REVENUE}
+          />
+
+          <Bar
+            dataKey="previous"
+            name="Previous"
+            fill={secondary}
+            radius={BAR_RADIUS_PROFIT}
+          />
         </BarChart>
       )}
     </article>

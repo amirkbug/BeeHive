@@ -19,9 +19,13 @@ const baseClasses = {
 function Analytics() {
   return (
     <section className={baseClasses.section}>
-      <ChartsRow time="Past week" Icon={CalendarIcon} />
-      <ChartsRow time="Past month" Icon={CalendarMinimalisticIcon} />
-      <ChartsRow time="Past year" Icon={CalendarMarkIcon} />
+      <ChartsRow period="weekly" time="Past week" Icon={CalendarIcon} />
+      <ChartsRow
+        period="monthly"
+        time="Past month"
+        Icon={CalendarMinimalisticIcon}
+      />
+      <ChartsRow period="yearly" time="Past year" Icon={CalendarMarkIcon} />
     </section>
   );
 }

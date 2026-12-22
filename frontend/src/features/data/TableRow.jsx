@@ -7,6 +7,8 @@ import InnerLoading from "../../pages/InnerLoading";
 import { TrashBinTrashIcon } from "@solar-icons/react/line-duotone";
 import { calculateRowShadowClasses } from "./utils/dataHelpers";
 import { useDeleteDataSources } from "./utils/useDeleteDataSources";
+import { useDispatch, useSelector } from "react-redux";
+import { choseData } from "./utils/dataSlice";
 
 const baseClasses = {
   tr: `
@@ -37,14 +39,14 @@ const baseClasses = {
 };
 
 function TableRow({ row }) {
-  const rowShadowClasses = calculateRowShadowClasses(row);
+  const id = useSelector((state) => state.data.chosenId);
+  const rowShadowClasses = calculateRowShadowClasses(row, id);
   const { deleteSource, isPending } = useDeleteDataSources();
-
-  function handleTrClick() {}
+  const dispatch = useDispatch();
 
   return (
     <tr
-      onClick={handleTrClick}
+      onClick={() => dispatch(choseData({ id: row.id }))}
       key={row.id}
       className={`
         ${baseClasses.tr}

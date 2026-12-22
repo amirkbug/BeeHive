@@ -1,5 +1,3 @@
-import CustomTooltip from "../../../ui/organs/CustomTooltip";
-
 //calculate data number temp
 export const convertDataSourceToNumber = (dataProvider) => {
   const data = {
@@ -71,11 +69,15 @@ export const convertDataSourceToNumber = (dataProvider) => {
   );
 };
 //Calculating whether the user is in profit or loss
-export const calculateRowShadowClasses = (row) => {
+export const calculateRowShadowClasses = (row, id) => {
   const values = [row.weekly_profit, row.monthly_profit, row.yearly_profit];
 
   const profitCount = values.filter((value) => value > 0).length;
   const lossCount = values.filter((value) => value < 0).length;
+
+  if (row.id === id) {
+    return "shadow-200-BoxShadowM";
+  }
 
   if (profitCount === lossCount) {
     return "hover:shadow-200-BoxShadowM";

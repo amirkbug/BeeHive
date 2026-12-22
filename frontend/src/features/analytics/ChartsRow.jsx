@@ -12,11 +12,11 @@ const baseClasses = {
 `,
 };
 
-function ChartsRow({ time = "Daily", Icon = CalendarDateIcon }) {
+function ChartsRow({ time = "Daily", Icon = CalendarDateIcon, period }) {
   return (
     <div className={baseClasses.firstDiv}>
       <ChartRowTitle Icon={Icon} time={time} />
-      <AllCharts />
+      <AllCharts period={period} />
     </div>
   );
 }

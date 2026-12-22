@@ -1,22 +1,44 @@
-import { Tooltip } from "recharts";
+function CustomContent({ active, payload, backgroundColor }) {
+  if (!active || !payload?.length) {
+    return null;
+  }
 
-function ChartTooltip({ backgroundColor = "#F8F8F4", labelColor = "#231F20" }) {
+  const isScatter = payload[0].payload.timestamp !== undefined;
+
   return (
-    <Tooltip
-      contentStyle={{
-        backgroundColor: backgroundColor,
+    <div
+      style={{
+        backgroundColor,
+        color: payload[0].color || payload[0].fill,
         border: "1px solid currentColor",
         borderRadius: "8px",
+        padding: "8px 12px",
       }}
-      cursor={{
-        fill: backgroundColor,
-        fillOpacity: 0.15,
-      }}
-      labelStyle={{
-        color: labelColor,
-      }}
-    />
+    >
+      {isScatter ? (
+        <>
+          <p>
+            {new Date(payload[0].payload.timestamp).toLocaleDateString(
+              "en-GB",
+              {
+                day: "2-digit",
+                month: "short",
+                year: "numeric",
+              },
+            )}
+          </p>
+
+          <p>Amount: {payload[0].payload.amount?.toLocaleString("en-US")}</p>
+        </>
+      ) : (
+        payload.map((item) => (
+          <p key={item.dataKey}>
+            {item.name}: {Number(item.value).toLocaleString("en-US")}
+          </p>
+        ))
+      )}
+    </div>
   );
 }
 
-export default ChartTooltip;
+export default CustomContent;

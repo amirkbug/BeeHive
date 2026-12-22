@@ -1,6 +1,7 @@
+import toast from "react-hot-toast";
+
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { deleteDataSources } from "../../../services/apiData";
-import toast from "react-hot-toast";
 
 export function useDeleteDataSources() {
   const queryClient = useQueryClient();

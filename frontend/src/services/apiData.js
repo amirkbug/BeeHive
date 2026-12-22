@@ -14,3 +14,11 @@ export async function createDataSources(params) {
   const { data } = await api.post("/data/create-data-source/", params);
   return data;
 }
+
+export async function getChosenData(id, period) {
+  const { data } = await api.get(`analytics/get-chosen-data/${id}/`, {
+    params: { period },
+  });
+
+  return data;
+}
