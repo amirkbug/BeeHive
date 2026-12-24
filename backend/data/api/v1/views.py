@@ -33,20 +33,11 @@ class GetDataSourcesResult(GenericAPIView):
 
     def get(self, request):
 
-        period = request.query_params.get("period", "weekly")
-        sortBy = request.query_params.get("sortBy", "all")
+        
         search = request.query_params.get("search", "")
 
         # Validate period
-        try:
-            current_start, current_end = get_date_range(period)
-            previous_start, previous_end = get_previous_date_range(period)
-
-        except ValueError:
-            return Response(
-                {"message": "Invalid period"},
-                status=status.HTTP_400_BAD_REQUEST
-            )
+        
 
         data_sources = DataSources.objects.filter(
             user=request.user
@@ -86,23 +77,7 @@ class GetDataSourcesResult(GenericAPIView):
 
             all_data = result["data"]
 
-            # Filter current period
-            current_data = list(filter(
-                lambda item: (
-                    item["date"] is not None
-                    and current_start <= date.fromisoformat(item["date"][:10]) <= current_end
-                ),
-                all_data
-            ))
-
-            # Filter previous period
-            previous_data = list(filter(
-                lambda item: (
-                    item["date"] is not None
-                    and previous_start <= date.fromisoformat(item["date"][:10]) <= previous_end
-                ),
-                all_data
-            ))
+           
 
             # total amount base on the period user set
             total = sum(
@@ -149,8 +124,6 @@ class GetDataSourcesResult(GenericAPIView):
                 "current_amount": total,
                 "data": {
                     "status": "success",
-                    "current": current_data,
-                    "previous": previous_data,
                 },
             })
 

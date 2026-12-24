@@ -8,9 +8,16 @@ from user_settings.models import (
 
 
 class SettingsGeneralSerializer(serializers.ModelSerializer):
+    email = serializers.EmailField(
+        source="user.email",
+        read_only=True
+    )
+
     class Meta:
         model = SettingsGeneral
         fields = [
+            "email",
+            "username",
             "profile_pic",
             "background_color",
             "is_light_mode",
@@ -22,6 +29,7 @@ class SettingsGeneralSerializer(serializers.ModelSerializer):
         ]
 
         read_only_fields = [
+            "email",
             "created_at",
             "updated_at",
         ]

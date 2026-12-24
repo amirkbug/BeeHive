@@ -1,12 +1,12 @@
 from django.urls import path
 from .views import (
+    NotificationSettingsView,
     CustomizationSettingsView,
-    CustomizationSettingsView,
-    CustomizationSettingsView,
+    GeneralSettingsView,
 )
 
 urlpatterns = [
-    path("general/", CustomizationSettingsView.as_view(), name="general-settings"),
+    path("general/", GeneralSettingsView.as_view(), name="general-settings"),
     path("customization/", CustomizationSettingsView.as_view(), name="customization-settings"),
-    path("notifications/", CustomizationSettingsView.as_view(), name="notification-settings"),
+    path("notifications/", NotificationSettingsView.as_view(), name="notification-settings"),
 ]
