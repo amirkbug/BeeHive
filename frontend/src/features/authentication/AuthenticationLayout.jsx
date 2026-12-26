@@ -12,13 +12,16 @@ import {
   LoginIcon,
   LockPasswordIcon,
   UserPlusIcon,
+  KeyIcon,
+  ShieldCheckIcon,
 } from "@solar-icons/react/linear";
 import { FaGithub } from "react-icons/fa";
 import { useForm } from "react-hook-form";
 import { useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
-import { useLogin } from "./useLogin";
-import { useSignup } from "./useSignup";
+import { useLogin } from "./utils/useLogin";
+import { useSignup } from "./utils/useSignup";
+import useChangePassword from "./utils/useChangePassword";
 
 const AuthenticationContext = createContext();
 
@@ -103,11 +106,11 @@ function reducer(state, action) {
   }
 }
 
-function AuthenticationLayout({ children }) {
-  const [{ isLogoHovered, activeForm }, dispatch] = useReducer(
-    reducer,
-    initialState,
-  );
+function AuthenticationLayout({ children, initialForm = null }) {
+  const [{ isLogoHovered, activeForm }, dispatch] = useReducer(reducer, {
+    ...initialState,
+    activeForm: initialForm,
+  });
   const { type } = useThemeContext();
   const { user } = useSelector((state) => state.authentication);
 
@@ -343,8 +346,6 @@ function SignUp() {
 
   const { errors } = formState;
 
-  const { error } = useSelector((state) => state.authentication);
-
   const { signup, isPending } = useSignup();
 
   function onSubmit(data) {
@@ -438,7 +439,7 @@ function SignUp() {
               placeholderText="*******"
             />
             <InputContainer.InputTxt>
-              {errors.password2?.message || error || ""}
+              {errors.password2?.message || ""}
             </InputContainer.InputTxt>
           </InputContainer>
 
@@ -457,6 +458,160 @@ function SignUp() {
               <FormContainer.Button disabled={isPending}>
                 Signup with github
                 <FaGithub size={18} />
+              </FormContainer.Button>
+            </Link>
+          </FormContainer.Footer>
+        </FormContainer.Form>
+      </FormContainer>
+    </div>
+  );
+}
+
+//Change pass form
+function ChangePassword() {
+  const navigate = useNavigate();
+
+  const { activeForm } = useAuthenticationContext();
+
+  const {
+    register,
+    handleSubmit,
+    formState: { errors },
+    getValues,
+  } = useForm({
+    mode: "onChange",
+  });
+
+  const { mutate: changePasswordFunction, isPending } = useChangePassword();
+
+  function onSubmit(data) {
+    if (!data) {
+      return;
+    }
+    changePasswordFunction(
+      {
+        old_password: data.old_password,
+        password1: data.new_password,
+        password2: data.confirm_password,
+      },
+      {
+        onSuccess: () => {
+          navigate(-1);
+        },
+      },
+    );
+  }
+
+  return (
+    <div
+      className={`
+        ${baseClasses.loginDiv}
+        ${getFormVisibility(activeForm, "change-password")}
+      `}
+    >
+      <FormContainer
+        isValid={Object.keys(errors).length === 0}
+        onSubmit={handleSubmit(onSubmit)}
+        isTypeInverse
+      >
+        <FormContainer.Form>
+          <ClickAbleLogo />
+
+          <FormContainer.Title>Change password</FormContainer.Title>
+
+          <FormContainer.Description>
+            Update your password to keep your account secure.
+          </FormContainer.Description>
+
+          {/* Old Password */}
+          <InputContainer hasError={Boolean(errors.old_password)} token="md">
+            <InputContainer.InputTxt>Current password:</InputContainer.InputTxt>
+
+            <InputContainer.Input
+              {...register("old_password", {
+                required: "Current password is required",
+              })}
+              disabled={isPending}
+              type="password"
+              LeftIcon={LockPasswordIcon}
+              placeholderText="Current password"
+            />
+
+            <InputContainer.InputTxt>
+              {errors.old_password?.message || ""}
+            </InputContainer.InputTxt>
+          </InputContainer>
+
+          {/* New Password */}
+          <InputContainer hasError={Boolean(errors.new_password)} token="md">
+            <InputContainer.InputTxt>New password:</InputContainer.InputTxt>
+
+            <InputContainer.Input
+              {...register("new_password", {
+                required: "New password is required",
+                minLength: {
+                  value: 8,
+                  message: "Password must be at least 8 characters",
+                },
+                pattern: {
+                  value: /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d).+$/,
+                  message:
+                    "Password must contain uppercase, lowercase, and a number",
+                },
+              })}
+              disabled={isPending}
+              type="password"
+              LeftIcon={KeyIcon}
+              placeholderText="New password"
+            />
+
+            <InputContainer.InputTxt>
+              {errors.new_password?.message || ""}
+            </InputContainer.InputTxt>
+          </InputContainer>
+
+          {/* Confirm Password */}
+          <InputContainer
+            hasError={Boolean(errors.confirm_password)}
+            token="md"
+          >
+            <InputContainer.InputTxt>
+              Confirm new password:
+            </InputContainer.InputTxt>
+
+            <InputContainer.Input
+              {...register("confirm_password", {
+                required: "Please confirm your new password",
+                validate: (value) =>
+                  value === getValues("new_password") ||
+                  "Passwords do not match",
+              })}
+              disabled={isPending}
+              type="password"
+              LeftIcon={ShieldCheckIcon}
+              placeholderText="Confirm new password"
+            />
+
+            <InputContainer.InputTxt>
+              {errors.confirm_password?.message || ""}
+            </InputContainer.InputTxt>
+          </InputContainer>
+
+          <FormContainer.Footer>
+            <FormContainer.Button disabled={isPending} htmlType="submit">
+              {isPending ? (
+                <MiniLoading />
+              ) : (
+                <>
+                  Change password
+                  <LockPasswordIcon size={18} />
+                </>
+              )}
+            </FormContainer.Button>
+
+            <Link to="/app/settings">
+              <FormContainer.Button disabled={isPending}>
+                Cancel
               </FormContainer.Button>
             </Link>
           </FormContainer.Footer>
@@ -526,5 +681,6 @@ AuthenticationLayout.Overlay = Overlay;
 AuthenticationLayout.Login = Login;
 AuthenticationLayout.SignUp = SignUp;
 AuthenticationLayout.ForgotPassword = ForgotPassword;
+AuthenticationLayout.ChangePassword = ChangePassword;
 
 export default AuthenticationLayout;

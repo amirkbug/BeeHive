@@ -1,8 +1,5 @@
 import HorizintalJustNone from "../../assets/userProfilePlaceholder/HorizintalJustNone.jpg";
 
-import { editPicAndUsername } from "../../features/authentication/authenticationSlice";
-import { useDispatch, useSelector } from "react-redux";
-
 //Object for diffrent variations
 const tokens = {
   sm: "w-10 h-10",
@@ -24,23 +21,12 @@ const baseClasses = {
 };
 
 //Component itself
-function UserProfile({ token = "md", disabled = false }) {
-  const { user } = useSelector((state) => state.authentication);
-  const dispatch = useDispatch();
+function UserProfile({ token = "md", disabled = false, profilePic, register }) {
+  const registerProps = register ? register("profile_pic") : {};
+  const { onChange, ...inputProps } = registerProps;
+
   function handleImageChange(e) {
-    const file = e.target.files[0];
-
-    if (!file) {
-      return;
-    }
-
-    const imageUrl = URL.createObjectURL(file);
-
-    dispatch(
-      editPicAndUsername({
-        profile: imageUrl,
-      }),
-    );
+    onChange?.(e);
   }
 
   return (
@@ -50,20 +36,23 @@ function UserProfile({ token = "md", disabled = false }) {
           ${baseClasses.img}
           ${tokens[token]}
         `}
-        src={user.profile || HorizintalJustNone}
+        src={profilePic || HorizintalJustNone}
         alt="User profile"
       />
-      <input
-        disabled={disabled}
-        type="file"
-        accept="image/*"
-        onChange={handleImageChange}
-        className="
-          hidden
-        "
-      />
+
+      {register && (
+        <input
+          {...inputProps}
+          disabled={disabled}
+          type="file"
+          accept="image/*"
+          onChange={handleImageChange}
+          className="
+            hidden
+          "
+        />
+      )}
     </label>
   );
 }
-
 export default UserProfile;

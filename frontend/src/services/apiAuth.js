@@ -50,3 +50,9 @@ export async function refreshToken() {
 
   return data;
 }
+
+export async function changePassword(value) {
+  const { data } = await api.post("accounts/change-password/", value);
+
+  return data;
+}

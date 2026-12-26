@@ -3,7 +3,6 @@ import OuterLoading from "./pages/OuterLoading";
 
 import { lazy, Suspense } from "react";
 import { BrowserRouter, Route, Routes } from "react-router-dom";
-
 import { ThemeContextProvider } from "./contexts/ThemeContext";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ReactQueryDevtools } from "@tanstack/react-query-devtools";
@@ -11,6 +10,7 @@ import { Toaster } from "react-hot-toast";
 
 // Pages
 const Authentication = lazy(() => import("./pages/Authentication"));
+const ChangePassPage = lazy(() => import("./pages/ChangePassPage"));
 const Analytics = lazy(() => import("./pages/Analytics"));
 
 const Settings = lazy(() => import("./pages/Settings"));
@@ -67,6 +67,7 @@ function App() {
                 <Route path="comming-soong" element={<CommingSoon />} />
 
                 <Route element={<ProtectedRoute />}>
+                  <Route path="change-password" element={<ChangePassPage />} />
                   <Route path="app" element={<AppLayout />}>
                     <Route path="aboutus" element={<AboutUs />} />
 

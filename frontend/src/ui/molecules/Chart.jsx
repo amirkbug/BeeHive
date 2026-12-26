@@ -176,7 +176,7 @@ const Chart = memo(function Chart({
 
   // we need an timestamp in data for future calculations
   const normalizeData = (data) =>
-    data.map((item) => {
+    data?.map((item) => {
       const date = new Date(item.date);
 
       return {
@@ -199,13 +199,6 @@ const Chart = memo(function Chart({
   );
 
   const pieChartStyle = selectedToken.pieAndDonutChartSize;
-
-  const activeShape = useMemo(
-    () => ({
-      fill: secondary,
-    }),
-    [secondary],
-  );
 
   const articleStyle = useMemo(
     () => ({
@@ -255,7 +248,7 @@ const Chart = memo(function Chart({
   const aggregateData = (data) => {
     const totals = new Map();
 
-    data.forEach((item) => {
+    data?.forEach((item) => {
       const currentAmount = totals.get(item.xValue) ?? 0;
 
       totals.set(item.xValue, currentAmount + Number(item.amount || 0));
@@ -276,14 +269,14 @@ const Chart = memo(function Chart({
   const pieComparisonData = [
     {
       name: "Current",
-      amount: normalizedCurrentData.reduce(
+      amount: normalizedCurrentData?.reduce(
         (total, item) => total + Number(item.amount || 0),
         0,
       ),
     },
     {
       name: "Previous",
-      amount: normalizedPreviousData.reduce(
+      amount: normalizedPreviousData?.reduce(
         (total, item) => total + Number(item.amount || 0),
         0,
       ),

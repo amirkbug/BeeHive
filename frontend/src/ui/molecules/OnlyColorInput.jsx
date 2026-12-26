@@ -13,21 +13,37 @@ const baseClasses = {
   `,
 };
 
-function OnlyColorBackground({ token = "md", selectedColor, onColorChange }) {
+function OnlyColorBackground({ token = "md", backgroundColor, setValue }) {
   const [isOpen, setIsOpen] = useState(false);
-  const ref = useOutsideClick(() => setIsOpen(false));
+  const [previewColor, setPreviewColor] = useState(backgroundColor);
+
+  function handleClose() {
+    if (!isOpen) {
+      return;
+    }
+    setValue("background_color", previewColor, {
+      shouldDirty: true,
+    });
+    setIsOpen(false);
+  }
+
+  function handleColorPicker(value) {
+    setPreviewColor(value);
+  }
+
+  const ref = useOutsideClick(handleClose);
 
   return (
     <div ref={ref} className={baseClasses.wrapper}>
       <OnlyColorButton
         setIsOpen={setIsOpen}
         token={token}
-        selectedColor={selectedColor}
+        selectedColor={previewColor}
       />
 
       <ColorPicker
-        onColorChange={onColorChange}
-        selectedColor={selectedColor}
+        onColorChange={handleColorPicker}
+        selectedColor={previewColor}
         className={`
           transition-all duration-200 ease-out
           ${

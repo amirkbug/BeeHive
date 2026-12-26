@@ -8,36 +8,30 @@ import {
   LetterIcon,
   LockPasswordIcon,
 } from "@solar-icons/react/line-duotone";
-import { editPicAndUsername } from "../../authentication/authenticationSlice";
-import { useDispatch, useSelector } from "react-redux";
 import { Pen2Icon } from "@solar-icons/react/linear";
 import { useNavigate } from "react-router-dom";
 
-function EditInformation() {
-  const {
-    user: { gmail, userName },
-  } = useSelector((state) => state.authentication);
-
-  const dispatch = useDispatch();
+function EditInformation({
+  backgroundColor,
+  profilePic,
+  email,
+  register,
+  setValue,
+}) {
   const navigate = useNavigate();
-
-  function handleUpdate(e, field) {
-    const { value } = e.target;
-    if (!value) {
-      return;
-    }
-    dispatch(editPicAndUsername({ [field]: value }));
-  }
 
   return (
     <>
-      <EditProfile />
+      <EditProfile
+        register={register}
+        backgroundColor={backgroundColor}
+        profilePic={profilePic}
+      />
       <InputContainer token="lg" isTypeInverse>
         <InputContainer.Input
+          {...register("username")}
           LeftIcon={UserCircleIcon}
           id="userName"
-          defaultValue={userName}
-          onBlur={(e) => handleUpdate(e, "userName")}
           placeholderText="Username"
         />
       </InputContainer>
@@ -45,7 +39,7 @@ function EditInformation() {
         <InputContainer.Input
           LeftIcon={LetterIcon}
           disabled
-          placeholderText={gmail}
+          placeholderText={email}
         >
           <InputContainer.InputRightContent>
             <IconDoutone
@@ -66,7 +60,7 @@ function EditInformation() {
         >
           <InputContainer.InputRightContent>
             <IconDoutone
-              onCLick={() => navigate("/comming-soong")}
+              onCLick={() => navigate("/change-password")}
               Icon={Pen2Icon}
               isTypeInverse
               size={20}
@@ -74,7 +68,11 @@ function EditInformation() {
           </InputContainer.InputRightContent>
         </InputContainer.Input>
       </InputContainer>
-      <EditBackgroundColor />
+      <EditBackgroundColor
+        backgroundColor={backgroundColor}
+        register={register}
+        setValue={setValue}
+      />
     </>
   );
 }

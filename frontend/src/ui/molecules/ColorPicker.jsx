@@ -2,8 +2,8 @@ import {
   Saturation,
   Hue,
   Alpha,
-  rgbaStringToHsva,
-  hsvaToRgbaString,
+  hexToHsva,
+  hsvaToHexa,
 } from "@uiw/react-color";
 
 const baseClasses = {
@@ -36,15 +36,15 @@ const baseClasses = {
   `,
 };
 
-function ColorPicker({ onColorChange, selectedColor, className = "" }) {
-  const hsva = rgbaStringToHsva(selectedColor);
+function ColorPicker({ selectedColor, className = "", onColorChange }) {
+  const hsva = hexToHsva(selectedColor);
   function handleColorChange(newHsva) {
     const nextColor = {
       ...hsva,
       ...newHsva,
     };
 
-    onColorChange(hsvaToRgbaString(nextColor));
+    onColorChange(hsvaToHexa(nextColor));
   }
 
   return (

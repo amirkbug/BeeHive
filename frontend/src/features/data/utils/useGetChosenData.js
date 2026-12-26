@@ -6,6 +6,7 @@ export function useGetChosenData(id, period = "weekly") {
     queryKey: ["chosenData", id, period],
     queryFn: () => getChosenData(id, period),
     retry: false,
+    enabled: id !== null,
   });
 
   return { data, isPending, error };

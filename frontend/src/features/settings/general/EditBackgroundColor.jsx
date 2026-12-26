@@ -1,21 +1,11 @@
 import ColorInput from "../../../ui/organs/ColorInput";
 
-import { setUserBackgroundColor } from "../settingsSlice";
-import { useDispatch, useSelector } from "react-redux";
-
-function EditBackgroundColor() {
-  const { userBackgroundColor } = useSelector((state) => state.settings);
-
-  const dispatch = useDispatch();
-
-  function handleSelectedColor(color) {
-    dispatch(setUserBackgroundColor(color));
-  }
-
+function EditBackgroundColor({ register, backgroundColor, setValue }) {
   return (
     <ColorInput
-      selectedColor={userBackgroundColor}
-      onColorChange={handleSelectedColor}
+      setValue={setValue}
+      backgroundColor={backgroundColor}
+      register={register}
       title="Background color"
       subTitle="Profile background color."
       token="lg"

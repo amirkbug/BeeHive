@@ -1,7 +1,5 @@
 import UserProfile from "../../../ui/atoms/UserProfile";
 
-import { useSelector } from "react-redux";
-
 const baseClasses = {
   div: `
   relative
@@ -26,17 +24,15 @@ const baseClasses = {
   `,
 };
 
-function EditProfile() {
-  const { userBackgroundColor } = useSelector((state) => state.settings);
-
+function EditProfile({ backgroundColor, profilePic, register }) {
   return (
     <div
       style={{
-        "--profile-bg": userBackgroundColor,
+        "--profile-bg": backgroundColor,
       }}
       className={baseClasses.div}
     >
-      <UserProfile token="xl" />
+      <UserProfile register={register} token="xl" profilePic={profilePic} />
     </div>
   );
 }

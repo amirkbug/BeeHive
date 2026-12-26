@@ -2,6 +2,8 @@ import FormContainer from "../../../ui/organs/FormContainer";
 import Buttons from "./Buttons";
 import Inputs from "./Inputs";
 import UserProfile from "../../../ui/atoms/UserProfile";
+import { useGeneralSettings } from "../../settings/general/utils/useGeneralSettings";
+import InnerLoading from "../../../pages/InnerLoading";
 
 const baseClasses = {
   button: `
@@ -10,11 +12,19 @@ const baseClasses = {
 };
 
 function UserLogoPreview() {
+  const { data, isPending, error } = useGeneralSettings();
+  if (error) {
+    return <p>Sometthing went wrong.</p>;
+  }
+
+  if (isPending) {
+    return <InnerLoading />;
+  }
   return (
     <FormContainer onSubmit={() => {}}>
       <FormContainer.OpenButton opens="userLogoPreview">
         <button className={baseClasses.button}>
-          <UserProfile token="lg" disabled />
+          <UserProfile profilePic={data.profile_pic} token="lg" disabled />
         </button>
       </FormContainer.OpenButton>
       <FormContainer.Overlay />

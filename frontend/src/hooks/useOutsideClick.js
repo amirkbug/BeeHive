@@ -2,26 +2,31 @@ import { useEffect, useRef } from "react";
 
 export function useOutsideClick(onCloseClick, listenCapturing = true) {
   const ref = useRef(null);
-  const ulRef = useRef(null);
+  const callbackRef = useRef(onCloseClick);
 
   useEffect(() => {
-    ulRef.current = document.querySelectorAll("#dropDown");
+    callbackRef.current = onCloseClick;
+  }, [onCloseClick]);
+
+  useEffect(() => {
+    const dropdowns = document.querySelectorAll("#dropDown");
 
     function handleClick(e) {
-      const clickedInsideDropdown = Array.from(ulRef.current).some((ul) =>
-        ul.contains(e.target),
+      const clickedInsideDropdown = Array.from(dropdowns).some((dropdown) =>
+        dropdown.contains(e.target),
       );
 
       if (!ref.current?.contains(e.target) && !clickedInsideDropdown) {
-        onCloseClick();
+        callbackRef.current();
       }
     }
 
     document.addEventListener("click", handleClick, listenCapturing);
 
-    return () =>
+    return () => {
       document.removeEventListener("click", handleClick, listenCapturing);
-  }, [onCloseClick, listenCapturing]);
+    };
+  }, [listenCapturing]);
 
   return ref;
 }

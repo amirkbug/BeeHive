@@ -1,8 +1,8 @@
 import toast from "react-hot-toast";
 
 import { useMutation } from "@tanstack/react-query";
-import { signUp as signupApi } from "../../services/apiAuth";
-import { setAccessToken } from "../../services/tokenStore";
+import { signUp as signupApi } from "../../../services/apiAuth";
+import { setAccessToken } from "../../../services/tokenStore";
 import { useNavigate } from "react-router-dom";
 
 export function useSignup() {

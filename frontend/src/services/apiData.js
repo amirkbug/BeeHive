@@ -10,8 +10,8 @@ export async function deleteDataSources(id) {
   await api.delete(`data/delete-data-sources/${id}/`);
 }
 
-export async function createDataSources(params) {
-  const { data } = await api.post("/data/create-data-source/", params);
+export async function createDataSources(newDataSource) {
+  const { data } = await api.post("/data/create-data-source/", newDataSource);
   return data;
 }
 

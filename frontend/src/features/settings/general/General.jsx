@@ -1,9 +1,17 @@
-import EditInformation from "./EditInformation";
-import Explanations from "../../../ui/atoms/Explanations";
-import EditPreferences from "./EditPreferences";
-import Line from "../../../ui/atoms/Line";
+import InnerLoading from "../../../pages/InnerLoading";
+import NoData from "../../../ui/organs/NoData";
+import SettingsGeneralForm from "./SettingsGeneralForm";
+
+import { useGeneralSettings } from "./utils/useGeneralSettings";
+import { DangerTriangleIcon } from "@solar-icons/react/line-duotone";
 
 const baseClasses = {
+  div: `
+  flex
+  items-center justify-center
+  w-full h-full
+  `,
+
   form: `
   flex flex-col
   justify-start
@@ -16,25 +24,27 @@ const baseClasses = {
 };
 
 function SettingsGeneral() {
-  return (
-    <form className={baseClasses.form}>
-      <Explanations title="Edit your profile information.">
-        <p>
-          Update your username, email, and password, and personalize your
-          profile background color.
-        </p>
-      </Explanations>
-      <EditInformation />
-      <Line color="bg-secondary-500/10 dark:bg-primary-100/10" />
-      <Explanations title="Manage your application preferences.">
-        <p>
-          Configure your sync frequency, choose a language, and select a
-          customization preset to personalize your dashboard experience.
-        </p>
-      </Explanations>
-      <EditPreferences />
-    </form>
-  );
+  const { data, isPending, error } = useGeneralSettings();
+
+  if (isPending) {
+    return <InnerLoading />;
+  }
+  if (error) {
+    return (
+      <div
+        className={`
+          ${baseClasses.div}
+        `}
+      >
+        <NoData
+          Icon={DangerTriangleIcon}
+          title="Unable to load settings"
+          description="We couldn't retrieve your general settings. Please try again later."
+        />
+      </div>
+    );
+  }
+  return <SettingsGeneralForm data={data} />;
 }
 
 export default SettingsGeneral;
