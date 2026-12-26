@@ -84,6 +84,7 @@ function CheckBox({
   token = "sm",
   checked = false,
   onChange = () => {},
+  disabled = false,
 }) {
   const isDarkMode = type === "darkMode";
 
@@ -115,9 +116,11 @@ function CheckBox({
 
       <input
         type="checkbox"
-        onChange={onChange}
-        defaultChecked={checked}
+        checked={checked}
+        disabled={disabled}
+        onChange={(e) => onChange(e.target.checked)}
         className={`
+          disabled:cursor-not-allowed disabled:opacity-50
           ${baseClasses.inputBase}
           ${isDarkMode ? baseClasses.inputDarkMode : baseClasses.inputTheme}
           ${selectedToken.thumbSize}

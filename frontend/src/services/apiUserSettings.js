@@ -27,3 +27,14 @@ export async function patchGeneralSettings(newGeneralSettings) {
 
   return data;
 }
+
+export async function getNotifications() {
+  const { data } = await api.get("user_settings/notifications/");
+  return data;
+}
+
+export async function patchNotifications(value) {
+  const { data } = await api.patch("user_settings/notifications/", value);
+
+  return data;
+}

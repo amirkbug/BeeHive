@@ -4,6 +4,7 @@ import Logo from "../../ui/atoms/Logo";
 import FormContainer from "../../ui/organs/FormContainer";
 import InputContainer from "../../ui/molecules/InputContainer";
 import MiniLoading from "../../ui/organs/MiniLoading";
+import useChangePassword from "./utils/useChangePassword";
 
 import { createContext, useContext, useReducer } from "react";
 import { useThemeContext } from "../../contexts/ThemeContext";
@@ -21,7 +22,6 @@ import { useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { useLogin } from "./utils/useLogin";
 import { useSignup } from "./utils/useSignup";
-import useChangePassword from "./utils/useChangePassword";
 
 const AuthenticationContext = createContext();
 
