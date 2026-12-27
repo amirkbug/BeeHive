@@ -20,7 +20,7 @@ const baseClasses = {
     `,
 };
 
-function KpiPreview() {
+function KpiPreview({ data }) {
   return (
     <article
       className={`
@@ -28,6 +28,7 @@ function KpiPreview() {
       `}
     >
       <Kpi
+        colors={data}
         chartValue={85}
         token="md"
         kpiType="success"
@@ -39,6 +40,7 @@ function KpiPreview() {
       />
 
       <Kpi
+        colors={data}
         chartValue={30}
         token="md"
         kpiType="warning"
@@ -50,6 +52,7 @@ function KpiPreview() {
       />
 
       <Kpi
+        colors={data}
         chartValue={15}
         token="md"
         kpiType="destructive"

@@ -13,17 +13,21 @@ const baseClasses = {
   `,
 };
 
-function OnlyColorBackground({ token = "md", backgroundColor, setValue }) {
+function OnlyColorInput({
+  token = "md",
+  onSave,
+  setPreviewColor,
+  previewColor,
+  isPending,
+}) {
   const [isOpen, setIsOpen] = useState(false);
-  const [previewColor, setPreviewColor] = useState(backgroundColor);
 
   function handleClose() {
     if (!isOpen) {
       return;
     }
-    setValue("background_color", previewColor, {
-      shouldDirty: true,
-    });
+
+    onSave(previewColor);
     setIsOpen(false);
   }
 
@@ -39,6 +43,7 @@ function OnlyColorBackground({ token = "md", backgroundColor, setValue }) {
         setIsOpen={setIsOpen}
         token={token}
         selectedColor={previewColor}
+        isPending={isPending}
       />
 
       <ColorPicker
@@ -57,4 +62,4 @@ function OnlyColorBackground({ token = "md", backgroundColor, setValue }) {
   );
 }
 
-export default OnlyColorBackground;
+export default OnlyColorInput;

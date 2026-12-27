@@ -3,7 +3,7 @@ import KpisPreview from "./KpisPreview";
 import Explanations from "../../../ui/atoms/Explanations";
 
 import { setFeedbackColor } from "../settingsSlice";
-import { useSelector } from "react-redux";
+import { usePatchCustomization } from "./utils/usePatchCustomization";
 
 const mainColors = [
   {
@@ -54,10 +54,19 @@ const baseClasses = {
     `,
 };
 
-function KpiSection() {
-  const { statusColors } = useSelector((state) => state.settings);
+function KpiSection({ data }) {
+  const { mutate, isPending } = usePatchCustomization();
+  function handleSave(colorKey, value) {
+    mutate({
+      kpi_colors: {
+        ...data,
+        [colorKey]: value,
+      },
+    });
+  }
+
   return (
-    <div className={baseClasses.div}>
+    <form className={baseClasses.div}>
       <Explanations title="Customize KPI Status Colors">
         <p>
           Personalize the colors used to represent different KPI statuses,
@@ -66,18 +75,22 @@ function KpiSection() {
           the dashboard.
         </p>
       </Explanations>
-      <KpisPreview />
+      <KpisPreview data={data} />
       <ColorInputs
+        onSave={handleSave}
+        isPending={isPending}
         action={setFeedbackColor}
-        colorStateObj={statusColors}
+        colorStateObj={data}
         contents={mainColors}
       />
       <ColorInputs
+        onSave={handleSave}
+        isPending={isPending}
         action={setFeedbackColor}
-        colorStateObj={statusColors}
+        colorStateObj={data}
         contents={secondaryColors}
       />
-    </div>
+    </form>
   );
 }
 

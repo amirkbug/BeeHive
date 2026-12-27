@@ -1,7 +1,5 @@
 import ColorInput from "../../../ui/organs/ColorInput";
 
-import { useDispatch } from "react-redux";
-
 const baseClasses = {
   div: `
     flex flex-row
@@ -11,51 +9,18 @@ const baseClasses = {
   `,
 };
 
-const tempContents = [
-  {
-    title: "Success",
-    subTitle: "Color for success.",
-    token: "lg",
-    colorState: "successColor",
-  },
-  {
-    title: "Warning",
-    subTitle: "Color for warnings.",
-    token: "lg",
-    colorState: "warningColor",
-  },
-  {
-    title: "Destructive",
-    subTitle: "Color for errors.",
-    token: "lg",
-    colorState: "destructiveColor",
-  },
-];
-
-function ColorInputs({ contents = tempContents, colorStateObj, action }) {
-  const dispatch = useDispatch();
-
-  function handleSelectedColor(colorState, color) {
-    dispatch(
-      action({
-        colorState,
-        color,
-      }),
-    );
-  }
-
+function ColorInputs({ contents, colorStateObj, onSave, isPending }) {
   return (
     <div className={baseClasses.div}>
       {contents.map((content) => (
         <ColorInput
           key={content.title}
+          isPending={isPending}
+          onSave={(value) => onSave(content.colorState, value)}
           title={content.title}
           subTitle={content.subTitle}
           token={content.token}
-          selectedColor={colorStateObj[content.colorState]}
-          onColorChange={(color) =>
-            handleSelectedColor(content.colorState, color)
-          }
+          defaultColor={colorStateObj[content.colorState]}
         />
       ))}
     </div>

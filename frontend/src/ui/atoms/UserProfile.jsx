@@ -21,12 +21,13 @@ const baseClasses = {
 };
 
 //Component itself
-function UserProfile({ token = "md", disabled = false, profilePic, register }) {
-  const registerProps = register ? register("profile_pic") : {};
-  const { onChange, ...inputProps } = registerProps;
-
+function UserProfile({ token = "md", disabled = false, profilePic, onChange }) {
   function handleImageChange(e) {
-    onChange?.(e);
+    const file = e.target.files?.[0];
+
+    if (file) {
+      onChange?.(file);
+    }
   }
 
   return (
@@ -40,9 +41,8 @@ function UserProfile({ token = "md", disabled = false, profilePic, register }) {
         alt="User profile"
       />
 
-      {register && (
+      {onChange && (
         <input
-          {...inputProps}
           disabled={disabled}
           type="file"
           accept="image/*"

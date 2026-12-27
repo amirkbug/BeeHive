@@ -1,4 +1,6 @@
 import api from "./api";
+
+//General settings
 export async function getGeneralSettings() {
   const { data } = await api.get("user_settings/general");
 
@@ -28,6 +30,7 @@ export async function patchGeneralSettings(newGeneralSettings) {
   return data;
 }
 
+//Notifications
 export async function getNotifications() {
   const { data } = await api.get("user_settings/notifications/");
   return data;
@@ -36,5 +39,16 @@ export async function getNotifications() {
 export async function patchNotifications(value) {
   const { data } = await api.patch("user_settings/notifications/", value);
 
+  return data;
+}
+
+//Customizations
+export async function getCustomizations() {
+  const { data } = await api.get("user_settings/customization");
+  return data;
+}
+
+export async function patchCustomization(value) {
+  const { data } = await api.patch("user_settings/customization/", value);
   return data;
 }

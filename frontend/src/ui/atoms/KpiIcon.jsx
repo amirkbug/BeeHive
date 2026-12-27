@@ -28,10 +28,18 @@ const baseClasses = {
   `,
 };
 
-function KpiIcon({ type = "warning", token = "md", Icon = DollarIcon }) {
+function KpiIcon({
+  type = "warning",
+  token = "md",
+  Icon = DollarIcon,
+  colors,
+}) {
   //Error boundry
   const selectedToken = tokens[token] ?? tokens.md;
-  const { primaryCustomColor, secondaryCustomColor } = useCustomColor(type);
+  const { primaryCustomColor, secondaryCustomColor } = useCustomColor(
+    type,
+    colors,
+  );
 
   //Component itself
   return (

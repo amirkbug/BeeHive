@@ -5,6 +5,7 @@ import Chart from "../../ui/molecules/Chart";
 import { useSelector } from "react-redux";
 import { useGetChosenData } from "../data/utils/useGetChosenData";
 import { DangerTriangleIcon } from "@solar-icons/react/linear";
+import { useGetCustomizations } from "../settings/customazation/utils/useGetCustomizations";
 
 const baseClasses = {
   section: `
@@ -28,6 +29,12 @@ function AllCharts({ period }) {
     error,
   } = useGetChosenData(chosenId, period);
 
+  const {
+    data: customizationData,
+    isPending: chartsColorsIsPending,
+    error: chartsColorsError,
+  } = useGetCustomizations();
+
   if (!chosenId) {
     return (
       <NoData
@@ -38,59 +45,71 @@ function AllCharts({ period }) {
     );
   }
 
-  if (error) {
-    return (
-      <NoData
-        title="Unable to Load Data"
-        description="We couldn't retrieve data from this source. Please try again later."
-        Icon={DangerTriangleIcon}
-      />
-    );
-  }
-
-  if (chosenIdData?.data?.status === "error") {
-    return (
-      <NoData
-        title="Data Source Connection Failed"
-        description="We couldn't fetch data from this source. Check your connection settings or try syncing it again."
-        Icon={DangerTriangleIcon}
-      />
-    );
-  }
-
-  if (isPending) {
+  if (isPending || chartsColorsIsPending) {
     return <InnerLoading />;
+  }
+
+  if (error || chartsColorsError) {
+    return (
+      <NoData
+        title="Unable to Load Charts"
+        description="We couldn't retrieve chart data from this source. Check your connection settings or try again later."
+        Icon={DangerTriangleIcon}
+      />
+    );
+  }
+
+  if (
+    !chosenIdData?.data?.current?.length &&
+    !chosenIdData?.data?.previous?.length
+  ) {
+    return (
+      <NoData
+        title="No Chart Data Available"
+        description="There is no data available for this source and selected period."
+        Icon={null}
+      />
+    );
   }
 
   const currentData = chosenIdData.data.current;
   const previousData = chosenIdData.data.previous;
+
+  const chartColors = customizationData?.charts_colors ?? {};
 
   return (
     <section className={baseClasses.section}>
       <Chart
         currentData={currentData}
         previousData={previousData}
+        colors={chartColors}
         period={period}
         token="sm"
         chartType="bar"
       />
+
       <Chart
         currentData={currentData}
         previousData={previousData}
+        colors={chartColors}
         period={period}
         token="sm"
         chartType="dougnut"
       />
+
       <Chart
         currentData={currentData}
         previousData={previousData}
+        colors={chartColors}
         period={period}
         token="sm"
         chartType="area"
       />
+
       <Chart
         currentData={currentData}
         previousData={previousData}
+        colors={chartColors}
         period={period}
         token="sm"
         chartType="line"

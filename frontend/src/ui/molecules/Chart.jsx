@@ -135,6 +135,7 @@ const Chart = memo(function Chart({
   currentData,
   previousData,
   period = "weekly",
+  colors = {},
 }) {
   const selectedPaddingBaseOnChartType =
     paddingBaseOnChartType[token] ?? paddingBaseOnChartType.sm;
@@ -147,13 +148,11 @@ const Chart = memo(function Chart({
   //Real data from server
 
   // Redux colors
-  const primary = useSelector((state) => state.settings.chartColors.primary);
+  const primary = colors.primary ?? "#E7D7B5";
 
-  const secondary = useSelector(
-    (state) => state.settings.chartColors.secondary,
-  );
+  const secondary = colors.secondary ?? "#E7D7B5";
 
-  const accent = useSelector((state) => state.settings.chartColors.accent);
+  const accent = colors.accent ?? "#E7D7B5";
 
   const getXValue = (date, period) => {
     switch (period) {

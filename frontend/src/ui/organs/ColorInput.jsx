@@ -1,5 +1,6 @@
 import OnlyColorInput from "../molecules/OnlyColorInput";
 import InputContainer from "../molecules/InputContainer";
+import { useState } from "react";
 
 const baseClasses = {
   div: `
@@ -11,18 +12,22 @@ const baseClasses = {
 };
 
 function ColorInput({
-  title = "Background color",
-  subTitle = "Profile background color.",
+  title,
+  subTitle,
   token = "sm",
-  backgroundColor,
-  register,
-  setValue,
+  defaultColor,
+  onSave,
+  isPending,
 }) {
+  const [previewColor, setPreviewColor] = useState(defaultColor);
+
   return (
     <div className={baseClasses.div}>
       <OnlyColorInput
-        setValue={setValue}
-        backgroundColor={backgroundColor}
+        onSave={onSave}
+        isPending={isPending}
+        previewColor={previewColor}
+        setPreviewColor={setPreviewColor}
         token={token}
       />
 
@@ -30,14 +35,17 @@ function ColorInput({
         <InputContainer.InputTxt>{title}</InputContainer.InputTxt>
 
         <InputContainer.Input
-          {...register("background_color")}
+          disabled={isPending}
+          onBlur={(e) => onSave(e.target.value)}
+          onChange={(e) => setPreviewColor(e.target.value)}
+          value={previewColor}
           LeftIcon={null}
           placeholderText="#E7D7B5AA"
         />
+
         <InputContainer.InputTxt isCaption>{subTitle}</InputContainer.InputTxt>
       </InputContainer>
     </div>
   );
 }
-
 export default ColorInput;

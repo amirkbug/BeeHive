@@ -1,6 +1,4 @@
-import { useSelector } from "react-redux";
-
-function useCustomColor(type = "warning") {
+function useCustomColor(type = "warning", data = {}) {
   const {
     successColor,
     warningColor,
@@ -8,7 +6,7 @@ function useCustomColor(type = "warning") {
     destructiveColorSecondary,
     warningColorSecondary,
     successColorSecondary,
-  } = useSelector((state) => state.settings.statusColors);
+  } = data;
 
   const primaryCustomColor =
     type === "destructive"

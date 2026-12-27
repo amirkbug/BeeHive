@@ -73,10 +73,12 @@ function Kpi({
   KpiIconName = Chart2Icon,
   chartValue = 20,
   className = "",
+  colors = {},
 }) {
   // Error boundary
   const selectedToken = tokens[token] ?? tokens.sm;
-  const { secondaryCustomColor } = useCustomColor(kpiType);
+  const { secondaryCustomColor } = useCustomColor(kpiType, colors || {});
+
   // Component itself
   return (
     <article
@@ -90,7 +92,12 @@ function Kpi({
         ${className}
       `}
     >
-      <KpiIcon type={kpiType} token={token} Icon={KpiIconName} />
+      <KpiIcon
+        colors={colors}
+        type={kpiType}
+        token={token}
+        Icon={KpiIconName}
+      />
 
       <h2
         className={`
@@ -108,7 +115,12 @@ function Kpi({
         `}
       >
         <h1>{number}</h1>
-        <CircularProgressbar value={chartValue} token={token} type={kpiType} />
+        <CircularProgressbar
+          colors={colors}
+          value={chartValue}
+          token={token}
+          type={kpiType}
+        />
       </div>
 
       <p

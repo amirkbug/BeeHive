@@ -12,24 +12,31 @@ import { Pen2Icon } from "@solar-icons/react/linear";
 import { useNavigate } from "react-router-dom";
 
 function EditInformation({
-  backgroundColor,
+  defaultColor,
   profilePic,
   email,
-  register,
-  setValue,
+  mutate,
+  isPending,
+  username,
 }) {
   const navigate = useNavigate();
 
   return (
     <>
       <EditProfile
-        register={register}
-        backgroundColor={backgroundColor}
+        mutate={mutate}
+        isPending={isPending}
+        backgroundColor={defaultColor}
         profilePic={profilePic}
       />
       <InputContainer token="lg" isTypeInverse>
         <InputContainer.Input
-          {...register("username")}
+          onBlur={(e) => {
+            mutate({
+              username: e.target.value,
+            });
+          }}
+          defaultValue={username}
           LeftIcon={UserCircleIcon}
           id="userName"
           placeholderText="Username"
@@ -69,9 +76,9 @@ function EditInformation({
         </InputContainer.Input>
       </InputContainer>
       <EditBackgroundColor
-        backgroundColor={backgroundColor}
-        register={register}
-        setValue={setValue}
+        mutate={mutate}
+        isPending={isPending}
+        defaultColor={defaultColor}
       />
     </>
   );

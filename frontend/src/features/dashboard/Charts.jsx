@@ -1,4 +1,7 @@
+import InnerLoading from "../../pages/InnerLoading";
 import Chart from "../../ui/molecules/Chart";
+import NoData from "../../ui/organs/NoData";
+import { useGetCustomizations } from "../settings/customazation/utils/useGetCustomizations";
 
 const baseClasses = {
   section: `
@@ -21,9 +24,21 @@ function Charts({
   currentData,
   period,
 }) {
+  const { data, isPending, error } = useGetCustomizations();
+
+  if (isPending) {
+    return <InnerLoading />;
+  }
+
+  if (error || !data) {
+    return (
+      <NoData message="Unable to load KPI customizations. Please try again." />
+    );
+  }
   return (
     <section className={baseClasses.section}>
       <Chart
+        colors={data.charts_colors}
         period={period}
         previousData={previousData}
         currentData={currentData}
@@ -31,12 +46,14 @@ function Charts({
         token={token}
       />
       <Chart
+        colors={data.charts_colors}
         previousData={previousData}
         currentData={currentData}
         chartType={chartTypes.at(1)}
         token={token}
       />
       <Chart
+        colors={data.charts_colors}
         previousData={previousData}
         currentData={currentData}
         chartType={chartTypes.at(2)}

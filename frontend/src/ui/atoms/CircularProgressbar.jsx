@@ -24,10 +24,18 @@ const tokens = {
   },
 };
 
-function CircularProgressbar({ token = "lg", type = "warning", value = 20.5 }) {
+function CircularProgressbar({
+  token = "lg",
+  type = "warning",
+  value = 20.5,
+  colors,
+}) {
   //Error boundry
   const selectedToken = tokens[token] ?? tokens.lg;
-  const { primaryCustomColor, secondaryCustomColor } = useCustomColor(type);
+  const { primaryCustomColor, secondaryCustomColor } = useCustomColor(
+    type,
+    colors,
+  );
 
   //Component itself
   return (

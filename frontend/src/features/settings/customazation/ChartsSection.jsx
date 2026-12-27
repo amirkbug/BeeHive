@@ -3,7 +3,7 @@ import ColorInputs from "./ColorInputs";
 import Explanations from "../../../ui/atoms/Explanations";
 
 import { setChartColor } from "../settingsSlice";
-import { useSelector } from "react-redux";
+import { usePatchCustomization } from "./utils/usePatchCustomization";
 
 const firstChartTypes = ["bar", "pie", "area"];
 const secondChartTypes = ["scatter", "dougnut", "line"];
@@ -37,10 +37,19 @@ const baseClasses = {
     `,
 };
 
-function ChartsSection() {
-  const { chartColors } = useSelector((state) => state.settings);
+function ChartsSection({ data }) {
+  const { mutate, isPending } = usePatchCustomization();
+  function handleSave(colorKey, value) {
+    mutate({
+      charts_colors: {
+        ...data,
+        [colorKey]: value,
+      },
+    });
+  }
+
   return (
-    <div className={baseClasses.div}>
+    <section className={baseClasses.div}>
       <Explanations title="Customize Chart Colors">
         <p>
           Adjust the visual appearance of your charts by customizing three color
@@ -49,14 +58,16 @@ function ChartsSection() {
           such as labels, text, and backgrounds.
         </p>
       </Explanations>
-      <ChartsPreview types={firstChartTypes} />
-      <ChartsPreview types={secondChartTypes} />
+      <ChartsPreview data={data} types={firstChartTypes} />
+      <ChartsPreview data={data} types={secondChartTypes} />
       <ColorInputs
+        onSave={handleSave}
+        isPending={isPending}
         action={setChartColor}
-        colorStateObj={chartColors}
+        colorStateObj={data}
         contents={chartInputContents}
       />
-    </div>
+    </section>
   );
 }
 

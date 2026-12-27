@@ -4,7 +4,7 @@ import { createSlice } from "@reduxjs/toolkit";
 
 const initialState = {
   selectedPreset: "default",
-  userBackgroundColor: "#DEC9AEff",
+  userBackgroundColor: "#E7D7B5",
 
   statusColors: {
     successColor: "rgba(47, 158, 68, 1)",

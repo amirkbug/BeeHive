@@ -24,7 +24,13 @@ const baseClasses = {
   `,
 };
 
-function EditProfile({ backgroundColor, profilePic, register }) {
+function EditProfile({ backgroundColor, profilePic, isPending, mutate }) {
+  function handleChangePictture(value) {
+    mutate({
+      profile_pic: value,
+    });
+  }
+
   return (
     <div
       style={{
@@ -32,7 +38,12 @@ function EditProfile({ backgroundColor, profilePic, register }) {
       }}
       className={baseClasses.div}
     >
-      <UserProfile register={register} token="xl" profilePic={profilePic} />
+      <UserProfile
+        disabled={isPending}
+        onChange={handleChangePictture}
+        token="xl"
+        profilePic={profilePic}
+      />
     </div>
   );
 }

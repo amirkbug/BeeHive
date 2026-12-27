@@ -14,10 +14,11 @@ const baseClasses = {
   `,
 };
 
-function OnlyColorButton({ token, selectedColor, setIsOpen }) {
+function OnlyColorButton({ token, selectedColor, setIsOpen, isPending }) {
   const selectedToken = tokens[token] ?? tokens.md;
   return (
     <button
+      disabled={isPending}
       type="button"
       onClick={() => setIsOpen((open) => !open)}
       className={`
