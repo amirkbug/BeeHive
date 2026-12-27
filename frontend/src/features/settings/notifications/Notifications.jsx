@@ -110,6 +110,14 @@ const notificationGroups = [
 ];
 
 const baseClasses = {
+  errorSection: `
+  overflow-y-auto
+  flex flex-col
+  w-full h-full
+  justify-center
+  items-center
+  `,
+
   section: `
     overflow-y-auto
     flex flex-col
@@ -129,11 +137,13 @@ function Notifications() {
 
   if (error || !data) {
     return (
-      <NoData
-        title="Unable to load notifications"
-        description="Something went wrong while fetching your notification settings."
-        Icon={BellIcon}
-      />
+      <section className={baseClasses.errorSection}>
+        <NoData
+          title="Unable to Load Notification Settings"
+          description="We couldn't retrieve your notification preferences. Please make sure your email address is verified and your internet connection is stable, then try again."
+          Icon={BellIcon}
+        />
+      </section>
     );
   }
 

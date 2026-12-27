@@ -27,8 +27,7 @@ const baseClasses = {
   `,
 };
 
-function Buttons() {
-  const { userBackgroundColor } = useSelector((state) => state.settings);
+function Buttons({ userBackgroundColor, profilePic }) {
   const navigate = useNavigate();
 
   return (
@@ -40,7 +39,7 @@ function Buttons() {
         ${baseClasses.div}
       `}
     >
-      <UserProfile token="xl" />
+      <UserProfile profilePic={profilePic} token="xl" />
       <div
         className={`
           ${baseClasses.secondDiv}

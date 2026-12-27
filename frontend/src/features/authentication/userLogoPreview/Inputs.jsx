@@ -1,23 +1,20 @@
 import InputContainer from "../../../ui/molecules/InputContainer";
 
 import { UserCircleIcon, LetterIcon } from "@solar-icons/react/line-duotone";
-import { useSelector } from "react-redux";
 
-function Inputs() {
-  const { user } = useSelector((state) => state.authentication);
-
+function Inputs({ email, username }) {
   return (
     <>
       <InputContainer isTypeInverse token="sm">
         <InputContainer.Input
-          placeholderText={user.userName}
+          placeholderText={username}
           LeftIcon={UserCircleIcon}
           disabled
         />
       </InputContainer>
       <InputContainer isTypeInverse token="sm">
         <InputContainer.Input
-          placeholderText={user.gmail}
+          placeholderText={email}
           LeftIcon={LetterIcon}
           disabled
         />

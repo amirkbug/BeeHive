@@ -29,8 +29,11 @@ function UserLogoPreview() {
       </FormContainer.OpenButton>
       <FormContainer.Overlay />
       <FormContainer.Window name="userLogoPreview">
-        <Buttons />
-        <Inputs />
+        <Buttons
+          profilePic={data.profile_pic}
+          userBackgroundColor={data.background_color}
+        />
+        <Inputs email={data.email} username={data.username} />
       </FormContainer.Window>
     </FormContainer>
   );

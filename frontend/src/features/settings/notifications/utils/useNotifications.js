@@ -5,6 +5,7 @@ export function useNotifications() {
   const { data, isPending, error } = useQuery({
     queryFn: getNotifications,
     queryKey: ["notifications"],
+    retry: 1,
   });
   return { data, isPending, error };
 }
