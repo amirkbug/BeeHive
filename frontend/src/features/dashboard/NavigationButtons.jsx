@@ -1,11 +1,11 @@
 import Line from "../../ui/atoms/Line";
+import NavigationButton from "../../ui/organs/NavigationButton";
 
 import {
   CalendarIcon,
   CalendarMarkIcon,
   CalendarMinimalisticIcon,
 } from "@solar-icons/react/line-duotone";
-import NavigationButton from "../../ui/organs/NavigationButton";
 
 const baseClasses = {
   nav: `

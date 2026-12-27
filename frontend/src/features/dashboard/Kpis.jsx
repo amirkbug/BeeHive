@@ -2,13 +2,11 @@ import Kpi from "../../ui/organs/Kpi";
 import InnerLoading from "../../pages/InnerLoading";
 import NoData from "../../ui/organs/NoData";
 
-import { useSelector } from "react-redux";
 import {
   chartValue,
   formatKpiNumber,
   getKpiType,
   kpiIconName,
-  kpiNumberBaseOnDataSource,
 } from "./utils/kpiHelpers";
 import { useSearchParams } from "react-router-dom";
 import { useGetCustomizations } from "../settings/customazation/utils/useGetCustomizations";

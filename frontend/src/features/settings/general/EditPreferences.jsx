@@ -1,6 +1,8 @@
 import DropDown from "../../../ui/molecules/DropDown";
 import AnimatedIcon from "../../../ui/atoms/AnimatedIcon";
 import Button from "../../../ui/molecules/Button";
+import { usePatchCustomization } from "../customazation/utils/usePatchCustomization";
+import { chartAndKpiColors } from "./utils/defaultValues";
 
 const baseClasses = {
   dropDownButton: `disabled:ring-1 disabled:ring-accent-100`,
@@ -18,14 +20,30 @@ function EditPreferences({
       [key]: value,
     });
   }
+
+  const {
+    mutate: changeColorsBaseOnPreset,
+    isPending: changeColorBaseOnPresetIsPending,
+  } = usePatchCustomization();
+
+  function handlePreset(value) {
+    handleChange("customization_preset", value);
+
+    const colorsBaseOnValue = chartAndKpiColors(value);
+    changeColorsBaseOnPreset({
+      kpi_colors: colorsBaseOnValue.kpiColors,
+      charts_colors: colorsBaseOnValue.chartsColors,
+    });
+  }
+
   return (
     <>
       <DropDown
         optionValue={customizationPreset}
-        setOptionValue={(value) => handleChange("customization_preset", value)}
+        setOptionValue={(value) => handlePreset(value)}
       >
         <DropDown.DropDownButton
-          disabled={isPending}
+          disabled={isPending || changeColorBaseOnPresetIsPending}
           opens="customization_preset"
         >
           <Button isTypeInverse className={baseClasses.dropDownButton}>
