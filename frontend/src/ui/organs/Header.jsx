@@ -1,4 +1,4 @@
-import RadioButton from "../atoms/CheckBox";
+import CheckBox from "../atoms/CheckBox";
 import SearchComponent from "../../features/search/SearchComponent";
 import Notifications from "./Notifications";
 
@@ -39,10 +39,10 @@ function Header() {
       <SearchComponent />
       <div className={baseClasses.div}>
         <Notifications />
-        <RadioButton
+        <CheckBox
           type="darkMode"
           checked={isLightMode}
-          onChange={(e) => handleDarkMode(e.target.checked)}
+          onChange={handleDarkMode}
         />
       </div>
     </header>
