@@ -1,16 +1,17 @@
 import Kpi from "../../../ui/organs/Kpi";
+import InnerLoading from "../../../pages/InnerLoading";
+import NoData from "../../../ui/organs/NoData";
 
 import {
   chartValue,
   formatKpiNumber,
   getKpiType,
   kpiIconName,
-  kpiNumberBaseOnDataSource,
 } from "../../dashboard/utils/kpiHelpers";
-import { useSelector } from "react-redux";
-import { useParams } from "react-router-dom";
+import { DangerTriangleIcon } from "@solar-icons/react/linear";
+import { useGetCustomizations } from "../customazation/utils/useGetCustomizations";
 
-//Base classes
+// Base classes
 const baseClasses = {
   article: `
     flex flex-col
@@ -19,23 +20,44 @@ const baseClasses = {
     gap-2.5
     py-4
     bg-secondary-400
-    `,
+  `,
 };
 
-//Component itself
-function KpiPreview() {
-  const { id } = useParams();
+const TARGET_DUMB_VALUE = 10000;
 
-  const kpiContents = useSelector((state) => state.settings.kpiContents);
-  const selectedKpi = kpiContents.find((kpi) => String(kpi.id) === id);
-  const target = selectedKpi.targets.daily;
-  const value = kpiNumberBaseOnDataSource(selectedKpi.dataSource);
-  const progress = chartValue(target, value, selectedKpi.trendDirection);
+// Component itself
+function KpiPreview({ selectedKpi }) {
+  const { data, isPending, error } = useGetCustomizations();
+
+  if (isPending) {
+    return (
+      <article className={baseClasses.article}>
+        <InnerLoading />
+      </article>
+    );
+  }
+
+  if (error) {
+    return (
+      <article className={baseClasses.article}>
+        <NoData
+          Icon={DangerTriangleIcon}
+          title="Unable to load KPI preview styles"
+          description="We couldn't retrieve your kpi customization settings."
+        />
+      </article>
+    );
+  }
+
+  const target = selectedKpi.targets.weekly;
+  const value = TARGET_DUMB_VALUE;
+  const progress = chartValue(target, value, selectedKpi.trend_direction);
   const kpiIcon = kpiIconName(selectedKpi.icon);
 
   return (
     <article className={baseClasses.article}>
       <Kpi
+        colors={data.kpi_colors}
         key={selectedKpi.id}
         chartValue={progress}
         token="md"
@@ -43,8 +65,8 @@ function KpiPreview() {
         KpiIconName={kpiIcon}
         SubTxtIcon={null}
         title={selectedKpi.title}
-        number={formatKpiNumber(value, selectedKpi.numberFormat)}
-        subtxt={selectedKpi.kpiCaption}
+        number={formatKpiNumber(value, selectedKpi.number_format)}
+        subtxt={selectedKpi.kpi_caption}
       />
     </article>
   );

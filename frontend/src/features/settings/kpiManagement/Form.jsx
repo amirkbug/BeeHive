@@ -10,17 +10,12 @@ import {
   CartLargeIcon,
   TargetIcon,
   DatabaseIcon,
+  DangerTriangleIcon,
 } from "@solar-icons/react/linear";
 import { Controller } from "react-hook-form";
-
-//Objects for rendering the dropdowns
-const dataSourceOptions = [
-  { value: "revenue", label: "💰 Revenue" },
-  { value: "sales", label: "📊 Sales" },
-  { value: "orders", label: "🛒 Orders" },
-  { value: "users", label: "👥 Users" },
-  { value: "expenses", label: "💸 Expenses" },
-];
+import { useGetDataSources } from "../../data/utils/useGetDataSources";
+import InnerLoading from "../../../pages/InnerLoading";
+import NoData from "../../../ui/organs/NoData";
 
 const trendDirectionOptions = [
   { value: "higher_is_better", label: "📈 Higher is Better" },
@@ -67,20 +62,14 @@ const Icon = [
 
 const dropDownContents = [
   {
-    name: "dataSource",
-    title: "Data Source",
-    explanation: "Select the data field used to calculate this KPI.",
-    options: dataSourceOptions,
-  },
-  {
-    name: "trendDirection",
+    name: "trend_direction",
     title: "Trend Direction",
     explanation:
       "Choose whether higher or lower values indicate better performance.",
     options: trendDirectionOptions,
   },
   {
-    name: "numberFormat",
+    name: "number_format",
     title: "Number Format",
     explanation: "Choose how the KPI value should be displayed.",
     options: numberFormatOptions,
@@ -94,10 +83,7 @@ const dropDownContents = [
   },
 ];
 
-const firstTargetInputsContents = [
-  { name: "daily", title: "Daily" },
-  { name: "weekly", title: "Weekly" },
-];
+const firstTargetInputsContents = [{ name: "weekly", title: "Weekly" }];
 
 const secondTargetInputsContents = [
   { name: "monthly", title: "Monthly" },
@@ -115,8 +101,55 @@ const baseClasses = {
 };
 
 //Component itself
-function Form({ register, control, formState }) {
+function Form({
+  register,
+  control,
+  formState,
+  mutateIsPending,
+  kpis = [],
+  selectedKpi,
+}) {
   const { errors } = formState;
+  const {
+    data: allDataSources,
+    isPending: allDataSourcesIsPending,
+    error: allDataSourcesError,
+  } = useGetDataSources();
+
+  if (allDataSourcesIsPending) {
+    return <InnerLoading />;
+  }
+
+  if (allDataSourcesError) {
+    return (
+      <NoData
+        Icon={DangerTriangleIcon}
+        title="Unable to load KPI settings"
+        description="We couldn't retrieve your KPI settings. Please try again later."
+      />
+    );
+  }
+
+  const kpiSelectedIds = kpis
+    .filter((kpi) => kpi.data_source !== selectedKpi?.data_source)
+    .map((kpi) => kpi.data_source);
+
+  const availableDataSources = allDataSources.filter(
+    (dataSource) => !kpiSelectedIds.includes(dataSource.id),
+  );
+
+  const dataSourceOptions = availableDataSources.map((dataSource) => ({
+    value: dataSource.id,
+    label: dataSource.name,
+  }));
+
+  const noOption = {
+    value: null,
+    label: "Clear data source",
+  };
+
+  const finalDataSourceOptions = [...dataSourceOptions, noOption];
+
   return (
     <section className={baseClasses.form}>
       <InputContainer
@@ -127,6 +160,7 @@ function Form({ register, control, formState }) {
       >
         <InputContainer.InputTxt>KPI Title</InputContainer.InputTxt>
         <InputContainer.Input
+          disabled={mutateIsPending}
           LeftIcon={null}
           placeholderText="e.g. Total Revenue"
           type="text"
@@ -143,6 +177,23 @@ function Form({ register, control, formState }) {
             : "Enter the main title displayed on the KPI card."}
         </InputContainer.InputTxt>
       </InputContainer>
+
+      <Controller
+        name="data_source"
+        control={control}
+        render={({ field }) => (
+          <DropDownWithExplanation
+            mutateIsPending={mutateIsPending}
+            dropDownName="Data Source"
+            explanation="Select the data source used to calculate this KPI. Each data source can only be assigned to one KPI."
+            options={finalDataSourceOptions}
+            value={field.value}
+            onChange={field.onChange}
+            isTypeInverse={true}
+          />
+        )}
+      />
+
       {dropDownContents.map((content) => (
         <Controller
           key={content.name}
@@ -151,6 +202,7 @@ function Form({ register, control, formState }) {
           render={({ field }) => {
             return (
               <DropDownWithExplanation
+                mutateIsPending={mutateIsPending}
                 dropDownName={content.title}
                 explanation={content.explanation}
                 options={content.options}
@@ -169,11 +221,12 @@ function Form({ register, control, formState }) {
       >
         <InputContainer.InputTxt>KPI Caption</InputContainer.InputTxt>
         <InputContainer.Input
+          disabled={mutateIsPending}
           LeftIcon={null}
           placeholderText="e.g. Revenue generated this month"
           type="text"
           id="title"
-          {...register("kpiCaption", {
+          {...register("kpi_caption", {
             maxLength: {
               value: 60,
               message: "Caption must not exceed 60 characters.",
@@ -187,12 +240,14 @@ function Form({ register, control, formState }) {
         </InputContainer.InputTxt>
       </InputContainer>
       <TargetInputs
+        mutateIsPending={mutateIsPending}
         errors={errors}
         contents={firstTargetInputsContents}
         register={register}
       />
 
       <TargetInputs
+        mutateIsPending={mutateIsPending}
         errors={errors}
         contents={secondTargetInputsContents}
         register={register}

@@ -12,11 +12,11 @@ const baseClasses = {
   `,
 };
 
-function Footer({ reset }) {
+function Footer({ reset, kpisIds, mutateIsPending }) {
   return (
     <footer className={baseClasses.footer}>
-      <FormButtons reset={reset} />
-      <Pagination />
+      <FormButtons mutateIsPending={mutateIsPending} reset={reset} />
+      <Pagination kpisIds={kpisIds} />
     </footer>
   );
 }

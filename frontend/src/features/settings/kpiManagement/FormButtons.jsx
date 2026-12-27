@@ -14,18 +14,23 @@ const baseClasses = {
   `,
 };
 
-function FormButtons({ reset }) {
+function FormButtons({ reset, mutateIsPending }) {
   function handleResetForm() {
     reset();
   }
   return (
     <section className={baseClasses.section}>
-      <Button isTypeInverse htmlType="submit">
+      <Button disabled={mutateIsPending} isTypeInverse htmlType="submit">
         Save Changes
         <IconDoutone size={18} Icon={CheckReadIcon} isTypeInverse />
       </Button>
 
-      <Button onClick={handleResetForm} htmlType="button" isTypeInverse>
+      <Button
+        disabled={mutateIsPending}
+        onClick={handleResetForm}
+        htmlType="button"
+        isTypeInverse
+      >
         Cancel
         <IconDoutone size={18} Icon={CloseCircleIcon} isTypeInverse />
       </Button>

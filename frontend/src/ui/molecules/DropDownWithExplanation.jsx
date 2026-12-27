@@ -18,9 +18,21 @@ const tempOptions = [
 ];
 
 const baseClasses = {
+  div: `
+  flex flex-row
+  items-center justify-between
+  w-full
+  px-2
+  `,
+
   p: `
   dark:text-primary-100
   text-secondary-500
+  `,
+
+  button: `
+  disabled:ring-1 
+  disabled:ring-accent-100
   `,
 };
 
@@ -32,6 +44,7 @@ function DropDownWithExplanation({
   token = "md",
   value,
   onChange,
+  mutateIsPending,
 }) {
   //For making the dropdown name usable
   const normalizedName = dropDownName.trim().toLowerCase().replace(/\s+/g, "_");
@@ -40,14 +53,7 @@ function DropDownWithExplanation({
   const selectedToken = tokens[token] ?? tokens.md;
 
   return (
-    <div
-      className="
-        flex flex-row
-        items-center justify-between
-        w-full
-        px-2
-      "
-    >
+    <div className={baseClasses.div}>
       <p
         className={`
           ${baseClasses.p}
@@ -59,10 +65,9 @@ function DropDownWithExplanation({
       <DropDown optionValue={value} setOptionValue={onChange}>
         <DropDown.DropDownButton opens={normalizedName}>
           <Button
+            disabled={mutateIsPending}
             isTypeInverse
-            className="
-              disabled:ring-1 disabled:ring-accent-100
-            "
+            className={baseClasses.button}
           >
             {dropDownName}
             <AnimatedIcon position="right" token={token} />

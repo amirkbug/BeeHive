@@ -2,6 +2,7 @@ import Button from "../../ui/molecules/Button";
 import IconDoutone from "../../ui/atoms/IconDoutone";
 
 import { NavLink } from "react-router-dom";
+import { useGetKpis } from "../../features/dashboard/utils/useGetKpis";
 import {
   SettingsMinimalisticIcon,
   BellIcon,
@@ -30,7 +31,7 @@ const tempNavigationButtonsContent = [
     end: false,
   },
   {
-    to: "kpi-management/1",
+    to: "kpi-management/",
     icon: ChartSquareIcon,
     content: "KPI Management",
     end: false,
@@ -67,19 +68,39 @@ const baseClasses = {
 };
 
 function NavigationButtons() {
-  return tempNavigationButtonsContent.map((content) => (
-    <NavLink
-      key={content.content}
-      className={baseClasses.navLink}
-      to={content.to}
-      end={content.end}
-    >
-      <Button isTypeInverse className={baseClasses.button} token="lg">
-        <IconDoutone isTypeInverse Icon={content.icon} size={20} />
-        {content.content}
-      </Button>
-    </NavLink>
-  ));
+  const { data: kpis, isPending } = useGetKpis();
+
+  const firstKpiId = kpis?.[0]?.id;
+
+  return tempNavigationButtonsContent.map((content) => {
+    const to =
+      content.content === "KPI Management"
+        ? firstKpiId
+          ? `kpi-management/${firstKpiId}`
+          : "#"
+        : content.to;
+
+    return (
+      <NavLink
+        key={content.content}
+        className={baseClasses.navLink}
+        to={to}
+        end={content.end}
+      >
+        <Button
+          isTypeInverse
+          className={baseClasses.button}
+          token="lg"
+          disabled={
+            content.content === "KPI Management" && (isPending || !firstKpiId)
+          }
+        >
+          <IconDoutone isTypeInverse Icon={content.icon} size={20} />
+          {content.content}
+        </Button>
+      </NavLink>
+    );
+  });
 }
 
 export default NavigationButtons;

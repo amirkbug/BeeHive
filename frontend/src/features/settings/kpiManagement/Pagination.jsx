@@ -18,17 +18,17 @@ const baseClasses = {
   `,
 };
 
-function Pagination() {
+function Pagination({ kpisIds }) {
   return (
     <section className={baseClasses.section}>
-      {[1, 2, 3].map((id) => (
+      {kpisIds.map((id, i) => (
         <NavLink
           key={id}
           to={`/app/settings/kpi-management/${id}`}
           className={baseClasses.navLink}
         >
           <ToggleButton isReverse className={baseClasses.button}>
-            {id}
+            {i + 1}
           </ToggleButton>
         </NavLink>
       ))}

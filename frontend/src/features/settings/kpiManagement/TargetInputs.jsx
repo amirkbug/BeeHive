@@ -8,7 +8,7 @@ const baseClasses = {
   `,
 };
 
-function TargetInputs({ contents, errors, register }) {
+function TargetInputs({ contents, errors, register, mutateIsPending }) {
   return (
     <div className={baseClasses.div}>
       {contents.map((content) => (
@@ -24,6 +24,7 @@ function TargetInputs({ contents, errors, register }) {
           </InputContainer.InputTxt>
 
           <InputContainer.Input
+            disabled={mutateIsPending}
             LeftIcon={null}
             placeholderText="e.g. 36,000"
             type="number"
