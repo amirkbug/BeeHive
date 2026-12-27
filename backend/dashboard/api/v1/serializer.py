@@ -13,7 +13,7 @@ class KpisSerializer(serializers.ModelSerializer):
 
     class Meta:
         model = Kpis
-        fields = ["title","icon","trend_direction","number_format","kpi_caption","targets","data_source"]
+        fields = ["id","title","icon","trend_direction","number_format","kpi_caption","targets","data_source"]
 
 
     def __init__(self, *args , **kwargs):
