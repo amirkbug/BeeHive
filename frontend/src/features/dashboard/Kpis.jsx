@@ -12,6 +12,8 @@ import {
 } from "./utils/kpiHelpers";
 import { useSearchParams } from "react-router-dom";
 import { useGetCustomizations } from "../settings/customazation/utils/useGetCustomizations";
+import { useGetKpis } from "./utils/useGetKpis";
+import { useGetDataSources } from "../data/utils/useGetDataSources";
 
 const baseClasses = {
   section: `
@@ -28,17 +30,41 @@ const baseClasses = {
 
 function Kpis() {
   const [searchParams] = useSearchParams();
-  const targetPeriod = searchParams.get("period") || "weekly";
+  const selectedPeriod = searchParams.get("period") || "weekly";
 
-  const kpiContents = useSelector((state) => state.settings.kpiContents);
+  const {
+    data: kpiSettings,
+    isPending: isKpisLoading,
+    error: kpisError,
+  } = useGetKpis();
 
-  const { data, isPending, error } = useGetCustomizations();
+  const {
+    data: availableDataSources,
+    isPending: isDataSourcesLoading,
+    error: dataSourcesError,
+  } = useGetDataSources();
 
-  if (isPending) {
+  const {
+    data: customizations,
+    isPending: isCustomizationsLoading,
+    error: customizationsError,
+  } = useGetCustomizations();
+
+  if (isCustomizationsLoading || isKpisLoading || isDataSourcesLoading) {
     return <InnerLoading />;
   }
 
-  if (error || !data) {
+  if (dataSourcesError) {
+    return (
+      <NoData message="Unable to load KPI data sources. Please try again." />
+    );
+  }
+
+  if (kpisError) {
+    return <NoData message="Unable to load KPI settings. Please try again." />;
+  }
+
+  if (customizationsError) {
     return (
       <NoData message="Unable to load KPI customizations. Please try again." />
     );
@@ -46,23 +72,33 @@ function Kpis() {
 
   return (
     <section className={baseClasses.section}>
-      {kpiContents.map((kpi) => {
-        const target = kpi.targets[targetPeriod];
-        const value = kpiNumberBaseOnDataSource(kpi.dataSource);
-        const progress = chartValue(target, value, kpi.trendDirection);
+      {kpiSettings.map((kpi) => {
+        const targetValue = kpi.targets[selectedPeriod];
+
+        const dataSourceValue =
+          availableDataSources.find(
+            (dataSource) => dataSource.id === kpi.data_source,
+          )?.current_amount || 0;
+
+        const progressValue = chartValue(
+          targetValue,
+          dataSourceValue,
+          kpi.trend_direction,
+        );
+
         const kpiIcon = kpiIconName(kpi.icon);
 
         return (
           <Kpi
-            colors={data.kpi_colors}
             key={kpi.id}
-            chartValue={progress}
+            colors={customizations.kpi_colors}
+            chartValue={progressValue}
             token="md"
-            kpiType={getKpiType(progress)}
+            kpiType={getKpiType(progressValue)}
             KpiIconName={kpiIcon}
             SubTxtIcon={null}
             title={kpi.title}
-            number={formatKpiNumber(value, kpi.numberFormat)}
+            number={formatKpiNumber(dataSourceValue, kpi.numberFormat)}
             subtxt={kpi.kpiCaption}
           />
         );
