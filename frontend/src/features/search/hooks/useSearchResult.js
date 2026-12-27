@@ -1,10 +1,12 @@
 import Fuse from "fuse.js";
-import { useSelector } from "react-redux";
 import { getSearchRegistryData } from "../utils/searchRegistry";
+import { useGetDataSources } from "../../data/utils/useGetDataSources";
 
 export function useSearchResults(search) {
-  const { data } = useSelector((state) => state.data);
-  const searchRegistryData = getSearchRegistryData(data);
+  const { data, isPending, error } = useGetDataSources();
+  const searchRegistryData = getSearchRegistryData(
+    isPending || error ? [] : data,
+  );
 
   const fuse = new Fuse(searchRegistryData, {
     includeScore: true,
