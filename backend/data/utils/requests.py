@@ -1,4 +1,3 @@
-
 from django.core.cache import cache
 
 from ..providers.shopify.client import get_shopify_data
@@ -8,20 +7,15 @@ from ..providers.salesforce.client import get_salesforce_data
 from ..providers.postgresql.client import get_postgresql_data
 from ..providers.custom_api.client import get_custom_api_data
 
-
 SYNC_FREQUENCY_SECONDS = {
-    "every_hour": 1,
+    "every_hour": 3600,
     "every_6_hours": 21600,
     "daily": 86400,
 }
 
 
 def RequestToDataSource(
-    provider_type,
-    config,
-    data_source_id,
-    user_id,
-    sync_frequency
+    provider_type, config, data_source_id, user_id, sync_frequency
 ):
 
     cache_key = f"datasource:{user_id}:{data_source_id}"

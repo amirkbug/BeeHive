@@ -1,5 +1,7 @@
 from faker import Faker
+
 fake = Faker()
+
 
 def default_kpi_colors():
     return {
@@ -19,8 +21,9 @@ def default_charts_colors():
         "accent": "#F2B41CCC",
     }
 
+
 def default_username():
     return f"{fake.name().replace(" ", "")}"
-    
+
 
 default_username()

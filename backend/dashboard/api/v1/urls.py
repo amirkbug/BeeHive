@@ -1,5 +1,5 @@
 from django.urls import path
-from .views import KpisApiView , ListKpisView
+from .views import KpisApiView, ListKpisView
 
 urlpatterns = [
     path("kpis/", ListKpisView.as_view(), name="kpis-list"),

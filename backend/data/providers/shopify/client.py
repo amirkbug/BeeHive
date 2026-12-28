@@ -1,4 +1,3 @@
-
 import requests
 
 
@@ -84,13 +83,15 @@ def get_shopify_data(config, reverse=False):
         order_data = result["data"]["orders"]
 
         for order in order_data["nodes"]:
-            orders.append({
-                "id": order["id"],
-                "date": order["createdAt"],
-                "amount": float(
-                    order["totalPriceSet"]["shopMoney"]["amount"]
-                ),
-            })
+            orders.append(
+                {
+                    "id": order["id"],
+                    "date": order["createdAt"],
+                    "amount": float(
+                        order["totalPriceSet"]["shopMoney"]["amount"]
+                    ),
+                }
+            )
 
         page_info = order_data["pageInfo"]
         has_next_page = page_info["hasNextPage"]

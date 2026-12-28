@@ -6,12 +6,15 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('dashboard', '0003_alter_kpis_icon_alter_kpis_kpi_caption_and_more'),
+        (
+            "dashboard",
+            "0003_alter_kpis_icon_alter_kpis_kpi_caption_and_more",
+        ),
     ]
 
     operations = [
         migrations.AlterModelOptions(
-            name='kpis',
-            options={'ordering': ('created_at',)},
+            name="kpis",
+            options={"ordering": ("created_at",)},
         ),
     ]

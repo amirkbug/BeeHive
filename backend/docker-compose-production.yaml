@@ -1,0 +1,61 @@
+
+services:
+  db:
+    image: postgres:17-alpine
+    container_name: beehive-db
+    restart: always
+    environment:
+      POSTGRES_DB: ${DB_NAME}
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${DB_USER} -d ${DB_NAME}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build: .
+    container_name: beehive-backend
+    restart: always
+    command: gunicorn core.wsgi:application --bind 0.0.0.0:8000
+    env_file:
+      - .env
+    expose:
+      - "8000"
+    volumes:
+      - media-data:/core/media
+      - static-data:/core/staticfiles
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_started
+
+  nginx:
+    image: nginx:alpine
+    container_name: beehive-nginx
+    restart: always
+    ports:
+      - "80:80"
+    volumes:
+      - ./default.conf:/etc/nginx/conf.d/default.conf:ro
+      - media-data:/var/www/media:ro
+      - static-data:/var/www/static:ro
+    depends_on:
+      - backend
+
+  redis:
+    image: redis:7-alpine
+    container_name: beehive-redis
+    restart: always
+    volumes:
+      - redis-data:/data
+
+volumes:
+  postgres-data:
+  redis-data:
+  media-data:
+  static-data:

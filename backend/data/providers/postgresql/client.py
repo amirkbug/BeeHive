@@ -1,4 +1,3 @@
-
 import psycopg
 from psycopg import sql
 
@@ -38,8 +37,12 @@ def get_postgresql_data(config):
             return [
                 {
                     "id": row[0],
-                    "amount": float(row[1]) if row[1] is not None else None,
-                    "date": row[2].isoformat() if row[2] is not None else None,
+                    "amount": (
+                        float(row[1]) if row[1] is not None else None
+                    ),
+                    "date": (
+                        row[2].isoformat() if row[2] is not None else None
+                    ),
                 }
                 for row in rows
             ]

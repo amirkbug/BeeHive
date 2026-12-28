@@ -22,8 +22,6 @@ jsonschema-specifications==2025.9.1
 Markdown==3.11.4
 packaging==26.4
 pillow==13.0.0
-psycopg==3.3.10
-psycopg-binary==3.3.10
 pycparser==3.12
 PyJWT==2.15.1
 python-dateutil==4.0.0
@@ -40,3 +38,6 @@ typing_extensions==4.16.0
 tzdata==2026.6
 uritemplate==4.2.0
 urllib3==2.8.0
+gunicorn
+black
+psycopg[binary]==3.3.11

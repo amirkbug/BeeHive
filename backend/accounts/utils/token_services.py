@@ -13,6 +13,7 @@ def set_refresh_cookie(response, refresh_token):
         path="/api/v1/accounts/",
     )
 
+
 def delete_refresh_cookie(response):
     response.delete_cookie(
         key=settings.REFRESH_COOKIE_NAME,

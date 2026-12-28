@@ -3,7 +3,6 @@ import json
 from cryptography.fernet import Fernet
 from django.conf import settings
 
-
 fernet = Fernet(settings.DATA_SOURCE_ENCRYPTION_KEY.encode())
 
 

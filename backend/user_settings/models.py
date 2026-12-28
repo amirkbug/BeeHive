@@ -2,22 +2,24 @@ from django.db import models
 from django.contrib.auth import get_user_model
 from django.core.validators import RegexValidator
 
-from .utils.choices_lists import LANGUAGE , SYNC_FREQUENCY , CUSTOMIZATION_PRESET
+from .utils.choices_lists import (
+    LANGUAGE,
+    SYNC_FREQUENCY,
+    CUSTOMIZATION_PRESET,
+)
 
 from .utils.defaults import (
-    default_charts_colors ,
-    default_kpi_colors ,
-    default_username
-    )
+    default_charts_colors,
+    default_kpi_colors,
+    default_username,
+)
 
 User = get_user_model()
 
 
 class SettingsGeneral(models.Model):
     user = models.OneToOneField(
-        User,
-        on_delete=models.CASCADE,
-        related_name="general_settings"
+        User, on_delete=models.CASCADE, related_name="general_settings"
     )
 
     hex_color_validator = RegexValidator(
@@ -25,13 +27,23 @@ class SettingsGeneral(models.Model):
         message="Enter a valid HEXA color, eg. #DEC9AEFF",
     )
 
-    username = models.CharField(max_length=50 , default=default_username)
-    profile_pic = models.ImageField(upload_to="trainer", default="default.jpg")
-    background_color = models.CharField(default="#E7D7B5" , max_length=9, validators=[hex_color_validator])
+    username = models.CharField(max_length=50, default=default_username)
+    profile_pic = models.ImageField(
+        upload_to="user_profile_pics/", default="default.jpg"
+    )
+    background_color = models.CharField(
+        default="#E7D7B5", max_length=9, validators=[hex_color_validator]
+    )
     is_light_mode = models.BooleanField(default=True)
-    sync_frequency = models.CharField(max_length=50 , default="every_hour" , choices=SYNC_FREQUENCY)
-    customization_preset = models.CharField(max_length=100 , default="default" , choices=CUSTOMIZATION_PRESET)
-    language = models.CharField(max_length=50 , default="english" , choices=LANGUAGE)
+    sync_frequency = models.CharField(
+        max_length=50, default="every_hour", choices=SYNC_FREQUENCY
+    )
+    customization_preset = models.CharField(
+        max_length=100, default="default", choices=CUSTOMIZATION_PRESET
+    )
+    language = models.CharField(
+        max_length=50, default="english", choices=LANGUAGE
+    )
 
     created_at = models.DateTimeField(auto_now_add=True)
     updated_at = models.DateTimeField(auto_now=True)
@@ -45,9 +57,7 @@ class SettingsGeneral(models.Model):
 
 class SettingsCustomization(models.Model):
     user = models.OneToOneField(
-        User,
-        on_delete=models.CASCADE,
-        related_name="customization"
+        User, on_delete=models.CASCADE, related_name="customization"
     )
 
     kpi_colors = models.JSONField(default=default_kpi_colors)
@@ -67,7 +77,7 @@ class SettingsNotifications(models.Model):
     user = models.OneToOneField(
         User,
         on_delete=models.CASCADE,
-        related_name="notification_settings"
+        related_name="notification_settings",
     )
 
     # Email

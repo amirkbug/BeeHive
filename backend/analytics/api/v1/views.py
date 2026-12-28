@@ -7,6 +7,8 @@ from rest_framework.generics import RetrieveAPIView
 from rest_framework.permissions import IsAuthenticated
 from rest_framework import status
 
+from .serializer import ChosenDataSourceResponseSerializer
+
 from data.utils.requests import RequestToDataSource
 from data.utils.date_filtering import (
     get_date_range,
@@ -16,9 +18,13 @@ from data.utils.date_filtering import (
 
 class GetChosenDataSourceData(RetrieveAPIView):
     permission_classes = [IsAuthenticated]
+    serializer_class = ChosenDataSourceResponseSerializer
     lookup_field = "pk"
 
     def get_queryset(self):
+        if getattr(self, "swagger_fake_view", False):
+            return DataSources.objects.none()
+
         return DataSources.objects.filter(user=self.request.user)
 
     def get(self, request, *args, **kwargs):
@@ -37,12 +43,14 @@ class GetChosenDataSourceData(RetrieveAPIView):
 
         try:
             current_date_start, current_date_end = get_date_range(period)
-            previous_date_start, previous_date_end = get_previous_date_range(period)
+            previous_date_start, previous_date_end = (
+                get_previous_date_range(period)
+            )
 
         except ValueError:
             return Response(
                 {"message": "Invalid period"},
-                status=status.HTTP_400_BAD_REQUEST
+                status=status.HTTP_400_BAD_REQUEST,
             )
 
         # Get provider config
@@ -54,18 +62,20 @@ class GetChosenDataSourceData(RetrieveAPIView):
             config=config,
             data_source_id=chosen_data_source.id,
             user_id=user.id,
-            sync_frequency=sync_frequency
+            sync_frequency=sync_frequency,
         )
 
         # Handle provider error
         if result["status"] == "error":
-            return Response({
-                "id": chosen_data_source.id,
-                "name": chosen_data_source.name,
-                "provider_type": chosen_data_source.provider_type,
-                "icon_name": chosen_data_source.icon_name,
-                "data": result,
-            })
+            return Response(
+                {
+                    "id": chosen_data_source.id,
+                    "name": chosen_data_source.name,
+                    "provider_type": chosen_data_source.provider_type,
+                    "icon_name": chosen_data_source.icon_name,
+                    "data": result,
+                }
+            )
 
         # Filter provider data
         all_data = result["data"]
@@ -86,14 +96,16 @@ class GetChosenDataSourceData(RetrieveAPIView):
             elif previous_date_start <= data_date <= previous_date_end:
                 previous_data.append(data)
 
-        return Response({
-            "id": chosen_data_source.id,
-            "name": chosen_data_source.name,
-            "provider_type": chosen_data_source.provider_type,
-            "icon_name": chosen_data_source.icon_name,
-            "data": {
-                "status": "success",
-                "current": current_data,
-                "previous": previous_data,
-            },
-        })
+        return Response(
+            {
+                "id": chosen_data_source.id,
+                "name": chosen_data_source.name,
+                "provider_type": chosen_data_source.provider_type,
+                "icon_name": chosen_data_source.icon_name,
+                "data": {
+                    "status": "success",
+                    "current": current_data,
+                    "previous": previous_data,
+                },
+            }
+        )

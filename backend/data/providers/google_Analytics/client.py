@@ -1,6 +1,4 @@
-
 import requests
-
 
 BASE_URL = "https://analyticsdata.googleapis.com/v1beta"
 TOKEN_URL = "https://oauth2.googleapis.com/token"

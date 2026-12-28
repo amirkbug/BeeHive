@@ -7,13 +7,25 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('user_settings', '0002_alter_settingsgeneral_customization_preset_and_more'),
+        (
+            "user_settings",
+            "0002_alter_settingsgeneral_customization_preset_and_more",
+        ),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='settingsgeneral',
-            name='background_color',
-            field=models.CharField(default='#E7D7B5', max_length=9, validators=[django.core.validators.RegexValidator(message='Enter a valid HEXA color, eg. #DEC9AEFF', regex='^#([0-9A-Fa-f]{8})$')]),
+            model_name="settingsgeneral",
+            name="background_color",
+            field=models.CharField(
+                default="#E7D7B5",
+                max_length=9,
+                validators=[
+                    django.core.validators.RegexValidator(
+                        message="Enter a valid HEXA color, eg. #DEC9AEFF",
+                        regex="^#([0-9A-Fa-f]{8})$",
+                    )
+                ],
+            ),
         ),
     ]

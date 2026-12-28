@@ -1,7 +1,5 @@
-
 import requests
 from datetime import datetime
-
 
 DATE_FORMATS = (
     "%Y-%m-%d",
@@ -21,10 +19,7 @@ def normalize_date(value):
 
     for date_format in DATE_FORMATS:
         try:
-            return datetime.strptime(
-                value,
-                date_format
-            ).date().isoformat()
+            return datetime.strptime(value, date_format).date().isoformat()
 
         except ValueError:
             continue
@@ -66,9 +61,7 @@ def normalize_record(item, mapping):
         "id": str(record_id),
         "date": normalize_date(record_date),
         "amount": (
-            float(record_amount)
-            if record_amount is not None
-            else None
+            float(record_amount) if record_amount is not None else None
         ),
     }
 
@@ -80,10 +73,8 @@ def get_custom_api_data(config):
 
     response = requests.get(
         config["api_endpoint"],
-        headers={
-            "X-API-Key": config["api_key"]
-        },
-        timeout=30
+        headers={"X-API-Key": config["api_key"]},
+        timeout=30,
     )
 
     response.raise_for_status()
@@ -93,7 +84,4 @@ def get_custom_api_data(config):
     if not isinstance(data, list):
         raise ValueError("API response must be a list")
 
-    return [
-        normalize_record(item, mapping)
-        for item in data
-    ]
+    return [normalize_record(item, mapping) for item in data]

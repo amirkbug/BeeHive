@@ -10,15 +10,14 @@ from .serializer import (
     SettingsGeneralSerializer,
     SettingsCustomizationSerializer,
     SettingsNotificationsSerializer,
-    )
-    
+)
+
 
 from user_settings.models import (
     SettingsGeneral,
     SettingsCustomization,
-    SettingsNotifications
+    SettingsNotifications,
 )
-
 
 # @api_view(["GET","PATCH"])
 # @permission_classes([IsAuthenticated])
@@ -28,7 +27,7 @@ from user_settings.models import (
 #         serializer = SettingsGeneralSerializer(settings)
 #         return Response(serializer.data , status=status.HTTP_200_OK)
 #     elif request.method == "PATCH":
-#         serializer = SettingsGeneralSerializer(settings, data=request.data , partial=True) 
+#         serializer = SettingsGeneralSerializer(settings, data=request.data , partial=True)
 #         serializer.is_valid(raise_exception=True)
 #         serializer.save()
 #         return Response(serializer.data , status=status.HTTP_200_OK)
@@ -40,10 +39,8 @@ class GeneralSettingsView(RetrieveUpdateAPIView):
     permission_classes = [IsAuthenticated]
 
     def get_object(self):
-        return get_object_or_404(
-            SettingsGeneral,
-            user=self.request.user
-        )
+        return get_object_or_404(SettingsGeneral, user=self.request.user)
+
 
 # @api_view(["GET","PATCH"])
 # @permission_classes([IsAuthenticated])
@@ -52,22 +49,21 @@ class GeneralSettingsView(RetrieveUpdateAPIView):
 #     if request.method == "GET":
 #         serializer = SettingsCustomizationSerializer(settings)
 #         return Response(serializer.data , status=status.HTTP_200_OK)
-    
+
 #     elif request.method == "PATCH":
 #         serializer = SettingsCustomizationSerializer(settings , data=request.data , partial=True)
 #         serializer.is_valid(raise_exception=True)
 #         serializer.save()
 #         return Response(serializer.data , status=status.HTTP_200_OK)
 
+
 class CustomizationSettingsView(RetrieveUpdateAPIView):
     permission_classes = [IsAuthenticated]
     serializer_class = SettingsCustomizationSerializer
 
-
     def get_object(self):
         return get_object_or_404(
-            SettingsCustomization,
-            user=self.request.user
+            SettingsCustomization, user=self.request.user
         )
 
 
@@ -75,29 +71,24 @@ class CustomizationSettingsView(RetrieveUpdateAPIView):
 # @permission_classes([IsAuthenticated])
 # def notification_settings(request):
 
-    # settings = get_object_or_404(SettingsNotifications,user=request.user)
+# settings = get_object_or_404(SettingsNotifications,user=request.user)
 
-    # if request.method == "GET":
-    #     serializer = SettingsNotificationsSerializer(settings)
-    #     return Response(serializer.data,status=status.HTTP_200_OK)
+# if request.method == "GET":
+#     serializer = SettingsNotificationsSerializer(settings)
+#     return Response(serializer.data,status=status.HTTP_200_OK)
 
-    # elif request.method == "PATCH":
-    #     serializer = SettingsNotificationsSerializer(settings,data=request.data,partial=True)
-    #     serializer.is_valid(raise_exception=True)
-    #     serializer.save()
-    #     return Response(serializer.data,status=status.HTTP_200_OK)
+# elif request.method == "PATCH":
+#     serializer = SettingsNotificationsSerializer(settings,data=request.data,partial=True)
+#     serializer.is_valid(raise_exception=True)
+#     serializer.save()
+#     return Response(serializer.data,status=status.HTTP_200_OK)
+
 
 class NotificationSettingsView(RetrieveUpdateAPIView):
     permission_classes = [IsVerified]
     serializer_class = SettingsNotificationsSerializer
 
-    
-
     def get_object(self):
         return get_object_or_404(
-            SettingsNotifications,
-            user=self.request.user
+            SettingsNotifications, user=self.request.user
         )
-        
-
-

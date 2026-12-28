@@ -16,3 +16,15 @@ class DataSourcesSerializer(serializers.ModelSerializer):
         validated_data["provider_config"] = encrypt_config(config)
         validated_data["user"] = self.context["request"].user
         return super().create(validated_data)
+
+
+class DataSourceResultSerializer(serializers.Serializer):
+    id = serializers.IntegerField()
+    name = serializers.CharField()
+    provider_type = serializers.CharField()
+    icon_name = serializers.CharField()
+    weekly_profit = serializers.FloatField(required=False)
+    monthly_profit = serializers.FloatField(required=False)
+    yearly_profit = serializers.FloatField(required=False)
+    current_amount = serializers.FloatField(required=False)
+    data = serializers.DictField()

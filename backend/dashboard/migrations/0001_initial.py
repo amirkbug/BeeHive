@@ -10,25 +10,86 @@ class Migration(migrations.Migration):
     initial = True
 
     dependencies = [
-        ('data', '0002_alter_datasources_options'),
+        ("data", "0002_alter_datasources_options"),
         migrations.swappable_dependency(settings.AUTH_USER_MODEL),
     ]
 
     operations = [
         migrations.CreateModel(
-            name='Kpis',
+            name="Kpis",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('title', models.CharField(max_length=150)),
-                ('icon', models.CharField(choices=[('wallet-money', 'WalletMoneyIcon'), ('graph-up', 'GraphUpIcon'), ('users-group-rounded', 'UsersGroupRoundedIcon'), ('cart-large', 'CartLargeIcon'), ('target', 'TargetIcon'), ('database', 'DatabaseIcon')], max_length=100)),
-                ('trend_direction', models.CharField(choices=[('lower_is_better', '📉 Lower is Better'), ('higher_is_better', '📈 Higher is Better')], max_length=50)),
-                ('number_format', models.CharField(choices=[('currency', '💵 Currency ($2,323)'), ('number', '🔢 Number (2,323)'), ('compact', '📈 Compact (2.3K)'), ('decimal', '➗ Decimal (2,323.45)')], max_length=50)),
-                ('kpi_caption', models.CharField(blank=True, max_length=255)),
-                ('targets', models.JSONField(blank=True, default=dict)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('data_source', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='kpi', to='data.datasources')),
-                ('user', models.ForeignKey(on_delete=django.db.models.deletion.CASCADE, related_name='kpis', to=settings.AUTH_USER_MODEL)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                ("title", models.CharField(max_length=150)),
+                (
+                    "icon",
+                    models.CharField(
+                        choices=[
+                            ("wallet-money", "WalletMoneyIcon"),
+                            ("graph-up", "GraphUpIcon"),
+                            (
+                                "users-group-rounded",
+                                "UsersGroupRoundedIcon",
+                            ),
+                            ("cart-large", "CartLargeIcon"),
+                            ("target", "TargetIcon"),
+                            ("database", "DatabaseIcon"),
+                        ],
+                        max_length=100,
+                    ),
+                ),
+                (
+                    "trend_direction",
+                    models.CharField(
+                        choices=[
+                            ("lower_is_better", "📉 Lower is Better"),
+                            ("higher_is_better", "📈 Higher is Better"),
+                        ],
+                        max_length=50,
+                    ),
+                ),
+                (
+                    "number_format",
+                    models.CharField(
+                        choices=[
+                            ("currency", "💵 Currency ($2,323)"),
+                            ("number", "🔢 Number (2,323)"),
+                            ("compact", "📈 Compact (2.3K)"),
+                            ("decimal", "➗ Decimal (2,323.45)"),
+                        ],
+                        max_length=50,
+                    ),
+                ),
+                (
+                    "kpi_caption",
+                    models.CharField(blank=True, max_length=255),
+                ),
+                ("targets", models.JSONField(blank=True, default=dict)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                (
+                    "data_source",
+                    models.OneToOneField(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="kpi",
+                        to="data.datasources",
+                    ),
+                ),
+                (
+                    "user",
+                    models.ForeignKey(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="kpis",
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
             ],
         ),
     ]

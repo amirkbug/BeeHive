@@ -7,14 +7,20 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('dashboard', '0001_initial'),
-        ('data', '0002_alter_datasources_options'),
+        ("dashboard", "0001_initial"),
+        ("data", "0002_alter_datasources_options"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='kpis',
-            name='data_source',
-            field=models.OneToOneField(blank=True, null=True, on_delete=django.db.models.deletion.SET_NULL, related_name='kpi', to='data.datasources'),
+            model_name="kpis",
+            name="data_source",
+            field=models.OneToOneField(
+                blank=True,
+                null=True,
+                on_delete=django.db.models.deletion.SET_NULL,
+                related_name="kpi",
+                to="data.datasources",
+            ),
         ),
     ]

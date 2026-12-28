@@ -17,65 +17,169 @@ class Migration(migrations.Migration):
 
     operations = [
         migrations.CreateModel(
-            name='SettingsCustomization',
+            name="SettingsCustomization",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('kpi_colors', models.JSONField(default=user_settings.utils.defaults.default_kpi_colors)),
-                ('charts_colors', models.JSONField(default=user_settings.utils.defaults.default_charts_colors)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('user', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='customization', to=settings.AUTH_USER_MODEL)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "kpi_colors",
+                    models.JSONField(
+                        default=user_settings.utils.defaults.default_kpi_colors
+                    ),
+                ),
+                (
+                    "charts_colors",
+                    models.JSONField(
+                        default=user_settings.utils.defaults.default_charts_colors
+                    ),
+                ),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                (
+                    "user",
+                    models.OneToOneField(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="customization",
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
             ],
             options={
-                'ordering': ('created_at',),
+                "ordering": ("created_at",),
             },
         ),
         migrations.CreateModel(
-            name='SettingsGeneral',
+            name="SettingsGeneral",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('username', models.CharField(default=user_settings.utils.defaults.default_username, max_length=50)),
-                ('profile_pic', models.ImageField(default='default.jpg', upload_to='trainer')),
-                ('background_color', colorfield.fields.ColorField(default='#E7D7B5', image_field=None, max_length=25, samples=None)),
-                ('is_light_mode', models.BooleanField(default=True)),
-                ('sync_frequency', models.CharField(default='every_hour', max_length=50)),
-                ('customization_preset', models.CharField(default='default', max_length=100)),
-                ('language', models.CharField(default='english', max_length=50)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('user', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='general_settings', to=settings.AUTH_USER_MODEL)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "username",
+                    models.CharField(
+                        default=user_settings.utils.defaults.default_username,
+                        max_length=50,
+                    ),
+                ),
+                (
+                    "profile_pic",
+                    models.ImageField(
+                        default="default.jpg", upload_to="trainer"
+                    ),
+                ),
+                (
+                    "background_color",
+                    colorfield.fields.ColorField(
+                        default="#E7D7B5",
+                        image_field=None,
+                        max_length=25,
+                        samples=None,
+                    ),
+                ),
+                ("is_light_mode", models.BooleanField(default=True)),
+                (
+                    "sync_frequency",
+                    models.CharField(default="every_hour", max_length=50),
+                ),
+                (
+                    "customization_preset",
+                    models.CharField(default="default", max_length=100),
+                ),
+                (
+                    "language",
+                    models.CharField(default="english", max_length=50),
+                ),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                (
+                    "user",
+                    models.OneToOneField(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="general_settings",
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
             ],
             options={
-                'ordering': ('created_at',),
+                "ordering": ("created_at",),
             },
         ),
         migrations.CreateModel(
-            name='SettingsNotifications',
+            name="SettingsNotifications",
             fields=[
-                ('id', models.BigAutoField(auto_created=True, primary_key=True, serialize=False, verbose_name='ID')),
-                ('receive_email_notifications', models.BooleanField(default=True)),
-                ('weekly_summary_report', models.BooleanField(default=True)),
-                ('monthly_analytics_report', models.BooleanField(default=True)),
-                ('product_updates', models.BooleanField(default=True)),
-                ('security_alerts', models.BooleanField(default=True)),
-                ('kpi_updates', models.BooleanField(default=True)),
-                ('data_import_completed', models.BooleanField(default=True)),
-                ('data_export_completed', models.BooleanField(default=True)),
-                ('system_announcements', models.BooleanField(default=True)),
-                ('error_notifications', models.BooleanField(default=True)),
-                ('daily_report', models.BooleanField(default=True)),
-                ('weekly_report', models.BooleanField(default=True)),
-                ('monthly_report', models.BooleanField(default=True)),
-                ('failed_data_sync', models.BooleanField(default=True)),
-                ('missing_data', models.BooleanField(default=True)),
-                ('account_security_alerts', models.BooleanField(default=True)),
-                ('unusual_kpi_changes', models.BooleanField(default=True)),
-                ('created_at', models.DateTimeField(auto_now_add=True)),
-                ('updated_at', models.DateTimeField(auto_now=True)),
-                ('user', models.OneToOneField(on_delete=django.db.models.deletion.CASCADE, related_name='notification_settings', to=settings.AUTH_USER_MODEL)),
+                (
+                    "id",
+                    models.BigAutoField(
+                        auto_created=True,
+                        primary_key=True,
+                        serialize=False,
+                        verbose_name="ID",
+                    ),
+                ),
+                (
+                    "receive_email_notifications",
+                    models.BooleanField(default=True),
+                ),
+                (
+                    "weekly_summary_report",
+                    models.BooleanField(default=True),
+                ),
+                (
+                    "monthly_analytics_report",
+                    models.BooleanField(default=True),
+                ),
+                ("product_updates", models.BooleanField(default=True)),
+                ("security_alerts", models.BooleanField(default=True)),
+                ("kpi_updates", models.BooleanField(default=True)),
+                (
+                    "data_import_completed",
+                    models.BooleanField(default=True),
+                ),
+                (
+                    "data_export_completed",
+                    models.BooleanField(default=True),
+                ),
+                (
+                    "system_announcements",
+                    models.BooleanField(default=True),
+                ),
+                ("error_notifications", models.BooleanField(default=True)),
+                ("daily_report", models.BooleanField(default=True)),
+                ("weekly_report", models.BooleanField(default=True)),
+                ("monthly_report", models.BooleanField(default=True)),
+                ("failed_data_sync", models.BooleanField(default=True)),
+                ("missing_data", models.BooleanField(default=True)),
+                (
+                    "account_security_alerts",
+                    models.BooleanField(default=True),
+                ),
+                ("unusual_kpi_changes", models.BooleanField(default=True)),
+                ("created_at", models.DateTimeField(auto_now_add=True)),
+                ("updated_at", models.DateTimeField(auto_now=True)),
+                (
+                    "user",
+                    models.OneToOneField(
+                        on_delete=django.db.models.deletion.CASCADE,
+                        related_name="notification_settings",
+                        to=settings.AUTH_USER_MODEL,
+                    ),
+                ),
             ],
             options={
-                'ordering': ('created_at',),
+                "ordering": ("created_at",),
             },
         ),
     ]

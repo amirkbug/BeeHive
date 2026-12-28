@@ -1,6 +1,5 @@
 import requests
 
-
 BASE_URL = "https://api.hubapi.com"
 
 
@@ -41,11 +40,15 @@ def get_hubspot_data(config):
             amount = properties.get("amount")
             created_at = properties.get("createdate")
 
-            results.append({
-                "id": str(deal["id"]),
-                "date": created_at,
-                "amount": float(amount) if amount is not None else None,
-            })
+            results.append(
+                {
+                    "id": str(deal["id"]),
+                    "date": created_at,
+                    "amount": (
+                        float(amount) if amount is not None else None
+                    ),
+                }
+            )
 
         next_page = response_data.get("paging", {}).get("next")
 

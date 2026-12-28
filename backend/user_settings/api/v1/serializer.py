@@ -1,4 +1,3 @@
-
 from rest_framework import serializers
 from user_settings.models import (
     SettingsGeneral,
@@ -8,10 +7,7 @@ from user_settings.models import (
 
 
 class SettingsGeneralSerializer(serializers.ModelSerializer):
-    email = serializers.EmailField(
-        source="user.email",
-        read_only=True
-    )
+    email = serializers.EmailField(source="user.email", read_only=True)
 
     class Meta:
         model = SettingsGeneral

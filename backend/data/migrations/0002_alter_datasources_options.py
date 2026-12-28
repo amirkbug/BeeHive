@@ -6,12 +6,12 @@ from django.db import migrations
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('data', '0001_initial'),
+        ("data", "0001_initial"),
     ]
 
     operations = [
         migrations.AlterModelOptions(
-            name='datasources',
-            options={'ordering': ('created_at',)},
+            name="datasources",
+            options={"ordering": ("created_at",)},
         ),
     ]

@@ -6,23 +6,48 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('user_settings', '0001_initial'),
+        ("user_settings", "0001_initial"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='settingsgeneral',
-            name='customization_preset',
-            field=models.CharField(choices=[('default', 'Default'), ('ocean', 'Ocean'), ('forest', 'Forest'), ('sunset', 'Sunset')], default='default', max_length=100),
+            model_name="settingsgeneral",
+            name="customization_preset",
+            field=models.CharField(
+                choices=[
+                    ("default", "Default"),
+                    ("ocean", "Ocean"),
+                    ("forest", "Forest"),
+                    ("sunset", "Sunset"),
+                ],
+                default="default",
+                max_length=100,
+            ),
         ),
         migrations.AlterField(
-            model_name='settingsgeneral',
-            name='language',
-            field=models.CharField(choices=[('english', '🇬🇧 English'), ('french', '🇫🇷 French'), ('spanish', '🇪🇸 Spanish')], default='english', max_length=50),
+            model_name="settingsgeneral",
+            name="language",
+            field=models.CharField(
+                choices=[
+                    ("english", "🇬🇧 English"),
+                    ("french", "🇫🇷 French"),
+                    ("spanish", "🇪🇸 Spanish"),
+                ],
+                default="english",
+                max_length=50,
+            ),
         ),
         migrations.AlterField(
-            model_name='settingsgeneral',
-            name='sync_frequency',
-            field=models.CharField(choices=[('every_hour', 'Every hour'), ('every_6_hours', 'Every 6 hours'), ('every_day', 'Every day')], default='every_hour', max_length=50),
+            model_name="settingsgeneral",
+            name="sync_frequency",
+            field=models.CharField(
+                choices=[
+                    ("every_hour", "Every hour"),
+                    ("every_6_hours", "Every 6 hours"),
+                    ("every_day", "Every day"),
+                ],
+                default="every_hour",
+                max_length=50,
+            ),
         ),
     ]

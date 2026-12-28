@@ -1,4 +1,3 @@
-
 from django.core.exceptions import ValidationError
 from django.contrib.auth.password_validation import validate_password
 
@@ -33,9 +32,9 @@ class SignUpSerializer(serializers.ModelSerializer):
         password = validated_data.pop("password")
 
         return self.Meta.model.objects.create_user(
-            email=validated_data["email"],
-            password=password
+            email=validated_data["email"], password=password
         )
+
 
 class ChangePasswordSerializer(serializers.Serializer):
     old_password = serializers.CharField(write_only=True)
@@ -53,24 +52,28 @@ class ChangePasswordSerializer(serializers.Serializer):
         user = self.get_user()
 
         if not user.check_password(old_password):
-            raise serializers.ValidationError({
-                "old_password": "Your current password is incorrect."
-            })
+            raise serializers.ValidationError(
+                {"old_password": "Your current password is incorrect."}
+            )
 
         if password1 != password2:
-            raise serializers.ValidationError({
-                "password2": "The new passwords do not match."
-            })
+            raise serializers.ValidationError(
+                {"password2": "The new passwords do not match."}
+            )
 
         if password1 == old_password:
-            raise serializers.ValidationError({
-                "password1": "Your new password must be different from your current password."
-            })
+            raise serializers.ValidationError(
+                {
+                    "password1": "Your new password must be different from your current password."
+                }
+            )
 
         try:
             validate_password(password1, user=user)
         except ValidationError as e:
-            raise serializers.ValidationError({"password1": list(e.messages)})
+            raise serializers.ValidationError(
+                {"password1": list(e.messages)}
+            )
 
         return attrs
 
@@ -81,8 +84,10 @@ class ChangePasswordSerializer(serializers.Serializer):
 
         return user
 
+
 class ResetPasswordSerializer(serializers.Serializer):
     email = serializers.EmailField()
+
 
 class ResetPasswordDoneSerializer(serializers.Serializer):
     password1 = serializers.CharField(write_only=True)
@@ -93,16 +98,16 @@ class ResetPasswordDoneSerializer(serializers.Serializer):
         password2 = attrs["password2"]
 
         if password1 != password2:
-            raise serializers.ValidationError({
-                "password2": "The passwords do not match."
-            })
+            raise serializers.ValidationError(
+                {"password2": "The passwords do not match."}
+            )
 
         try:
             validate_password(password1)
         except ValidationError as e:
-            raise serializers.ValidationError({
-                "password1": list(e.messages)
-            })
+            raise serializers.ValidationError(
+                {"password1": list(e.messages)}
+            )
 
         return attrs
 
@@ -115,24 +120,26 @@ class ResetPasswordDoneSerializer(serializers.Serializer):
 
     refresh = serializers.CharField(write_only=True)
 
-    def validate(self , attrs):
+    def validate(self, attrs):
         try:
             refresh = RefreshToken(attrs["refresh"])
         except TokenError:
-            raise serializers.ValidationError({
-                "refresh": "Invalid or expired refresh token."
-            })
+            raise serializers.ValidationError(
+                {"refresh": "Invalid or expired refresh token."}
+            )
         user_id = refresh.payload.get(api_settings.USER_ID_CLAIM)
         request_user = self.context["request"].user
 
         if str(user_id) != str(request_user.pk):
-            raise serializers.ValidationError({
-                "refresh": "This token does not belong to the authenticated user."
-            })
+            raise serializers.ValidationError(
+                {
+                    "refresh": "This token does not belong to the authenticated user."
+                }
+            )
         attrs["refresh_token"] = refresh
         return attrs
 
-    def create(self , validated_data):
+    def create(self, validated_data):
         refresh = validated_data["refresh_token"]
         refresh.blacklist()
-        return {} 
+        return {}

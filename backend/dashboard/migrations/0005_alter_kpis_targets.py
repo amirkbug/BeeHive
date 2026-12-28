@@ -7,13 +7,16 @@ from django.db import migrations, models
 class Migration(migrations.Migration):
 
     dependencies = [
-        ('dashboard', '0004_alter_kpis_options'),
+        ("dashboard", "0004_alter_kpis_options"),
     ]
 
     operations = [
         migrations.AlterField(
-            model_name='kpis',
-            name='targets',
-            field=models.JSONField(blank=True, default=dashboard.utils.default_values.default_targets),
+            model_name="kpis",
+            name="targets",
+            field=models.JSONField(
+                blank=True,
+                default=dashboard.utils.default_values.default_targets,
+            ),
         ),
     ]
