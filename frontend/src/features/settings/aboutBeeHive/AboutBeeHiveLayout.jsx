@@ -16,7 +16,7 @@ const baseClasses = {
     `,
 };
 
-function AboutUs() {
+function AboutBeeHiveLayout() {
   const [showContent, setShowContent] = useState(false);
 
   function handleOpen() {
@@ -37,4 +37,4 @@ function AboutUs() {
   );
 }
 
-export default AboutUs;
+export default AboutBeeHiveLayout;

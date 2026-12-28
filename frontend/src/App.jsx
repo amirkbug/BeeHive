@@ -21,23 +21,15 @@ const PageNotFound = lazy(() => import("./pages/PageNotFound"));
 const CommingSoon = lazy(() => import("./pages/CommingSoon"));
 
 // Settings pages
-const General = lazy(() => import("./features/settings/general/General"));
+const General = lazy(() => import("./pages/General"));
 
-const Notifications = lazy(
-  () => import("./features/settings/notifications/Notifications"),
-);
+const Notifications = lazy(() => import("./pages/Notifications"));
 
-const Customazation = lazy(
-  () => import("./features/settings/customazation/Customazation"),
-);
+const Customazation = lazy(() => import("./pages/Customization"));
 
-const KpiManegement = lazy(
-  () => import("./features/settings/kpiManagement/KpiManegement"),
-);
+const KpiManegement = lazy(() => import("./pages/KpiManegment"));
 
-const AboutBeeHive = lazy(
-  () => import("./features/settings/aboutBeeHive/AboutBeeHive"),
-);
+const AboutBeeHive = lazy(() => import("./pages/AboutBeeHive"));
 
 // Layout
 const AppLayout = lazy(() => import("./ui/AppLayout"));

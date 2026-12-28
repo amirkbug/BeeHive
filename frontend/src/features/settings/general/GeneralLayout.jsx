@@ -23,7 +23,7 @@ const baseClasses = {
   `,
 };
 
-function SettingsGeneral() {
+function GeneralLayout() {
   const { data, isPending, error } = useGeneralSettings();
 
   if (isPending) {
@@ -47,4 +47,4 @@ function SettingsGeneral() {
   return <SettingsGeneralForm data={data} />;
 }
 
-export default SettingsGeneral;
+export default GeneralLayout;

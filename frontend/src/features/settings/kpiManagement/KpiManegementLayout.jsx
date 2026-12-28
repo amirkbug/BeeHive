@@ -26,7 +26,7 @@ const baseClasses = {
   `,
 };
 
-function KpiManegement() {
+function KpiManegementLayout() {
   const { id } = useParams();
 
   const { data: selectedKpi, isPending, error } = useGetSingleKpi(id);
@@ -101,4 +101,4 @@ function KpiManegement() {
   );
 }
 
-export default KpiManegement;
+export default KpiManegementLayout;

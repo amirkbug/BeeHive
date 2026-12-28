@@ -28,7 +28,7 @@ const baseClasses = {
     `,
 };
 
-function Customazation() {
+function CustomazationLayout() {
   const { data, isPending, error } = useGetCustomizations();
 
   if (isPending) {
@@ -54,4 +54,4 @@ function Customazation() {
   );
 }
 
-export default Customazation;
+export default CustomazationLayout;

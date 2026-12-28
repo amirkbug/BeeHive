@@ -128,7 +128,7 @@ const baseClasses = {
   `,
 };
 
-function Notifications() {
+function NotificationsLayout() {
   const { data, isPending, error } = useNotifications();
 
   if (isPending) {
@@ -164,4 +164,4 @@ function Notifications() {
   );
 }
 
-export default Notifications;
+export default NotificationsLayout;

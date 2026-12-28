@@ -49,22 +49,34 @@ function Kpis() {
   } = useGetCustomizations();
 
   if (isCustomizationsLoading || isKpisLoading || isDataSourcesLoading) {
-    return <InnerLoading />;
+    return (
+      <section className={baseClasses.section}>
+        <InnerLoading />
+      </section>
+    );
   }
 
   if (dataSourcesError) {
     return (
-      <NoData message="Unable to load KPI data sources. Please try again." />
+      <section className={baseClasses.section}>
+        <NoData message="Unable to load KPI data sources. Please try again." />
+      </section>
     );
   }
 
   if (kpisError) {
-    return <NoData message="Unable to load KPI settings. Please try again." />;
+    return (
+      <section className={baseClasses.section}>
+        <NoData message="Unable to load KPI settings. Please try again." />
+      </section>
+    );
   }
 
   if (customizationsError) {
     return (
-      <NoData message="Unable to load KPI customizations. Please try again." />
+      <section className={baseClasses.section}>
+        <NoData message="Unable to load KPI customizations. Please try again." />
+      </section>
     );
   }
 
