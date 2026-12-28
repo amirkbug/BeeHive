@@ -33,7 +33,7 @@ const baseClasses = {
     z-10
   `,
 };
-function NotificationsWrapper({ notificationsData, isOpen, onClose }) {
+function NotificationsWrapper({ notificationsData = [], isOpen, onClose }) {
   const ref = useOutsideClick(onClose, false);
   return createPortal(
     <AnimatePresence>

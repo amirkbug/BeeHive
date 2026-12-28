@@ -18,7 +18,6 @@ import {
 } from "@solar-icons/react/linear";
 import { FaGithub } from "react-icons/fa";
 import { useForm } from "react-hook-form";
-import { useSelector } from "react-redux";
 import { Link, useNavigate } from "react-router-dom";
 import { useLogin } from "./utils/useLogin";
 import { useSignup } from "./utils/useSignup";
@@ -112,7 +111,6 @@ function AuthenticationLayout({ children, initialForm = null }) {
     activeForm: initialForm,
   });
   const { type } = useThemeContext();
-  const { user } = useSelector((state) => state.authentication);
 
   const backgroundImageBaseOnCondition =
     type === "primary"
@@ -137,7 +135,6 @@ function AuthenticationLayout({ children, initialForm = null }) {
         handleHideForm,
         handleShowForm,
         type,
-        user,
       }}
     >
       <main

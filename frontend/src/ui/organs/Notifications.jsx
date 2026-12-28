@@ -2,11 +2,9 @@ import FloatingButton from "../atoms/FloatingButton";
 import NotificationsWrapper from "./NotificationsWrapper";
 
 import { BellRingIcon } from "@solar-icons/react/line-duotone";
-import { useThemeContext } from "../../contexts/ThemeContext";
 import { useState } from "react";
 
 function Notifications() {
-  const { notificationsData } = useThemeContext();
   const [isOpen, setIsOpen] = useState(false);
 
   function handleClick(e) {
@@ -27,11 +25,7 @@ function Notifications() {
         onClick={handleClick}
       />
 
-      <NotificationsWrapper
-        isOpen={isOpen}
-        notificationsData={notificationsData}
-        onClose={handleClose}
-      />
+      <NotificationsWrapper isOpen={isOpen} onClose={handleClose} />
     </>
   );
 }
