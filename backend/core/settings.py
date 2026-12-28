@@ -22,19 +22,18 @@ load_dotenv(BASE_DIR / ".env")
 # Quick-start development settings - unsuitable for production
 # See https://docs.djangoproject.com/en/6.1/howto/deployment/checklist/
 
-# SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = (
-    "django-insecure-3gj6e*uzx%unyy8ys8&byfro6ntpf0t2kt!j5(*tq924ud_t=w"
-)
+# Security settings are provided through environment variables.
+# SECRET_KEY is intentionally required so the application fails fast if it is missing.
+SECRET_KEY = os.environ["SECRET_KEY"]
+DEBUG = os.environ.get("DEBUG", "False").strip().lower() in {"true", "1", "yes", "on"}
 
-# SECURITY WARNING: don't run with debug turned on in production!
-DEBUG = True
 
-ALLOWED_HOSTS = [
-    "localhost",
-    "127.0.0.1",
-    "192.168.222.129",
-]
+def get_env_list(name, default=""):
+    """Read a comma-separated environment variable as a list."""
+    return [value.strip() for value in os.environ.get(name, default).split(",") if value.strip()]
+
+
+ALLOWED_HOSTS = get_env_list("ALLOWED_HOSTS", "localhost,127.0.0.1")
 
 
 # Application definition
@@ -224,9 +223,10 @@ PASSWORD_RESET_TIMEOUT = 60 * 60 * 24
 DATA_SOURCE_ENCRYPTION_KEY = os.environ.get("DATA_SOURCE_ENCRYPTION_KEY")
 
 # who can request to this
-CORS_ALLOWED_ORIGINS = [
+CORS_ALLOWED_ORIGINS = get_env_list(
+    "CORS_ALLOWED_ORIGINS",
     "http://localhost:5173",
-]
+)
 
 CORS_ALLOW_CREDENTIALS = True
 
@@ -246,9 +246,10 @@ REFRESH_COOKIE_NAME = "refresh_token"
 REFRESH_COOKIE_SECURE = not DEBUG
 
 # csrf protection
-CSRF_TRUSTED_ORIGINS = [
+CSRF_TRUSTED_ORIGINS = get_env_list(
+    "CSRF_TRUSTED_ORIGINS",
     "http://localhost:5173",
-]
+)
 
 CSRF_COOKIE_HTTPONLY = False
 CSRF_COOKIE_SAMESITE = "Lax"
