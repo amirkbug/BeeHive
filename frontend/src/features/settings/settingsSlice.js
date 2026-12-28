@@ -28,6 +28,12 @@ const settingsSlice = createSlice({
       state.userBackgroundColor = action.payload;
     },
 
+    setFeedbackColor(state, action) {
+      const { colorState, color } = action.payload;
+
+      state.statusColors[colorState] = color;
+    },
+
     setChartColor(state, action) {
       const { colorState, color } = action.payload;
       state.chartColors[colorState] = color;
@@ -37,4 +43,5 @@ const settingsSlice = createSlice({
 
 export default settingsSlice.reducer;
 
-export const { setUserBackgroundColor, setChartColor } = settingsSlice.actions;
+export const { setUserBackgroundColor, setFeedbackColor, setChartColor } =
+  settingsSlice.actions;
