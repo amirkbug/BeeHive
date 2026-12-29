@@ -1,6 +1,7 @@
 <div align="center">
 
-![BeeHive logo](docs/images/[logo-horizontal])
+![BeeHive logo](https://github.com/user-attachments/assets/f47fc894-9b40-4c4c-8f96-9d7dd6bc31d2)
+
 
 # BeeHive
 
