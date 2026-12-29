@@ -1,3 +1,4 @@
+
 <div align="center">
 
 <img src="https://github.com/user-attachments/assets/f47fc894-9b40-4c4c-8f96-9d7dd6bc31d2" alt="BeeHive logo" width="180" />
@@ -9,7 +10,7 @@
 
 Connect your data sources, monitor key performance indicators, and explore your business performance through a customizable dashboard.
 
-<img width="980" alt="logo-BeeHive" src="https://github.com/user-attachments/assets/90c412c5-8c31-47f6-adfe-1cc2f200efc2" />
+<img width="980" height="293" alt="logo-BeeHive-croped" src="https://github.com/user-attachments/assets/f15fab26-52d4-49c1-b5ee-7324d2f119b8" />
 
 [![Frontend](https://img.shields.io/badge/Frontend-React-61DAFB?logo=react&logoColor=black)](frontend/)
 [![Backend](https://img.shields.io/badge/Backend-Django-092E20?logo=django)](backend/)
