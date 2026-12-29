@@ -109,7 +109,7 @@ function Kpis() {
             SubTxtIcon={null}
             title={kpi.title}
             number={formatKpiNumber(dataSourceValue, kpi.numberFormat)}
-            subtxt={kpi.kpiCaption}
+            subtxt={kpi.kpi_caption}
           />
         );
       })}
