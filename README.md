@@ -10,7 +10,8 @@
 
 Connect your data sources, monitor key performance indicators, and explore your business performance through a customizable dashboard.
 
-<img width="980" height="293" alt="logo-BeeHive-croped" src="https://github.com/user-attachments/assets/f15fab26-52d4-49c1-b5ee-7324d2f119b8" />
+<img src="https://github.com/user-attachments/assets/f15fab26-52d4-49c1-b5ee-7324d2f119b8" alt="Beehive banner" width="980" />
+
 
 [![Frontend](https://img.shields.io/badge/Frontend-React-61DAFB?logo=react&logoColor=black)](frontend/)
 [![Backend](https://img.shields.io/badge/Backend-Django-092E20?logo=django)](backend/)
