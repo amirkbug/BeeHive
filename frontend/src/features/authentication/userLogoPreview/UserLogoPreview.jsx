@@ -2,23 +2,33 @@ import FormContainer from "../../../ui/organs/FormContainer";
 import Buttons from "./Buttons";
 import Inputs from "./Inputs";
 import UserProfile from "../../../ui/atoms/UserProfile";
-import { useGeneralSettings } from "../../settings/general/utils/useGeneralSettings";
 import InnerLoading from "../../../pages/InnerLoading";
+
+import { useGeneralSettings } from "../../settings/general/utils/useGeneralSettings";
 
 const baseClasses = {
   button: `
   self-center
+  `,
+
+  loading: `
+  self-center
+  pl-1
   `,
 };
 
 function UserLogoPreview() {
   const { data, isPending, error } = useGeneralSettings();
   if (error) {
-    return <p>Sometthing went wrong.</p>;
+    return <UserProfile profilePic="" token="lg" disabled />;
   }
 
   if (isPending) {
-    return <InnerLoading />;
+    return (
+      <div className={baseClasses.loading}>
+        <InnerLoading />
+      </div>
+    );
   }
   return (
     <FormContainer onSubmit={() => {}}>
