@@ -1,194 +1,284 @@
-# BeeHive — Frontend
+# BeeHive — Backend
 
-The BeeHive frontend is a React-based analytics dashboard. It provides the application interface for account access, dashboard metrics, data-source management, analytics visualizations, and user preferences.
+The BeeHive backend is a Django REST API responsible for authentication, user settings, data-source management, provider communication, analytics, and dashboard data.
 
-For the product overview, screenshots, integration list, and project status, see the [root README](../README.md).
+For the product overview and full project context, see the [root README](../README.md).
 
 ## Technology stack
 
-- **React 19** — component-based UI.
-- **Vite** — development server and build tooling.
-- **React Router** — client-side routing.
-- **Tailwind CSS v4** — utility-first styling.
-- **TanStack Query v5** — server-state fetching, caching, and mutations.
-- **Redux Toolkit** — client-side application state.
-- **Axios** — HTTP client and API communication.
-- **Recharts** — dashboard and analytics charts.
-- **Motion** — interface animation.
-- **react-hot-toast** — toast notifications.
-- **Solar icons** — interface iconography.
+- **Python 3.12**
+- **Django**
+- **Django REST Framework**
+- **SimpleJWT** — JWT-based authentication.
+- **PostgreSQL** — relational database.
+- **Redis** — caching.
+- **Fernet / `cryptography`** — encryption of data-source provider configuration.
+- **drf-yasg** — Swagger and ReDoc API documentation.
+- **Gunicorn** — WSGI application server.
+- **Nginx** — reverse proxy and static/media serving.
+- **Docker and Docker Compose** — containerized services.
 
-## Features
+## Application modules
 
-### Authentication
+The backend is divided into Django apps by responsibility:
 
-- Login and signup interfaces.
-- Email-based authentication flow.
-- Access-token handling in the frontend.
-- Refresh flow coordinated through the backend's HttpOnly refresh-token cookie.
-- Logout and password-management interfaces.
+| App | Responsibility |
+|---|---|
+| `accounts` | Custom user model, authentication, and account-related flows |
+| `data` | Data-source records, provider configuration, and provider integrations |
+| `analytics` | Selected data-source analytics and period-based data retrieval |
+| `dashboard` | Dashboard-related KPI functionality |
+| `user_settings` | General, notification, and customization preferences |
+| `core` | Project configuration, URL routing, and shared infrastructure |
 
-The frontend does not persist the access token in `localStorage`. The application keeps it in its in-memory token store, while the refresh token is managed by the backend through an HttpOnly cookie.
+## Core functionality
 
-### Dashboard
+### Authentication and account security
 
-- KPI cards with configurable presentation.
-- Charts driven by the selected data source.
-- Current-period and previous-period comparisons.
-- Light and dark dashboard modes.
-- Empty and error states for missing or unavailable data.
+- Custom email-based user model; email is used as the login identifier.
+- Signup, login, logout, and refresh-token flows.
+- Password change and account recovery/verification endpoints.
+- JWT authentication using SimpleJWT.
+- Refresh tokens are delivered through an HttpOnly cookie.
+- CSRF protection is applied to relevant authentication endpoints.
 
-### KPI management
+The frontend receives the access token in the API response and keeps it in memory. The refresh token is not exposed to frontend JavaScript because it is stored in an HttpOnly cookie.
 
-KPI cards support configurable presentation, including titles, icons, number formats, captions, targets, and status colors. The available data and status depend on the backend response and the selected data source.
+### Data-source management
 
-### Data sources
+The data layer supports creating and managing user-owned data-source records. A data source stores its display name, provider type, icon, and provider configuration.
 
-- Create, update, view, and delete data sources.
-- Select a source for dashboard analytics.
-- Search and sort the source list.
-- Configure synchronization preferences.
-- Display provider-specific status and error feedback.
+Provider configuration is encrypted before being saved to the database using Fernet-based encryption. The encryption key is supplied through the `DATA_SOURCE_ENCRYPTION_KEY` environment variable.
+
+### Provider integrations
+
+Provider adapters currently exist for:
+
+- Shopify
+- PostgreSQL
+- HubSpot
+- Google Analytics
+- Salesforce
+- Custom API
+
+Salesforce is implemented in the backend provider-dispatch flow, but it has not yet been verified by the project owner. The other integrations are reported as working, although provider credentials, permissions, API changes, and account-specific configuration can affect results.
+
+### Analytics
+
+The analytics API retrieves data for a selected data source owned by the authenticated user. It supports period-based retrieval and provides current-period and previous-period data for dashboard comparison.
+
+The supported period values include:
+
+- `daily`
+- `weekly`
+- `monthly`
+- `yearly`
+
+The default period is weekly when no period is supplied to the relevant endpoint.
+
+### KPI and dashboard data
+
+KPI records are associated with users and can optionally be associated with a data source. KPI configuration includes presentation and interpretation fields such as title, icon, trend direction, number format, caption, and target configuration.
 
 ### User settings
 
+The user-settings module provides:
+
 - General profile and appearance preferences.
-- Notification preferences.
-- KPI and chart color customization.
-- Password management.
+- Notification preference flags.
+- KPI color customization.
+- Chart color customization.
+- Synchronization preference.
 - Language preference storage.
 
-The language selector currently stores a preference; actual translated interface content has not yet been implemented. The current UI is English-only.
+The language preference is persisted, but the application does not yet implement full localization.
 
-## Screenshots
+## Repository structure
 
-Replace the image placeholders with the corresponding image paths when organizing the repository's documentation assets.
+A simplified view of the backend structure:
 
-### Authentication
+```text
+backend/
+├── accounts/
+├── analytics/
+├── dashboard/
+├── data/
+│   └── providers/
+├── user_settings/
+├── core/
+├── Dockerfile
+├── docker-compose.yaml
+├── docker-compose-production.yaml
+├── .env.example
+└── requirements.txt
+```
 
-<img width="2559" height="1269" alt="Login screen" src="https://github.com/user-attachments/assets/62fad40b-141f-42b4-ad81-c5eaae14c673" />
-
-<img width="2559" height="1268" alt="Sign up screen" src="https://github.com/user-attachments/assets/0a5de245-4be3-4087-8bae-7fe6d8801bbe" />
-
-<img width="2559" height="1270" alt="Change password screen" src="https://github.com/user-attachments/assets/aa8d4c1d-cf56-41fb-8331-643807c365c5" />
-
-### Dashboard and analytics
-
-<img width="2559" height="1269" alt="Dashboard in light mode" src="https://github.com/user-attachments/assets/5542c2b0-bd89-4b49-a670-632d3e3cf57a" />
-
-<img width="2559" height="1269" alt="Dashboard in dark mode" src="https://github.com/user-attachments/assets/71219dfd-e27f-4fab-8b50-03c5474c6866" />
-
-<img width="2559" height="1268" alt="Analytics charts" src="https://github.com/user-attachments/assets/649837bd-d4ca-4802-9dbc-8326b0682104" />
-
-### Data sources
-
-<img width="2559" height="1268" alt="Data sources and selected data source" src="https://github.com/user-attachments/assets/deebda37-90eb-4654-be57-1dcfe25d0e9b" />
-
-### Settings
-
-<img width="2559" height="1269" alt="General settings" src="https://github.com/user-attachments/assets/f82280b4-50cb-45cb-adc5-fed13707a99a" />
-
-<img width="2559" height="1270" alt="Notification settings" src="https://github.com/user-attachments/assets/98b0460e-0cfc-49a2-9bfb-4ecc51339edd" />
-
-<img width="2559" height="1268" alt="Customization settings" src="https://github.com/user-attachments/assets/5cf14325-054c-4740-a044-e9574ceee477" />
+The exact internal file layout may evolve as development continues.
 
 ## Requirements
 
-- Node.js (use a current LTS release).
-- npm.
-- A running BeeHive backend for live API functionality.
+For the Docker-based setup:
 
-## Installation
+- Docker Engine or Docker Desktop.
+- Docker Compose plugin.
+- Git.
 
-From the repository root:
+For running Django commands outside the container, install Python 3.12 and the dependencies listed in `requirements.txt`.
 
-```bash
-cd frontend
-npm install
+## Environment configuration
+
+An example environment file is already included at:
+
+```text
+backend/.env.example
 ```
 
-## Development
+Create your local environment file:
 
 ```bash
-npm run dev
+cp .env.example .env
 ```
 
-Vite prints the local development URL in the terminal after startup.
+Review every value and replace placeholders before starting the application. Never commit `.env` or real provider credentials.
 
-### Backend API proxy
+The configuration includes values for the database, Django security, allowed hosts/origins, and data-source encryption. Common settings include:
 
-The current `vite.config.js` contains a project-specific target for the `/api` development proxy. Before connecting this frontend to a backend running on your own machine, inspect the proxy configuration and change its target to the reachable backend address.
+```dotenv
+SECRET_KEY=replace-with-a-strong-secret
+DEBUG=False
 
-Do not assume that the default proxy target will match your network or local Docker setup.
+DB_NAME=beehive
+DB_USER=beehive
+DB_PASSWORD=replace-with-a-strong-password
+DB_HOST=db
+DB_PORT=5432
 
-## Frontend-only demo
+DATA_SOURCE_ENCRYPTION_KEY=replace-with-a-valid-fernet-key
+```
 
-You can run the frontend demo without starting the backend by checking out the dedicated demo commit:
+Use the complete `.env.example` as the source of truth for the variables required by the current checkout. Do not remove variables simply because they are not shown in this abbreviated example.
+
+### Generate a Fernet encryption key
+
+The `DATA_SOURCE_ENCRYPTION_KEY` must be a valid Fernet key. Generate one with:
 
 ```bash
-git checkout 58e2af2c5557bdb47034eb6c269ee56425d42743
-cd frontend
-npm install
-npm run dev
+python -c "from cryptography.fernet import Fernet; print(Fernet.generate_key().decode())"
 ```
 
-The demo uses mock/demo data. It is intended for exploring the frontend and its available interactions, not for connecting real provider accounts or storing real business data.
+Keep this key secure and persistent. If it is lost or changed, previously encrypted provider configurations may no longer be decryptable.
 
-To return to the branch you were previously using:
+## Run with Docker Compose
+
+The production Compose configuration is:
+
+```text
+docker-compose-production.yaml
+```
+
+From the backend directory, build and start the services:
 
 ```bash
-git switch -
+docker compose -f docker-compose-production.yaml up -d --build
 ```
 
-## State and data flow
-
-The frontend uses two complementary state-management approaches:
-
-- **TanStack Query** manages server state: API requests, caching, mutations, and query invalidation.
-- **Redux Toolkit** manages client-side state that needs to be shared across application features, such as selected data-source and UI settings.
-
-Axios is used for API requests. Authentication refresh requests are coordinated so concurrent unauthorized requests do not independently trigger multiple refresh operations.
-
-## Responsive behavior and themes
-
-Desktop and tablet layouts are the primary supported layouts. Some components adapt to mobile screens, but mobile support is incomplete and visual or layout issues may occur.
-
-Theme usage is not uniform across every page:
-
-- Login and signup use a dark appearance.
-- Change password uses a light appearance.
-- The dashboard supports light and dark modes.
-- Analytics and data-source areas use a dark appearance.
-- Most other settings pages use a light appearance.
-
-## Production build
+Apply database migrations:
 
 ```bash
-npm run build
+docker compose -f docker-compose-production.yaml exec backend python manage.py migrate
 ```
 
-Preview the generated production build locally:
+Check service status:
 
 ```bash
-npm run preview
+docker compose -f docker-compose-production.yaml ps
 ```
 
-Refer to `package.json` for the exact scripts available in the checked-out version.
+View backend logs:
 
-## Known limitations
+```bash
+docker compose -f docker-compose-production.yaml logs -f backend
+```
 
-- The application interface is currently English-only.
-- The language preference is stored, but full localization is not implemented.
-- Mobile responsiveness is still being refined.
-- The frontend requires a correctly configured backend for live account, data-source, and analytics functionality.
-- The standalone demo uses demonstration data and is not connected to provider services.
+The production Compose stack is configured around the backend application, PostgreSQL, Redis, and Nginx. Use the actual service names in the Compose file if they differ in your checkout.
 
-## Related documentation
+### Stop the stack
 
-- [Main project README](../README.md)
-- [Backend README](../backend/README.md)
+```bash
+docker compose -f docker-compose-production.yaml down
+```
+
+To remove persistent database volumes as well, Docker Compose supports `-v`; use it only if you intentionally want to delete the stored database data.
+
+## Development Compose configuration
+
+The repository also includes a development Compose file:
+
+```text
+docker-compose.yaml
+```
+
+Inspect this file before using it. Its service configuration and networking assumptions may differ from the production Compose stack. In particular, a development setup may use an externally running PostgreSQL instance rather than the PostgreSQL service defined in the production stack.
+
+## API documentation
+
+The project exposes API documentation through `drf-yasg`:
+
+- Swagger UI: `/swagger/`
+- ReDoc: `/redoc/`
+
+With the local Nginx service listening on port 80, the default URLs are:
+
+```text
+http://localhost/swagger/
+http://localhost/redoc/
+```
+
+If you expose the backend through another host or port, use that base URL instead.
+
+## Caching and synchronization
+
+Redis is used for caching data-source results. Cached data is associated with the user and data-source identity so that one user's cached results are not treated as another user's data.
+
+Synchronization preferences are stored in user settings and are used by the data-source synchronization flow. Exact refresh behavior depends on the configured frequency and the current implementation.
+
+## Security considerations
+
+- Use a strong, unique Django `SECRET_KEY`.
+- Keep `DEBUG=False` in production.
+- Set `ALLOWED_HOSTS` to the hosts that should serve the application.
+- Configure CORS and CSRF trusted origins for the actual deployment domains.
+- Never commit `.env`, provider credentials, or encryption keys.
+- Keep `DATA_SOURCE_ENCRYPTION_KEY` stable and backed up securely.
+- Use HTTPS for public deployments.
+- Review database backups, access control, and secret rotation before production use.
+
+Encrypting provider configuration at rest does not imply that every database field is encrypted. Apply transport security and infrastructure-level protections separately.
+
+## Troubleshooting
+
+### Database connection errors
+
+- Confirm that the PostgreSQL service is running.
+- Check `DB_HOST`, `DB_PORT`, `DB_NAME`, `DB_USER`, and `DB_PASSWORD`.
+- When running inside Docker Compose, use the database service name as the hostname where appropriate (for example, `db`), not `localhost`.
+
+### Provider connection errors
+
+- Verify provider credentials and API permissions.
+- Confirm that the provider configuration matches the expected format.
+- Check backend logs for provider-specific errors.
+- Remember that third-party API behavior and access scopes can change.
+
+### Encrypted configuration cannot be read
+
+Confirm that `DATA_SOURCE_ENCRYPTION_KEY` is the same key used to encrypt the stored configuration. Do not generate a new key as a troubleshooting shortcut against an existing database.
+
+## Current status
+
+BeeHive is actively being developed. The backend and provider integrations may receive changes, and some edge cases may not yet be covered. Salesforce is implemented but has not yet been verified by the project owner.
 
 ---
 
 **Copyright © 2026 NONETOAST. All rights reserved.**  
-This frontend source is not released under an open-source license. See the repository's [`COPYRIGHT.md`](../COPYRIGHT.md).
+This backend source is not released under an open-source license. See the repository's [`COPYRIGHT.md`](../COPYRIGHT.md).
