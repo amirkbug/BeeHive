@@ -1,6 +1,6 @@
 <div align="center">
 
-![BeeHive logo](https://github.com/user-attachments/assets/f47fc894-9b40-4c4c-8f96-9d7dd6bc31d2)
+<img src="https://github.com/user-attachments/assets/f47fc894-9b40-4c4c-8f96-9d7dd6bc31d2" alt="BeeHive logo" width="180" />
 
 
 # BeeHive
@@ -9,7 +9,7 @@
 
 Connect your data sources, monitor key performance indicators, and explore your business performance through a customizable dashboard.
 
-![BeeHive banner](docs/images/[banner])
+<img width="1000" height="1000" alt="BeeHive banner" src="https://github.com/user-attachments/assets/16a3a4e8-bb8d-413b-9091-d4d30e3dcac5" />
 
 [![Frontend](https://img.shields.io/badge/Frontend-React-61DAFB?logo=react&logoColor=black)](frontend/)
 [![Backend](https://img.shields.io/badge/Backend-Django-092E20?logo=django)](backend/)
@@ -21,7 +21,10 @@ Connect your data sources, monitor key performance indicators, and explore your 
 
 ---
 
+
+
 ## Overview
+
 
 BeeHive is a business analytics dashboard designed to bring information from multiple data sources into one workspace. It provides configurable KPI cards, data visualizations, and account-level settings so users can monitor important metrics without switching between several provider dashboards.
 
@@ -33,11 +36,12 @@ The project is under active development. Features, integrations, and interface d
 
 ### Product thumbnail
 
-![BeeHive product thumbnail](docs/images/[thumbnail])
+<img width="1280" height="720" alt="BeeHive product thumbnail" src="https://github.com/user-attachments/assets/8f20e12e-e56c-47f0-9ea9-4a5702308354" />
 
 ### First-time experience
 
-![BeeHive first look](docs/images/[first-look])
+
+<img width="2559" height="1269" alt="BeeHive first look" src="https://github.com/user-attachments/assets/e3a7a7bd-15c9-442c-bd5d-8408d5821413" />
 
 ### Application screenshots
 
@@ -48,15 +52,17 @@ The screenshots below are intended to show the actual application interface and 
 
 #### Login — Dark Mode
 
-![Login screen](docs/images/[screenshot-login-dark])
+<img width="2559" height="1269" alt="Login screen" src="https://github.com/user-attachments/assets/62fad40b-141f-42b4-ad81-c5eaae14c673" />
 
 #### Sign up — Dark Mode
 
-![Sign up screen](docs/images/[screenshot-signup-dark])
+<img width="2559" height="1268" alt="Sign up screen" src="https://github.com/user-attachments/assets/0a5de245-4be3-4087-8bae-7fe6d8801bbe" />
+
 
 #### Change password — Light Mode
 
-![Change password screen](docs/images/[screenshot-change-password-light])
+<img width="2559" height="1270" alt="Change password screen" src="https://github.com/user-attachments/assets/aa8d4c1d-cf56-41fb-8331-643807c365c5" />
+
 
 </details>
 
@@ -65,19 +71,18 @@ The screenshots below are intended to show the actual application interface and 
 
 #### Dashboard — Light Mode
 
-![Dashboard in light mode](docs/images/[screenshot-dashboard-light])
+<img width="2559" height="1269" alt="Dashboard in light mode" src="https://github.com/user-attachments/assets/5542c2b0-bd89-4b49-a670-632d3e3cf57a" />
+
 
 #### Dashboard — Dark Mode
 
-![Dashboard in dark mode](docs/images/[screenshot-dashboard-dark])
+<img width="2559" height="1269" alt="Dashboard in dark mode" src="https://github.com/user-attachments/assets/71219dfd-e27f-4fab-8b50-03c5474c6866" />
 
-#### KPI cards
 
-![KPI cards](docs/images/[screenshot-kpi-cards])
 
 #### Charts
 
-![Analytics charts](docs/images/[screenshot-charts])
+<img width="2559" height="1268" alt="Analytics charts" src="https://github.com/user-attachments/assets/649837bd-d4ca-4802-9dbc-8326b0682104" />
 
 </details>
 
@@ -86,11 +91,7 @@ The screenshots below are intended to show the actual application interface and 
 
 #### Data sources overview
 
-![Data sources](docs/images/[screenshot-data-sources])
-
-#### Selected data source
-
-![Selected data source](docs/images/[screenshot-data-source-selection])
+<img width="2559" height="1268" alt="Data sources and selected data source" src="https://github.com/user-attachments/assets/deebda37-90eb-4654-be57-1dcfe25d0e9b" />
 
 </details>
 
@@ -99,15 +100,18 @@ The screenshots below are intended to show the actual application interface and 
 
 #### General settings
 
-![General settings](docs/images/[screenshot-usersettings-general])
+<img width="2559" height="1269" alt="General settings" src="https://github.com/user-attachments/assets/f82280b4-50cb-45cb-adc5-fed13707a99a" />
+
 
 #### Notification settings
 
-![Notification settings](docs/images/[screenshot-usersettings-notifications])
+<img width="2559" height="1270" alt="Notification settings" src="https://github.com/user-attachments/assets/98b0460e-0cfc-49a2-9bfb-4ecc51339edd" />
+
 
 #### Customization settings
 
-![Customization settings](docs/images/[screenshot-usersettings-customization])
+<img width="2559" height="1268" alt="Customization settings" src="https://github.com/user-attachments/assets/5cf14325-054c-4740-a044-e9574ceee477" />
+
 
 </details>
 
